@@ -26,8 +26,6 @@ dist-ssr
 # Giữ ảnh và nhạc ở máy, không đẩy lên GitHub
 public/Images/
 public/Music/
-public/HPBD.ico/
-public/HPBD.png/
 
 # File cấu hình tạm nếu dùng CLI deploy
 .vercel
