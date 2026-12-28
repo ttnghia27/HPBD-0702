@@ -28,7 +28,7 @@ const rows = computed(() => {
 
 <template>
   <div
-    class="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none [contain:strict]"
+    class="marquee-scene pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     aria-hidden="true"
   >
     <!-- 3 hàng poster ảnh nghiêng nhẹ kiểu tường duyệt phim Netflix -->
@@ -38,7 +38,7 @@ const rows = computed(() => {
       <div
         v-for="row in rows"
         :key="row.id"
-        class="motion-safe-anim flex w-max will-change-transform [backface-visibility:hidden]"
+        class="marquee-track motion-safe-anim flex w-max"
         :style="{
           animation: `${row.direction === 'left' ? 'marquee-left' : 'marquee-right'} ${row.duration} linear infinite`,
         }"
@@ -72,3 +72,22 @@ const rows = computed(() => {
     />
   </div>
 </template>
+
+<style scoped>
+.marquee-scene {
+  contain: layout paint;
+  isolation: isolate;
+}
+
+.marquee-track {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-play-state: paused !important;
+  }
+}
+</style>
