@@ -37,7 +37,13 @@ function stop() {
 
 function tick(now: number) {
   const el = scrollRef.value;
-  if (!el || !isPageVisible || isPaused.value || isHovering.value || isTouching) {
+  if (
+    !el ||
+    !isPageVisible ||
+    isPaused.value ||
+    isHovering.value ||
+    isTouching
+  ) {
     stop();
     return;
   }
@@ -68,7 +74,15 @@ function tick(now: number) {
 
 function start() {
   const el = scrollRef.value;
-  if (rafId || !el || !isPageVisible || isPaused.value || isHovering.value || isTouching) return;
+  if (
+    rafId ||
+    !el ||
+    !isPageVisible ||
+    isPaused.value ||
+    isHovering.value ||
+    isTouching
+  )
+    return;
   scrollPos = el.scrollTop;
   lastInt = Math.floor(scrollPos);
   lastTime = 0;
@@ -120,9 +134,10 @@ onMounted(() => {
     isPaused.value = true;
   }
   updateCachedMaxScroll();
-  resizeObserver = typeof ResizeObserver !== "undefined"
-    ? new ResizeObserver(updateCachedMaxScroll)
-    : null;
+  resizeObserver =
+    typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(updateCachedMaxScroll)
+      : null;
   if (scrollRef.value) resizeObserver?.observe(scrollRef.value);
   isPageVisible = document.visibilityState === "visible";
   document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -158,7 +173,7 @@ onBeforeUnmount(() => {
           class="border-cream-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium"
         >
           <Sparkles class="text-cream-400 size-3" />
-          Đôi Lời Gửi Tới Em
+          Hôm Nay Là Ngày Của Em
         </Badge>
         <h2
           class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl"
