@@ -19,9 +19,9 @@ const rows = computed(() => {
   const r3 = props.photos.slice(chunkSize * 2)
 
   return [
-    { id: 'row-1', items: [...r1, ...r1], direction: 'left' as const, duration: '46s' },
-    { id: 'row-2', items: [...r2, ...r2], direction: 'right' as const, duration: '52s' },
-    { id: 'row-3', items: [...r3, ...r3], direction: 'left' as const, duration: '58s' },
+    { id: 'row-1', items: [...r1, ...r1, ...r1], originalCount: r1.length, direction: 'left' as const, duration: '46s' },
+    { id: 'row-2', items: [...r2, ...r2, ...r2], originalCount: r2.length, direction: 'right' as const, duration: '52s' },
+    { id: 'row-3', items: [...r3, ...r3, ...r3], originalCount: r3.length, direction: 'left' as const, duration: '58s' },
   ]
 })
 </script>
@@ -33,7 +33,7 @@ const rows = computed(() => {
   >
     <!-- 3 hàng poster ảnh nghiêng nhẹ kiểu tường duyệt phim Netflix -->
     <div
-      class="absolute -inset-x-[18%] -inset-y-[10%] flex -rotate-3 flex-col justify-center gap-3.5 sm:gap-5"
+      class="absolute inset-y-0 -inset-x-[18%] flex -rotate-3 flex-col justify-center gap-2 sm:gap-5"
     >
       <div
         v-for="row in rows"
@@ -46,10 +46,11 @@ const rows = computed(() => {
         <div
           v-for="(photo, index) in row.items"
           :key="`${row.id}-${photo.id}-${index}`"
-          class="mr-3.5 shrink-0 sm:mr-5"
+          class="photo-reveal shrink-0"
+          :style="{ '--reveal-delay': `${(index % row.originalCount) * 110}ms` }"
         >
           <div
-            class="border-white/60 relative h-36 w-28 overflow-hidden rounded-2xl border bg-blush-100/70 sm:h-48 sm:w-36 md:h-56 md:w-44 lg:h-64 lg:w-48"
+            class="border-white/60 relative h-[170px] w-[128px] overflow-hidden border-y border-r bg-blush-100/70 first:border-l sm:h-48 sm:w-36 md:h-56 md:w-44 lg:h-64 lg:w-48"
           >
             <img
               :src="photo.src"
@@ -58,7 +59,8 @@ const rows = computed(() => {
               height="420"
               loading="eager"
               decoding="async"
-              class="h-full w-full object-cover opacity-85"
+              draggable="false"
+              class="h-full w-full object-cover"
             />
           </div>
         </div>
@@ -71,3 +73,28 @@ const rows = computed(() => {
     />
   </div>
 </template>
+
+<style scoped>
+.photo-reveal {
+  opacity: 1;
+  animation: photo-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay) both;
+}
+
+@keyframes photo-reveal {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-reveal {
+    animation: none;
+  }
+}
+</style>
