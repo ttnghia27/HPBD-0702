@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import { Gift, Heart, Sparkles, Star } from '@lucide/vue'
-import { onBeforeUnmount, ref } from 'vue'
+import { defineAsyncComponent, onBeforeUnmount, ref } from 'vue'
 import FloatingDecor from '@/components/FloatingDecor.vue'
 import FloatingMusicPlayer from '@/components/FloatingMusicPlayer.vue'
-import FeaturedMemories from '@/components/FeaturedMemories.vue'
 import NetflixMarqueeBg from '@/components/NetflixMarqueeBg.vue'
 import PasswordGate from '@/components/PasswordGate.vue'
-import ScrollingWish from '@/components/ScrollingWish.vue'
 import { Badge } from '@/components/ui/badge'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { BIRTHDAY_CONFIG } from '@/config/birthday'
+
+const FeaturedMemories = defineAsyncComponent(() => import('@/components/FeaturedMemories.vue'))
+const ScrollingWish = defineAsyncComponent(() => import('@/components/ScrollingWish.vue'))
 
 const isUnlocked = ref(false)
 const musicPlayerRef = ref<InstanceType<typeof FloatingMusicPlayer> | null>(null)
@@ -55,17 +56,15 @@ onBeforeUnmount(() => {
         },
       }" />
 
-      <!-- Chuyển cảnh mượt bằng Vue Transition giữa màn khóa và màn chính -->
-      <Transition name="scene-switch" mode="out-in">
-        <!-- ===================== MÀN HÌNH KHÓA ĐẦU VÀO ===================== -->
-        <div v-if="!isUnlocked" key="gate-scene" class="relative min-h-dvh w-full">
-          <NetflixMarqueeBg :photos="BIRTHDAY_CONFIG.backgroundPhotos" />
-          <FloatingDecor density="light" />
-          <PasswordGate @unlock-start="handleUnlockStart" @unlocked="handleUnlocked" />
-        </div>
+      <!-- ===================== MÀN HÌNH KHÓA ĐẦU VÀO ===================== -->
+      <div v-if="!isUnlocked" key="gate-scene" class="relative min-h-dvh w-full">
+        <NetflixMarqueeBg :photos="BIRTHDAY_CONFIG.backgroundPhotos" />
+        <FloatingDecor density="light" />
+        <PasswordGate @unlock-start="handleUnlockStart" @unlocked="handleUnlocked" />
+      </div>
 
-        <!-- ===================== MÀN HÌNH CHÍNH ===================== -->
-        <main v-else key="main-scene" class="relative min-h-dvh w-full pb-24 sm:pb-28">
+      <!-- ===================== MÀN HÌNH CHÍNH ===================== -->
+      <main v-else key="main-scene" class="relative min-h-dvh w-full pb-24 sm:pb-28">
           <FloatingDecor density="rich" />
 
           <div
@@ -73,14 +72,14 @@ onBeforeUnmount(() => {
             <!-- Phần tiêu đề sinh nhật lãng mạn -->
             <header class="flex flex-col items-center gap-3 text-center sm:gap-4">
               <Badge variant="secondary"
-                class="border-blush-300/65 bg-cream-50/94 text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium tracking-wider shadow-xs">
+                class="border-blush-300/65 bg-cream-50/94 text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium tracking-wider">
                 <Gift class="text-primary size-3.5" />
                 {{ BIRTHDAY_CONFIG.hero.badge }}
                 <Sparkles class="text-cream-400 size-3.5" />
               </Badge>
 
               <h1
-                class="font-display shimmer-title max-w-[18ch] px-2 text-[2.7rem] leading-[1.15] font-bold sm:max-w-none sm:text-6xl lg:text-7xl">
+                class="font-display text-cocoa-900 max-w-[18ch] px-2 text-[2.7rem] leading-[1.15] font-bold sm:max-w-none sm:text-6xl lg:text-7xl">
                 {{ BIRTHDAY_CONFIG.hero.title }}
               </h1>
 
@@ -116,8 +115,7 @@ onBeforeUnmount(() => {
               </p>
             </footer>
           </div>
-        </main>
-      </Transition>
+      </main>
 
       <!-- Nút điều khiển nhạc cố định (chỉ hiện sau khi mở khóa; thẻ audio vẫn sẵn sàng để tự phát) -->
       <FloatingMusicPlayer

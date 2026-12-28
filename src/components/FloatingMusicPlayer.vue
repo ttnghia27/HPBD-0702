@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Disc3, VolumeX } from "@lucide/vue";
-import { onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
+import { onBeforeUnmount, ref, shallowRef } from "vue";
 import { toast } from "vue-sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,11 +12,8 @@ import { BIRTHDAY_CONFIG } from "@/config/birthday";
 
 const props = withDefaults(
   defineProps<{
-    /** Đường dẫn file MP3 (mặc định "/music.mp3" đặt trong thư mục public/) */
     src: string;
-    /** Tên hiển thị trên Tooltip */
     title?: string;
-    /** Ẩn/hiện nút điều khiển nhạc nổi (vẫn giữ thẻ audio để tự phát khi mở khóa) */
     showButton?: boolean;
   }>(),
   {
@@ -26,36 +23,7 @@ const props = withDefaults(
 
 const audioRef = shallowRef<HTMLAudioElement | null>(null);
 const isPlaying = ref(false);
-const hasAudioError = ref(false);
-const isTabHidden = ref(false);
 
-function handleVisibilityChange() {
-  isTabHidden.value = document.hidden;
-}
-
-onMounted(() => {
-  isTabHidden.value = document.hidden;
-  document.addEventListener("visibilitychange", handleVisibilityChange);
-});
-
-function handleAudioError() {
-  hasAudioError.value = true;
-  isPlaying.value = false;
-}
-
-function handleAudioPlay() {
-  hasAudioError.value = false;
-  isPlaying.value = true;
-}
-
-function handleAudioPause() {
-  isPlaying.value = false;
-}
-
-/**
- * Cố gắng tự phát nhạc (được gọi khi người dùng mở khóa thành công).
- * Nếu trình duyệt chặn autoplay hoặc thiếu file, sẽ nhắc nhẹ bằng Sonner.
- */
 async function tryPlay(options?: { showBlockedToast?: boolean }) {
   const audio = audioRef.value;
   if (!audio) return false;
@@ -69,7 +37,7 @@ async function tryPlay(options?: { showBlockedToast?: boolean }) {
     isPlaying.value = false;
     if (options?.showBlockedToast) {
       const isMissing =
-        hasAudioError.value ||
+        Boolean(audio.error) ||
         (error instanceof DOMException && error.name === "NotSupportedError");
       toast.info(
         isMissing
@@ -102,8 +70,7 @@ async function toggleMusic() {
     return;
   }
 
-  const ok = await tryPlay({ showBlockedToast: true });
-  if (ok) {
+  if (await tryPlay({ showBlockedToast: true })) {
     toast.success("Đang phát nhạc nền ♪", {
       description: props.title || BIRTHDAY_CONFIG.music.title,
       duration: 2600,
@@ -111,12 +78,7 @@ async function toggleMusic() {
   }
 }
 
-onBeforeUnmount(() => {
-  document.removeEventListener("visibilitychange", handleVisibilityChange);
-  if (audioRef.value) {
-    audioRef.value.pause();
-  }
-});
+onBeforeUnmount(() => audioRef.value?.pause());
 
 defineExpose({
   tryPlay,
@@ -126,71 +88,55 @@ defineExpose({
 </script>
 
 <template>
-  <!--
-    preload="none": chỉ tải file MP3 khi bắt đầu phát, tránh cạnh tranh băng thông lúc mở trang
-  -->
   <audio
     ref="audioRef"
-    :src="props.src"
+    :src="src"
     loop
     preload="none"
-    @play="handleAudioPlay"
-    @pause="handleAudioPause"
-    @error="handleAudioError"
+    @play="isPlaying = true"
+    @pause="isPlaying = false"
+    @error="isPlaying = false"
   />
 
   <div
-    v-if="props.showButton"
-    class="fixed right-4 bottom-4 z-40 [contain:layout_style] sm:right-6 sm:bottom-6"
+    v-if="showButton"
+    class="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6"
   >
     <Tooltip>
       <TooltipTrigger as-child>
-        <div class="relative flex items-center justify-center">
-          <!-- Giữ 1 vòng sóng duy nhất, dừng vẽ khi ẩn tab -->
-          <span
+        <Button
+          type="button"
+          size="icon-lg"
+          variant="outline"
+          :aria-label="isPlaying ? 'Tắt nhạc nền' : 'Phát nhạc nền'"
+          :aria-pressed="isPlaying"
+          class="size-13 touch-manipulation rounded-full border-2 border-white shadow-md transition-transform duration-150 active:scale-92 sm:size-14"
+          :class="
+            isPlaying
+              ? 'bg-blush-200 text-cocoa-900'
+              : 'bg-white text-cocoa-700 hover:bg-blush-50'
+          "
+          @click="toggleMusic"
+        >
+          <Disc3
             v-if="isPlaying"
-            class="border-blush-400/70 bg-blush-200/25 animate-pulse-ring pointer-events-none absolute inset-0 rounded-full border-2 motion-reduce:animate-none"
-            :style="{ animationPlayState: isTabHidden ? 'paused' : 'running' }"
-            aria-hidden="true"
+            class="text-primary size-6 sm:size-7"
+            :stroke-width="1.9"
           />
-
-          <Button
-            type="button"
-            size="icon-lg"
-            variant="outline"
-            :aria-label="isPlaying ? 'Tắt nhạc nền' : 'Phát nhạc nền'"
-            :aria-pressed="isPlaying"
-            class="border-white/90 relative size-13 touch-manipulation rounded-full border-2 shadow-md transition-transform duration-200 hover:scale-105 active:scale-92 sm:size-14"
-            :class="
-              isPlaying
-                ? 'from-blush-200 via-cream-100 to-cream-200 text-cocoa-900 bg-gradient-to-br'
-                : 'bg-white/92 text-cocoa-700 hover:bg-blush-50'
-            "
-            @click="toggleMusic"
-          >
-            <Disc3
-              v-if="isPlaying"
-              class="text-primary animate-spin-slow size-6 motion-reduce:animate-none sm:size-7"
-              :style="{
-                animationPlayState: isTabHidden ? 'paused' : 'running',
-              }"
-              :stroke-width="1.9"
-            />
-            <VolumeX
-              v-else
-              class="text-cocoa-700 size-5 sm:size-6"
-              :stroke-width="1.9"
-            />
-          </Button>
-        </div>
+          <VolumeX
+            v-else
+            class="text-cocoa-700 size-5 sm:size-6"
+            :stroke-width="1.9"
+          />
+        </Button>
       </TooltipTrigger>
       <TooltipContent
         side="left"
-        class="border-blush-200/80 bg-cream-50/96 text-cocoa-900 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-sm"
+        class="border-blush-200 bg-cream-50 text-cocoa-900 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-sm"
       >
         {{
           isPlaying
-            ? `Đang phát: ${props.title || BIRTHDAY_CONFIG.music.title}`
+            ? `Đang phát: ${title || BIRTHDAY_CONFIG.music.title}`
             : "Bật nhạc nền lãng mạn ♪"
         }}
       </TooltipContent>

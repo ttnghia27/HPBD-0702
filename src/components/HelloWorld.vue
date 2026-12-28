@@ -5,23 +5,46 @@ import viteLogo from "../assets/vite.svg";
 import vueLogo from "../assets/vue.svg";
 
 const count = ref(0);
+
+const DOCS_LINKS = [
+  {
+    href: "https://vite.dev/",
+    src: viteLogo,
+    iconClass: "logo",
+    label: "Explore Vite",
+  },
+  {
+    href: "https://vuejs.org/",
+    src: vueLogo,
+    iconClass: "button-icon",
+    label: "Learn more",
+  },
+] as const;
+
+const SOCIAL_LINKS = [
+  {
+    href: "https://github.com/vitejs/vite",
+    icon: "#github-icon",
+    label: "GitHub",
+  },
+  { href: "https://chat.vite.dev/", icon: "#discord-icon", label: "Discord" },
+  { href: "https://x.com/vite_js", icon: "#x-icon", label: "X.com" },
+  {
+    href: "https://bsky.app/profile/vite.dev",
+    icon: "#bluesky-icon",
+    label: "Bluesky",
+  },
+] as const;
 </script>
 
 <template>
   <section id="center">
-    <div v-once class="hero">
-      <img
-        :src="heroImg"
-        class="base"
-        width="170"
-        height="179"
-        decoding="async"
-        alt=""
-      />
-      <img :src="vueLogo" class="framework" decoding="async" alt="Vue logo" />
-      <img :src="viteLogo" class="vite" decoding="async" alt="Vite logo" />
+    <div class="hero">
+      <img :src="heroImg" class="base" width="170" height="179" alt="" />
+      <img :src="vueLogo" class="framework" alt="Vue logo" />
+      <img :src="viteLogo" class="vite" alt="Vite logo" />
     </div>
-    <div v-once>
+    <div>
       <h1>Get started</h1>
       <p>Edit <code>src/App.vue</code> and save to test <code>HMR</code></p>
     </div>
@@ -30,105 +53,44 @@ const count = ref(0);
     </button>
   </section>
 
-  <div v-once class="ticks"></div>
+  <div class="ticks" />
 
-  <section id="next-steps" v-once>
+  <section id="next-steps">
     <div id="docs">
-      <svg class="icon" role="presentation" aria-hidden="true">
-        <use href="/icons.svg#documentation-icon"></use>
+      <svg class="icon" aria-hidden="true">
+        <use href="/icons.svg#documentation-icon" />
       </svg>
       <h2>Documentation</h2>
       <p>Your questions, answered</p>
       <ul>
-        <li>
-          <a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">
-            <img
-              class="logo"
-              :src="viteLogo"
-              loading="lazy"
-              decoding="async"
-              alt=""
-            />
-            Explore Vite
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://vuejs.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              class="button-icon"
-              :src="vueLogo"
-              loading="lazy"
-              decoding="async"
-              alt=""
-            />
-            Learn more
+        <li v-for="link in DOCS_LINKS" :key="link.href">
+          <a :href="link.href" target="_blank" rel="noopener noreferrer">
+            <img :class="link.iconClass" :src="link.src" alt="" />
+            {{ link.label }}
           </a>
         </li>
       </ul>
     </div>
+
     <div id="social">
-      <svg class="icon" role="presentation" aria-hidden="true">
-        <use href="/icons.svg#social-icon"></use>
+      <svg class="icon" aria-hidden="true">
+        <use href="/icons.svg#social-icon" />
       </svg>
       <h2>Connect with us</h2>
       <p>Join the Vite community</p>
       <ul>
-        <li>
-          <a
-            href="https://github.com/vitejs/vite"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="button-icon" role="presentation" aria-hidden="true">
-              <use href="/icons.svg#github-icon"></use>
+        <li v-for="link in SOCIAL_LINKS" :key="link.href">
+          <a :href="link.href" target="_blank" rel="noopener noreferrer">
+            <svg class="button-icon" aria-hidden="true">
+              <use :href="`/icons.svg${link.icon}`" />
             </svg>
-            GitHub
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://chat.vite.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="button-icon" role="presentation" aria-hidden="true">
-              <use href="/icons.svg#discord-icon"></use>
-            </svg>
-            Discord
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://x.com/vite_js"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="button-icon" role="presentation" aria-hidden="true">
-              <use href="/icons.svg#x-icon"></use>
-            </svg>
-            X.com
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://bsky.app/profile/vite.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="button-icon" role="presentation" aria-hidden="true">
-              <use href="/icons.svg#bluesky-icon"></use>
-            </svg>
-            Bluesky
+            {{ link.label }}
           </a>
         </li>
       </ul>
     </div>
   </section>
 
-  <div v-once class="ticks"></div>
-  <section id="spacer" v-once></section>
+  <div class="ticks" />
+  <section id="spacer" />
 </template>
