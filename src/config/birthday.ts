@@ -11,8 +11,8 @@
  *  - Đường dẫn nhạc nền MP3
  *
  * 💡 Mẹo dùng ảnh cá nhân:
- *  1. Chép ảnh của bạn vào thư mục `public/images/` (ví dụ: `public/images/bg-01.jpg`)
- *  2. Thay URL bên dưới thành `/images/bg-01.jpg`
+ *  1. Chép ảnh của bạn vào thư mục `public/images/` (ví dụ: `public/images/bg-01.webp`)
+ *  2. Thay URL bên dưới thành `/images/bg-01.webp`
  */
 
 export interface BackgroundPhoto {
@@ -117,25 +117,25 @@ export const BIRTHDAY_CONFIG = {
    */
   backgroundPhotos: [
     // Hàng 1 (cuộn sang trái)
-    { id: 1, src: '/Images/BG/89d9112d2e70ad2ef46114.jpg', alt: '1' },
-    { id: 2, src: '/Images/BG/246e7750490dca53931c10.jpg', alt: '2' },
-    { id: 3, src: '/Images/BG/e1bcd028ef756c2b356412.jpg', alt: '3' },
-    { id: 4, src: '/Images/BG/b2685c3a6367e039b97616.jpg', alt: '4' },
-    { id: 5, src: '/Images/BG/79de6a03555ed6008f4f11.jpg', alt: '5' },
+    { id: 1, src: '/Images/BG/89d9112d2e70ad2ef46114.webp', alt: '1' },
+    { id: 2, src: '/Images/BG/246e7750490dca53931c10.webp', alt: '2' },
+    { id: 3, src: '/Images/BG/e1bcd028ef756c2b356412.webp', alt: '3' },
+    { id: 4, src: '/Images/BG/b2685c3a6367e039b97616.webp', alt: '4' },
+    { id: 5, src: '/Images/BG/79de6a03555ed6008f4f11.webp', alt: '5' },
 
     // Hàng 2 (cuộn sang phải)
-    { id: 6, src: '/Images/BG/c444774a4d17ce49970620.jpg', alt: '6' },
-    { id: 7, src: '/Images/BG/e58e0ee330beb3e0eaaf6.jpg', alt: '7' },
-    { id: 8, src: '/Images/BG/023c01193d44be1ae75517.jpg', alt: '8' },
-    { id: 9, src: '/Images/BG/8637553a6967ea39b37618.jpg', alt: '9' },
-    { id: 10, src: '/Images/BG/4950b37a8d270e7957368.jpg', alt: '10' },
+    { id: 6, src: '/Images/BG/c444774a4d17ce49970620.webp', alt: '6' },
+    { id: 7, src: '/Images/BG/e58e0ee330beb3e0eaaf6.webp', alt: '7' },
+    { id: 8, src: '/Images/BG/023c01193d44be1ae75517.webp', alt: '8' },
+    { id: 9, src: '/Images/BG/8637553a6967ea39b37618.webp', alt: '9' },
+    { id: 10, src: '/Images/BG/4950b37a8d270e7957368.webp', alt: '10' },
 
     // Hàng 3 (cuộn sang trái chậm hơn)
-    { id: 11, src: '/Images/BG/e48570074f5acc04954b15.jpg', alt: '11' },
-    { id: 12, src: '/Images/BG/c62f5f77612ae274bb3b9.jpg', alt: '12' },
-    { id: 13, src: '/Images/BG/8a2745787b25f87ba1347.jpg', alt: '13' },
-    { id: 14, src: '/Images/BG/beb963ba5de7deb987f613.jpg', alt: '14' },
-    { id: 15, src: '/Images/BG/4199cd94f1c972972bd819.jpg', alt: '15' },
+    { id: 11, src: '/Images/BG/e48570074f5acc04954b15.webp', alt: '11' },
+    { id: 12, src: '/Images/BG/c62f5f77612ae274bb3b9.webp', alt: '12' },
+    { id: 13, src: '/Images/BG/8a2745787b25f87ba1347.webp', alt: '13' },
+    { id: 14, src: '/Images/BG/beb963ba5de7deb987f613.webp', alt: '14' },
+    { id: 15, src: '/Images/BG/4199cd94f1c972972bd819.webp', alt: '15' },
   ] satisfies BackgroundPhoto[],
 
   /**
@@ -147,7 +147,7 @@ export const BIRTHDAY_CONFIG = {
   featuredMemories: [
     {
       id: 1,
-      src: '/Images/Main/cac20799-4c9a-4d07-8bfa-3d22d02db1b8.jpg',
+      src: '/Images/Main/cac20799-4c9a-4d07-8bfa-3d22d02db1b8.webp',
       title: 'Chúc Em Khỏe Re',
       date: 'Lời chúc 1',
       location: 'Gửi riêng em',
@@ -158,7 +158,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 2,
-      src: '/Images/Main/56563072382fbb71e23e3.jpg',
+      src: '/Images/Main/56563072382fbb71e23e3.webp',
       title: 'Chúc Em Hay Cười',
       date: 'Lời chúc 2',
       location: 'Cứ vui lên nha',
@@ -169,7 +169,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 3,
-      src: '/Images/Main/8f82805889050a5b53144.jpg',
+      src: '/Images/Main/8f82805889050a5b53144.webp',
       title: 'Chúc Em Vững Bụng',
       date: 'Lời chúc 3',
       location: 'Chuyện gì cũng xong',
@@ -180,7 +180,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 4,
-      src: '/Images/Main/83bf8e53-8f7e-4f36-bc65-e073264f7b7f.jpg',
+      src: '/Images/Main/83bf8e53-8f7e-4f36-bc65-e073264f7b7f.webp',
       title: 'Chúc Em Gặp Hên',
       date: 'Lời chúc 4',
       location: 'Mỗi ngày nhẹ đầu',
@@ -191,7 +191,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 5,
-      src: '/Images/Main/be8d1478-3e58-40cb-8979-f6de92f1ed2e.jpg',
+      src: '/Images/Main/be8d1478-3e58-40cb-8979-f6de92f1ed2e.webp',
       title: 'Chúc Mình Đi Xa',
       date: 'Lời chúc 5',
       location: 'Có anh kế bên',

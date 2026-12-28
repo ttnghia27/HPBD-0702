@@ -94,6 +94,7 @@ const TWINKLES = [
     duration: 3.6,
     delay: 0,
     color: "#FDE4A6",
+    desktopOnly: false,
   },
   {
     id: 2,
@@ -103,6 +104,7 @@ const TWINKLES = [
     duration: 4.2,
     delay: -1.8,
     color: "#FDE4A6",
+    desktopOnly: false,
   },
   {
     id: 3,

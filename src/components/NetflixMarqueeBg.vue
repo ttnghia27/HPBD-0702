@@ -42,6 +42,7 @@ const rows = computed(() => {
         :alt="photo.alt"
         width="192"
         height="256"
+        loading="lazy"
         decoding="async"
         draggable="false"
         class="h-[170px] w-[128px] shrink-0 border-y border-r border-white object-cover first:border-l sm:h-48 sm:w-36 md:h-56 md:w-44 lg:h-64 lg:w-48"
@@ -53,7 +54,7 @@ const rows = computed(() => {
 <style scoped>
 .marquee-track {
   animation: marquee linear infinite;
-  will-change: transform;
+  contain: layout paint;
 }
 
 @keyframes marquee {

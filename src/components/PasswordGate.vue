@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
         </div>
 
         <CardDescription
-          class="text-cocoa-700 max-w-[30ch] text-[13px] leading-relaxed sm:text-sm"
+          class="text-cocoa-700 mx-auto w-full max-w-[30ch] text-center text-[13px] leading-relaxed sm:text-sm"
         >
           {{ BIRTHDAY_CONFIG.gate.subtitle }}
         </CardDescription>

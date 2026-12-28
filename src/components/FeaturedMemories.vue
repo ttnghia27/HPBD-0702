@@ -122,6 +122,7 @@ onBeforeUnmount(() => {
           <img
             :src="memory.src"
             :alt="memory.title"
+            loading="lazy"
             decoding="async"
             class="h-full w-full object-cover"
           />
@@ -191,6 +192,7 @@ onBeforeUnmount(() => {
                 <img
                   :src="memory.src"
                   :alt="memory.title"
+                  loading="lazy"
                   decoding="async"
                   class="h-full w-full object-cover"
                 />

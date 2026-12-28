@@ -18,31 +18,41 @@ const isPaused = ref(false);
 const isHovering = ref(false);
 
 let isTouching = false;
+let isPageVisible = true;
 let rafId = 0;
 let lastTime = 0;
+let lastFrameTime = 0;
 let scrollPos = 0;
 let lastInt = -1;
 let resumeTimer: number | undefined;
+let resizeObserver: ResizeObserver | null = null;
+let cachedMaxScroll = 0;
 
 function stop() {
   window.cancelAnimationFrame(rafId);
   rafId = 0;
   lastTime = 0;
+  lastFrameTime = 0;
 }
 
 function tick(now: number) {
   const el = scrollRef.value;
-  if (!el || isPaused.value || isHovering.value || isTouching) {
+  if (!el || !isPageVisible || isPaused.value || isHovering.value || isTouching) {
     stop();
     return;
   }
 
+  if (lastFrameTime && now - lastFrameTime < 50) {
+    rafId = window.requestAnimationFrame(tick);
+    return;
+  }
+  lastFrameTime = now;
+
   if (lastTime) {
     const dt = Math.min((now - lastTime) / 1000, 0.08);
-    const max = el.scrollHeight - el.clientHeight;
-    if (max > 4) {
+    if (cachedMaxScroll > 4) {
       scrollPos += SCROLL_SPEED * dt;
-      if (scrollPos >= max) scrollPos = 0;
+      if (scrollPos >= cachedMaxScroll) scrollPos = 0;
 
       const next = Math.floor(scrollPos);
       if (next !== lastInt) {
@@ -58,10 +68,11 @@ function tick(now: number) {
 
 function start() {
   const el = scrollRef.value;
-  if (rafId || !el || isPaused.value || isHovering.value || isTouching) return;
+  if (rafId || !el || !isPageVisible || isPaused.value || isHovering.value || isTouching) return;
   scrollPos = el.scrollTop;
   lastInt = Math.floor(scrollPos);
   lastTime = 0;
+  lastFrameTime = 0;
   rafId = window.requestAnimationFrame(tick);
 }
 
@@ -92,16 +103,38 @@ function restart() {
   start();
 }
 
+function updateCachedMaxScroll() {
+  const el = scrollRef.value;
+  if (!el) return;
+  cachedMaxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+}
+
+function handleVisibilityChange() {
+  isPageVisible = document.visibilityState === "visible";
+  if (isPageVisible) start();
+  else stop();
+}
+
 onMounted(() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     isPaused.value = true;
   }
+  updateCachedMaxScroll();
+  resizeObserver = typeof ResizeObserver !== "undefined"
+    ? new ResizeObserver(updateCachedMaxScroll)
+    : null;
+  if (scrollRef.value) resizeObserver?.observe(scrollRef.value);
+  isPageVisible = document.visibilityState === "visible";
+  document.addEventListener("visibilitychange", handleVisibilityChange);
   start();
 });
 
 onBeforeUnmount(() => {
   stop();
   window.clearTimeout(resumeTimer);
+  resizeObserver?.disconnect();
+  resizeObserver = null;
+  document.removeEventListener("visibilitychange", handleVisibilityChange);
 });
 </script>
 
