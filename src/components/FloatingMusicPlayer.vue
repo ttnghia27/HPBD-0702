@@ -1,41 +1,55 @@
 <script setup lang="ts">
-import { Disc3, VolumeX } from '@lucide/vue'
-import { onBeforeUnmount, ref } from 'vue'
-import { toast } from 'vue-sonner'
-import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
+import { Disc3, VolumeX } from "@lucide/vue";
+import { onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
+import { toast } from "vue-sonner";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { BIRTHDAY_CONFIG } from "@/config/birthday";
 
 const props = withDefaults(
   defineProps<{
     /** Đường dẫn file MP3 (mặc định "/music.mp3" đặt trong thư mục public/) */
-    src: string
+    src: string;
     /** Tên hiển thị trên Tooltip */
-    title?: string
+    title?: string;
     /** Ẩn/hiện nút điều khiển nhạc nổi (vẫn giữ thẻ audio để tự phát khi mở khóa) */
-    showButton?: boolean
+    showButton?: boolean;
   }>(),
   {
     showButton: true,
   },
-)
+);
 
-const audioRef = ref<HTMLAudioElement | null>(null)
-const isPlaying = ref(false)
-const hasAudioError = ref(false)
+const audioRef = shallowRef<HTMLAudioElement | null>(null);
+const isPlaying = ref(false);
+const hasAudioError = ref(false);
+const isTabHidden = ref(false);
+
+function handleVisibilityChange() {
+  isTabHidden.value = document.hidden;
+}
+
+onMounted(() => {
+  isTabHidden.value = document.hidden;
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+});
 
 function handleAudioError() {
-  hasAudioError.value = true
-  isPlaying.value = false
+  hasAudioError.value = true;
+  isPlaying.value = false;
 }
 
 function handleAudioPlay() {
-  hasAudioError.value = false
-  isPlaying.value = true
+  hasAudioError.value = false;
+  isPlaying.value = true;
 }
 
 function handleAudioPause() {
-  isPlaying.value = false
+  isPlaying.value = false;
 }
 
 /**
@@ -43,21 +57,23 @@ function handleAudioPause() {
  * Nếu trình duyệt chặn autoplay hoặc thiếu file, sẽ nhắc nhẹ bằng Sonner.
  */
 async function tryPlay(options?: { showBlockedToast?: boolean }) {
-  const audio = audioRef.value
-  if (!audio) return false
+  const audio = audioRef.value;
+  if (!audio) return false;
 
   try {
-    audio.volume = 0.7
-    await audio.play()
-    isPlaying.value = true
-    return true
+    audio.volume = 0.7;
+    await audio.play();
+    isPlaying.value = true;
+    return true;
   } catch (error) {
-    isPlaying.value = false
+    isPlaying.value = false;
     if (options?.showBlockedToast) {
-      const isMissing = hasAudioError.value || (error instanceof DOMException && error.name === 'NotSupportedError')
+      const isMissing =
+        hasAudioError.value ||
+        (error instanceof DOMException && error.name === "NotSupportedError");
       toast.info(
         isMissing
-          ? 'Chưa phát được nhạc nền ♪'
+          ? "Chưa phát được nhạc nền ♪"
           : BIRTHDAY_CONFIG.music.autoplayBlockedTitle,
         {
           description: isMissing
@@ -65,78 +81,76 @@ async function tryPlay(options?: { showBlockedToast?: boolean }) {
             : BIRTHDAY_CONFIG.music.autoplayBlockedDescription,
           duration: 4500,
         },
-      )
+      );
     }
-    return false
+    return false;
   }
 }
 
 async function toggleMusic() {
-  const audio = audioRef.value
-  if (!audio) return
+  const audio = audioRef.value;
+  if (!audio) return;
 
   if (isPlaying.value) {
-    audio.pause()
-    isPlaying.value = false
-    toast('Đã tạm dừng nhạc nền', {
-      description: 'Bấm lại nút đĩa nhạc bất cứ lúc nào em muốn nghe tiếp nhé ♪',
+    audio.pause();
+    isPlaying.value = false;
+    toast("Đã tạm dừng nhạc nền", {
+      description:
+        "Bấm lại nút đĩa nhạc bất cứ lúc nào em muốn nghe tiếp nhé ♪",
       duration: 2400,
-    })
-    return
+    });
+    return;
   }
 
-  const ok = await tryPlay({ showBlockedToast: true })
+  const ok = await tryPlay({ showBlockedToast: true });
   if (ok) {
-    toast.success('Đang phát nhạc nền ♪', {
+    toast.success("Đang phát nhạc nền ♪", {
       description: props.title || BIRTHDAY_CONFIG.music.title,
       duration: 2600,
-    })
+    });
   }
 }
 
 onBeforeUnmount(() => {
+  document.removeEventListener("visibilitychange", handleVisibilityChange);
   if (audioRef.value) {
-    audioRef.value.pause()
+    audioRef.value.pause();
   }
-})
+});
 
 defineExpose({
   tryPlay,
   toggleMusic,
   isPlaying,
-})
+});
 </script>
 
 <template>
   <!--
-    Thẻ audio lặp vô tận trỏ tới file trong thư mục public/
-    Để thay nhạc: chép file .mp3 mới vào `public/music.mp3`
-    hoặc sửa `music.src` trong `src/config/birthday.ts`.
+    preload="none": chỉ tải file MP3 khi bắt đầu phát, tránh cạnh tranh băng thông lúc mở trang
   -->
   <audio
     ref="audioRef"
     :src="props.src"
     loop
-    preload="metadata"
+    preload="none"
     @play="handleAudioPlay"
     @pause="handleAudioPause"
     @error="handleAudioError"
   />
 
-  <div v-if="props.showButton" class="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6">
+  <div
+    v-if="props.showButton"
+    class="fixed right-4 bottom-4 z-40 [contain:layout_style] sm:right-6 sm:bottom-6"
+  >
     <Tooltip>
       <TooltipTrigger as-child>
         <div class="relative flex items-center justify-center">
-          <!-- Vòng sóng pastel tỏa ra khi nhạc đang phát -->
+          <!-- Giữ 1 vòng sóng duy nhất, dừng vẽ khi ẩn tab -->
           <span
             v-if="isPlaying"
-            class="border-blush-400/70 bg-blush-200/30 animate-pulse-ring pointer-events-none absolute inset-0 rounded-full border-2 will-change-[transform,opacity]"
-            aria-hidden="true"
-          />
-          <span
-            v-if="isPlaying"
-            class="border-cream-300/80 animate-pulse-ring pointer-events-none absolute inset-0 rounded-full border will-change-[transform,opacity]"
-            style="animation-delay: 0.9s"
+            class="border-blush-400/70 bg-blush-200/25 animate-pulse-ring pointer-events-none absolute inset-0 rounded-full border-2 motion-reduce:animate-none"
+            :style="{ animationPlayState: isTabHidden ? 'paused' : 'running' }"
             aria-hidden="true"
           />
 
@@ -156,7 +170,10 @@ defineExpose({
           >
             <Disc3
               v-if="isPlaying"
-              class="text-primary animate-spin-slow size-6 will-change-transform sm:size-7"
+              class="text-primary animate-spin-slow size-6 motion-reduce:animate-none sm:size-7"
+              :style="{
+                animationPlayState: isTabHidden ? 'paused' : 'running',
+              }"
               :stroke-width="1.9"
             />
             <VolumeX
@@ -171,7 +188,11 @@ defineExpose({
         side="left"
         class="border-blush-200/80 bg-cream-50/96 text-cocoa-900 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-sm"
       >
-        {{ isPlaying ? `Đang phát: ${props.title || BIRTHDAY_CONFIG.music.title}` : 'Bật nhạc nền lãng mạn ♪' }}
+        {{
+          isPlaying
+            ? `Đang phát: ${props.title || BIRTHDAY_CONFIG.music.title}`
+            : "Bật nhạc nền lãng mạn ♪"
+        }}
       </TooltipContent>
     </Tooltip>
   </div>

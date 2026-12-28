@@ -1,20 +1,27 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import heroImg from '../assets/hero.png'
-import viteLogo from '../assets/vite.svg'
-import vueLogo from '../assets/vue.svg'
+import { ref } from "vue";
+import heroImg from "../assets/hero.png";
+import viteLogo from "../assets/vite.svg";
+import vueLogo from "../assets/vue.svg";
 
-const count = ref(0)
+const count = ref(0);
 </script>
 
 <template>
   <section id="center">
-    <div class="hero">
-      <img :src="heroImg" class="base" width="170" height="179" alt="" />
-      <img :src="vueLogo" class="framework" alt="Vue logo" />
-      <img :src="viteLogo" class="vite" alt="Vite logo" />
+    <div v-once class="hero">
+      <img
+        :src="heroImg"
+        class="base"
+        width="170"
+        height="179"
+        decoding="async"
+        alt=""
+      />
+      <img :src="vueLogo" class="framework" decoding="async" alt="Vue logo" />
+      <img :src="viteLogo" class="vite" decoding="async" alt="Vite logo" />
     </div>
-    <div>
+    <div v-once>
       <h1>Get started</h1>
       <p>Edit <code>src/App.vue</code> and save to test <code>HMR</code></p>
     </div>
@@ -23,9 +30,9 @@ const count = ref(0)
     </button>
   </section>
 
-  <div class="ticks"></div>
+  <div v-once class="ticks"></div>
 
-  <section id="next-steps">
+  <section id="next-steps" v-once>
     <div id="docs">
       <svg class="icon" role="presentation" aria-hidden="true">
         <use href="/icons.svg#documentation-icon"></use>
@@ -34,14 +41,30 @@ const count = ref(0)
       <p>Your questions, answered</p>
       <ul>
         <li>
-          <a href="https://vite.dev/" target="_blank">
-            <img class="logo" :src="viteLogo" alt="" />
+          <a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">
+            <img
+              class="logo"
+              :src="viteLogo"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
             Explore Vite
           </a>
         </li>
         <li>
-          <a href="https://vuejs.org/" target="_blank">
-            <img class="button-icon" :src="vueLogo" alt="" />
+          <a
+            href="https://vuejs.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              class="button-icon"
+              :src="vueLogo"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
             Learn more
           </a>
         </li>
@@ -55,7 +78,11 @@ const count = ref(0)
       <p>Join the Vite community</p>
       <ul>
         <li>
-          <a href="https://github.com/vitejs/vite" target="_blank">
+          <a
+            href="https://github.com/vitejs/vite"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#github-icon"></use>
             </svg>
@@ -63,7 +90,11 @@ const count = ref(0)
           </a>
         </li>
         <li>
-          <a href="https://chat.vite.dev/" target="_blank">
+          <a
+            href="https://chat.vite.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#discord-icon"></use>
             </svg>
@@ -71,7 +102,11 @@ const count = ref(0)
           </a>
         </li>
         <li>
-          <a href="https://x.com/vite_js" target="_blank">
+          <a
+            href="https://x.com/vite_js"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#x-icon"></use>
             </svg>
@@ -79,7 +114,11 @@ const count = ref(0)
           </a>
         </li>
         <li>
-          <a href="https://bsky.app/profile/vite.dev" target="_blank">
+          <a
+            href="https://bsky.app/profile/vite.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#bluesky-icon"></use>
             </svg>
@@ -90,6 +129,6 @@ const count = ref(0)
     </div>
   </section>
 
-  <div class="ticks"></div>
-  <section id="spacer"></section>
+  <div v-once class="ticks"></div>
+  <section id="spacer" v-once></section>
 </template>
