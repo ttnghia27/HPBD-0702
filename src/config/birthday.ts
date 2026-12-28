@@ -74,8 +74,8 @@ export const BIRTHDAY_CONFIG = {
 
   /** Nội dung chữ trên màn hình khóa */
   gate: {
-    badge: "Chút đôi lời gửi cho em Thơ",
-    subtitle: "Nhập đúng ngày đặc biệt của em Thơ để vào xem nha",
+    badge: "Chút đôi lời gửi cho em",
+    subtitle: "Nhập đúng ngày đặc biệt của em để vào xem nha",
     wrongToastTitle: "Sai rồi đó thấy chưa liuliu",
     wrongToastDescription:
       "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì",
@@ -211,29 +211,18 @@ export const BIRTHDAY_CONFIG = {
    * -------------------------------------------------------------------
    * Bạn có thể thêm, bớt hoặc sửa từng đoạn bên dưới tùy ý.
    */
-  wishHeader: "Anh Có Vài Điều Muốn Nhắn Nhủ Với Em Thơ",
+  wishHeader: "Anh Có Vài Điều Muốn Nhắn Nhủ Với Em",
   wishParagraphs: [
-    { heading: true, text: "Gửi em nè," },
+    { heading: true, text: "Gửi em" },
     {
-      text: "Mới đây mà lại tới tháng hai, đúng ngày sinh nhật của em rồi. Anh hổng khéo tay cũng hổng rành nói lời hay ý đẹp, nên làm cái web nhỏ này gom mấy tấm hình với vài dòng tâm sự gửi tặng em.",
+      text: "Chúc em tuổi mới luôn có thiệt nhiều người luôn quý mến và bên cạnh. Mong em gặp được nhiều người bạn tốt và đối xử với em hết lòng. Đi tới đâu em cũng được trân trọng, lắng nghe và lúc nào cũng thấy vui vẻ, bình yên nha.",
     },
     {
-      text: "Từ hồi có em, tự nhiên thấy mấy ngày đi làm hay đi học bình thường cũng vui hơn hẳn. Chiều tối về chỉ cần nhắn nhau vài câu, kể chuyện tào lao trong ngày rồi nghe em cười là thấy nhẹ người liền.",
+      text: "Đừng có ôm hết chuyện vô đầu rồi tự rầu một mình nhen. Bữa nào thấy oải quá thì cứ gác qua một bên, ngủ một giấc cho đã hoặc đi ăn món gì ngon ngon. Có chuyện gì bực mình cứ kể anh nghe, anh ngồi nghe em sấy thoải mái luôn.",
     },
     {
-      text: "Anh thương cái tánh em hay lo cho người khác, thương mấy lúc em hơi quạu chút xíu mà lát sau cũng nguôi mất tiêu, với thích nhất là những lúc hai đứa ngồi ăn chung, chẳng cần nói gì nhiều vẫn thấy thoải mái.",
+      text: "Hôm nay sinh nhật mà, cho phép bản thân được thong thả chút nha. Ăn miếng bánh kem, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước.",
     },
-    { heading: true, text: "Qua tuổi mới rồi, anh chỉ dặn nhỏ:" },
-    {
-      text: "Đừng có ôm hết chuyện vô đầu rồi tự rầu một mình nghen em. Bữa nào thấy oải quá thì cứ gác qua một bên, ngủ một giấc cho đã hoặc đi ăn món gì ngon ngon. Có chuyện bực mình cứ kể anh nghe, anh ngồi nghe em xả thoải mái.",
-    },
-    {
-      text: "Chúc em thiệt nhiều sức khỏe, làm gì cũng suôn sẻ, đi tới đâu cũng gặp người hiền lành dễ thương. Em cứ sống đúng cái nết tự nhiên của em thôi, vậy là dễ thương dữ lắm rồi.",
-    },
-    {
-      text: "Hôm nay sinh nhật mà, cho phép mình thong thả chút nha. Ăn miếng bánh kem, thổi nến rồi ước điều em thích nhất đi. Còn chuyện sau này, cứ thong dong hai đứa cùng tính tiếp.",
-    },
-    { heading: true, text: "Sinh nhật vui vẻ nha em, thương em nhiều ♡" },
-    { signature: true, text: "Có chuyện gì cứ kêu anh,\nAnh của em" },
+    { heading: true, text: "Chúc em sinh nhật vui vẻ nha!" },
   ] satisfies WishParagraph[],
 } as const;
