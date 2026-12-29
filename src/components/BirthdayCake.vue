@@ -111,15 +111,15 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
-      <!-- Bánh sinh nhật tối giản + nến bấm được trực tiếp -->
-      <div class="relative flex flex-col items-center pt-4 pb-1 select-none">
+      <!-- Bánh sinh nhật tối giản + nến cắm trực tiếp lên lớp kem -->
+      <div class="relative flex flex-col items-center pt-3 pb-1 select-none">
         <!-- Hàng 5 ngọn nến -->
-        <div class="relative z-10 -mb-2 flex items-end justify-center gap-3 sm:gap-4">
+        <div class="relative z-10 -mb-3.5 flex items-end justify-center gap-1.5 sm:-mb-4 sm:gap-2.5">
           <button
             v-for="(lit, idx) in candlesLit"
             :key="idx"
             type="button"
-            class="group relative flex w-9 cursor-pointer touch-manipulation flex-col items-center pt-7 pb-0 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none sm:w-10"
+            class="group relative flex min-h-11 w-8 cursor-pointer touch-manipulation flex-col items-center pt-7 pb-0 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none sm:w-9"
             :aria-label="lit ? `Thổi tắt ngọn nến thứ ${idx + 1}` : `Ngọn nến thứ ${idx + 1} đã tắt`"
             :disabled="!lit"
             @click="extinguishCandle(idx)"
@@ -146,18 +146,18 @@ onBeforeUnmount(() => {
             <!-- Bấc nến -->
             <span class="bg-cocoa-900 block h-2 w-[2px] rounded-t-full" />
 
-            <!-- Thân nến -->
+            <!-- Thân nến (chân bo tròn cắm gọn lên mặt kem) -->
             <span
-              class="border-white/70 block h-10 w-3 rounded-t-sm border-x sm:h-11 sm:w-3.5"
+              class="border-white/70 block h-10 w-3 rounded-t-sm rounded-b-[4px] border-x border-b sm:h-11 sm:w-3.5"
               :class="idx % 2 === 0 ? 'bg-blush-300' : 'bg-cream-300'"
             />
           </button>
         </div>
 
-        <!-- Chiếc bánh kem pastel SVG gọn nhẹ -->
+        <!-- Chiếc bánh kem pastel SVG gọn nhẹ (cắt khoảng trống phía trên để nến cắm sát kem) -->
         <svg
-          viewBox="0 0 240 112"
-          class="h-[96px] w-[210px] sm:h-[112px] sm:w-[240px]"
+          viewBox="0 30 240 82"
+          class="h-[76px] w-[224px] sm:h-[88px] sm:w-[256px]"
           aria-hidden="true"
         >
           <!-- Đĩa bánh -->

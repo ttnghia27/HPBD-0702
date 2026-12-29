@@ -64,10 +64,7 @@ function isMobileViewport() {
 }
 
 function getMaxActiveParticles() {
-  const { isBatterySaver } = useAppPreferences()
-  const mobile = isMobileViewport()
-  if (isBatterySaver.value) return mobile ? 18 : 34
-  return mobile ? 34 : 68
+  return isMobileViewport() ? 34 : 68
 }
 
 function resizeCanvas() {
@@ -235,7 +232,7 @@ function handleVisibilityChange() {
 }
 
 function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible, isBatterySaver } =
+  const { effectsEnabled, prefersReducedMotion, isPageVisible } =
     useAppPreferences()
   if (
     !ctx ||
@@ -246,13 +243,7 @@ function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?:
     return
   }
 
-  const defaultCount = isMobileViewport()
-    ? isBatterySaver.value
-      ? 16
-      : 30
-    : isBatterySaver.value
-      ? 28
-      : 56
+  const defaultCount = isMobileViewport() ? 30 : 56
   const count = requestedCount ?? defaultCount
   const ox = width * originXRatio
   const oy = height * originYRatio
@@ -282,14 +273,13 @@ function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?:
 }
 
 function sparkleAt(clientX: number, clientY: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible, isBatterySaver } =
+  const { effectsEnabled, prefersReducedMotion, isPageVisible } =
     useAppPreferences()
   if (
     !ctx ||
     !effectsEnabled.value ||
     prefersReducedMotion.value ||
-    !isPageVisible.value ||
-    isBatterySaver.value
+    !isPageVisible.value
   ) {
     return
   }

@@ -27,11 +27,11 @@ withDefaults(
   },
 )
 
-const { effectsEnabled, prefersReducedMotion, isBatterySaver, isPageVisible } =
+const { effectsEnabled, prefersReducedMotion, isPageVisible } =
   useAppPreferences()
 
 const shouldRender = computed(
-  () => effectsEnabled.value && !prefersReducedMotion.value && !isBatterySaver.value,
+  () => effectsEnabled.value && !prefersReducedMotion.value,
 )
 
 const playState = computed(() => (isPageVisible.value ? 'running' : 'paused'))

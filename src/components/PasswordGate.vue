@@ -165,7 +165,7 @@ onBeforeUnmount(() => {
     </Button>
 
     <Card
-      class="bg-cream-50 border-border relative w-full max-w-[351px] gap-4 rounded-[2rem] border px-3.5 py-5 shadow-md transition-transform duration-300 sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
+      class="bg-cream-50 border-border relative w-full max-w-[351px] gap-4 rounded-[2rem] border px-3.5 py-5 shadow-md transition-transform duration-300 [contain:layout_style] sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
       :class="{
         'animate-shake-gate ring-destructive/45 ring-3': isError,
         'scale-[1.03]': isUnlocking,

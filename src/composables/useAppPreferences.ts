@@ -3,12 +3,7 @@ import { computed, ref } from 'vue'
 const STORAGE_KEYS = {
   candlelight: 'birthday:candlelight',
   effects: 'birthday:effects',
-  batterySaver: 'birthday:battery-saver',
 } as const
-
-type NavigatorWithMemory = Navigator & {
-  deviceMemory?: number
-}
 
 function readStoredBoolean(key: string): boolean | null {
   try {
@@ -29,17 +24,9 @@ function writeStoredBoolean(key: string, value: boolean) {
   }
 }
 
-function detectLowEndDevice(): boolean {
-  if (typeof navigator === 'undefined') return false
-  const cores = navigator.hardwareConcurrency ?? 8
-  const memory = (navigator as NavigatorWithMemory).deviceMemory ?? 8
-  return cores <= 4 || memory <= 4
-}
-
 // Singleton reactive state dùng chung giữa toàn bộ component
 const isCandlelight = ref(false)
 const effectsEnabled = ref(true)
-const isBatterySaver = ref(false)
 const prefersReducedMotion = ref(false)
 const isPageVisible = ref(true)
 
@@ -83,11 +70,9 @@ export function initAppPreferences() {
 
   const storedCandle = readStoredBoolean(STORAGE_KEYS.candlelight)
   const storedEffects = readStoredBoolean(STORAGE_KEYS.effects)
-  const storedBattery = readStoredBoolean(STORAGE_KEYS.batterySaver)
 
   isCandlelight.value = storedCandle ?? false
   effectsEnabled.value = storedEffects ?? !prefersReducedMotion.value
-  isBatterySaver.value = storedBattery ?? (prefersReducedMotion.value || detectLowEndDevice())
 
   syncThemeDom()
   motionQuery.addEventListener('change', handleMotionChange)
@@ -117,22 +102,15 @@ function toggleEffects() {
   writeStoredBoolean(STORAGE_KEYS.effects, effectsEnabled.value)
 }
 
-function toggleBatterySaver() {
-  isBatterySaver.value = !isBatterySaver.value
-  writeStoredBoolean(STORAGE_KEYS.batterySaver, isBatterySaver.value)
-}
-
 export function useAppPreferences() {
   return {
     isCandlelight,
     effectsEnabled,
-    isBatterySaver,
     prefersReducedMotion,
     isPageVisible,
     canAnimate,
     toggleCandlelight,
     toggleEffects,
-    toggleBatterySaver,
     initAppPreferences,
     cleanupAppPreferences,
   }

@@ -107,10 +107,6 @@ function scrollToTop() {
             {{ paragraph }}
           </p>
         </div>
-
-        <p class="font-display text-primary pt-1 text-2xl font-bold">
-          {{ cfg.signOff }}
-        </p>
       </Card>
     </Transition>
 

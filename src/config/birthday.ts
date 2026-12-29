@@ -116,31 +116,19 @@ export const BIRTHDAY_CONFIG = {
 
   /**
    * -------------------------------------------------------------------
-   * 3. MẢNG 15 ẢNH NỀN PHONG CÁCH NETFLIX (CHIA 3 HÀNG × 5 ẢNH)
+   * 3. 3 DẢI ẢNH NỀN PHONG CÁCH NETFLIX (MỖI PHẦN TỬ = 1 HÀNG CUỘN NGANG)
    * -------------------------------------------------------------------
-   * Đã kết nối trực tiếp tới các ảnh trong `public/Images/BG/` (sắp theo thứ tự 6 → 20).
+   * Đang dùng bản tối ưu nhẹ trong `public/Images/BG/opt/row-{1,2,3}.jpg`
+   * (~417 KB tổng cộng, giảm ~27× so với 3 file PNG gốc 11.1 MB).
+   * 3 file PNG gốc vẫn được giữ nguyên trong `public/Images/BG/`.
    */
   backgroundPhotos: [
-    // Hàng 1 (cuộn sang trái)
-    { id: 1, src: "/Images/BG/89d9112d2e70ad2ef46114.webp", alt: "1" },
-    { id: 2, src: "/Images/BG/246e7750490dca53931c10.webp", alt: "2" },
-    { id: 3, src: "/Images/BG/e1bcd028ef756c2b356412.webp", alt: "3" },
-    { id: 4, src: "/Images/BG/b2685c3a6367e039b97616.webp", alt: "4" },
-    { id: 5, src: "/Images/BG/79de6a03555ed6008f4f11.webp", alt: "5" },
-
-    // Hàng 2 (cuộn sang phải)
-    { id: 6, src: "/Images/BG/c444774a4d17ce49970620.webp", alt: "6" },
-    { id: 7, src: "/Images/BG/e58e0ee330beb3e0eaaf6.webp", alt: "7" },
-    { id: 8, src: "/Images/BG/023c01193d44be1ae75517.webp", alt: "8" },
-    { id: 9, src: "/Images/BG/8637553a6967ea39b37618.webp", alt: "9" },
-    { id: 10, src: "/Images/BG/4950b37a8d270e7957368.webp", alt: "10" },
-
-    // Hàng 3 (cuộn sang trái chậm hơn)
-    { id: 11, src: "/Images/BG/e48570074f5acc04954b15.webp", alt: "11" },
-    { id: 12, src: "/Images/BG/c62f5f77612ae274bb3b9.webp", alt: "12" },
-    { id: 13, src: "/Images/BG/8a2745787b25f87ba1347.webp", alt: "13" },
-    { id: 14, src: "/Images/BG/beb963ba5de7deb987f613.webp", alt: "14" },
-    { id: 15, src: "/Images/BG/4199cd94f1c972972bd819.webp", alt: "15" },
+    // Hàng 1 (cuộn sang trái) — từ merged-image-2026-12-29T23-01-14.png
+    { id: 1, src: "/Images/BG/opt/row-1.jpg", alt: "Dải ảnh kỷ niệm hàng 1" },
+    // Hàng 2 (cuộn sang phải) — từ merged-image-2026-12-29T23-02-31.png
+    { id: 2, src: "/Images/BG/opt/row-2.jpg", alt: "Dải ảnh kỷ niệm hàng 2" },
+    // Hàng 3 (cuộn sang trái) — từ merged-image-2026-12-29T23-06-26.png
+    { id: 3, src: "/Images/BG/opt/row-3.jpg", alt: "Dải ảnh kỷ niệm hàng 3" },
   ] satisfies BackgroundPhoto[],
 
   /**

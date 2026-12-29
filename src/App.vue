@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  BatteryCharging,
   Gift,
   Heart,
   Lock,
@@ -50,11 +49,9 @@ const BirthdayFooter = defineAsyncComponent(
 const {
   isCandlelight,
   effectsEnabled,
-  isBatterySaver,
   canAnimate,
   toggleCandlelight,
   toggleEffects,
-  toggleBatterySaver,
   initAppPreferences,
   cleanupAppPreferences,
 } = useAppPreferences()
@@ -204,7 +201,6 @@ onBeforeUnmount(() => {
           class="relative min-h-dvh w-full"
         >
           <NetflixMarqueeBg :photos="BIRTHDAY_CONFIG.backgroundPhotos" />
-          <FloatingDecor density="light" />
           <PasswordGate
             @unlock-start="handleUnlockStart"
             @unlocked="handleUnlocked"
@@ -233,7 +229,7 @@ onBeforeUnmount(() => {
           <div
             class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pt-6 sm:gap-16 sm:px-6 sm:pt-10 lg:px-10 lg:pt-12"
           >
-            <!-- Thanh tiện ích gọn gàng: Ánh nến / Hiệu ứng / Tiết kiệm pin / Khóa lại -->
+            <!-- Thanh tiện ích gọn gàng: Ánh nến / Hiệu ứng / Khóa lại -->
             <nav
               class="flex flex-wrap items-center justify-center gap-2"
               aria-label="Tiện ích giao diện"
@@ -262,19 +258,6 @@ onBeforeUnmount(() => {
               >
                 <Sparkles class="text-primary size-4" />
                 {{ effectsEnabled ? 'Hiệu ứng: Bật' : 'Hiệu ứng: Tắt' }}
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                :aria-pressed="isBatterySaver"
-                class="border-border text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-3.5 text-xs shadow-xs active:scale-95"
-                :class="isBatterySaver ? 'bg-blush-100' : 'bg-cream-50'"
-                @click="toggleBatterySaver"
-              >
-                <BatteryCharging class="text-primary size-4" />
-                {{ isBatterySaver ? 'Tiết kiệm pin: Bật' : 'Tiết kiệm pin' }}
               </Button>
 
               <Button
