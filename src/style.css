@@ -7,28 +7,28 @@
    TAILWIND CSS v4 THEME — BẢNG MÀU PASTEL & TYPOGRAPHY TIẾNG VIỆT
    ===================================================================== */
 @theme inline {
-  /* Fonts */
   --font-display: "Dancing Script", "Charm", cursive;
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Mali", system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-display);
 
-  /* Pastel romantic custom palette */
-  --color-blush-50: #FFF5F8;
-  --color-blush-100: #FFE5EC;
-  --color-blush-200: #FFD6E0;
-  --color-blush-300: #F9B5C4;
-  --color-blush-400: #F28BA3;
-  --color-cream-50: #FFFDF5;
-  --color-cream-100: #FFF9E6;
-  --color-cream-200: #FFF6CC;
-  --color-cream-300: #FDE4A6;
-  --color-cream-400: #F7CB73;
-  --color-cocoa-700: #7A4E57;
-  --color-cocoa-800: #6B424A;
-  --color-cocoa-900: #5C3A41;
+  /* Pastel romantic palette — ánh xạ qua biến CSS để hỗ trợ chế độ Ánh nến */
+  --color-blush-50: var(--palette-blush-50);
+  --color-blush-100: var(--palette-blush-100);
+  --color-blush-200: var(--palette-blush-200);
+  --color-blush-300: var(--palette-blush-300);
+  --color-blush-400: var(--palette-blush-400);
+  --color-cream-50: var(--palette-cream-50);
+  --color-cream-100: var(--palette-cream-100);
+  --color-cream-200: var(--palette-cream-200);
+  --color-cream-300: var(--palette-cream-300);
+  --color-cream-400: var(--palette-cream-400);
+  --color-cocoa-700: var(--palette-cocoa-700);
+  --color-cocoa-800: var(--palette-cocoa-800);
+  --color-cocoa-900: var(--palette-cocoa-900);
+  --color-surface-elevated: var(--surface-elevated);
 
-  /* Map shadcn-vue tokens */
+  /* shadcn-vue tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -49,7 +49,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Bo góc mềm mại theo phong cách maia */
   --radius-sm: calc(var(--radius) * 0.65);
   --radius-md: calc(var(--radius) * 0.85);
   --radius-lg: var(--radius);
@@ -57,21 +56,34 @@
   --radius-2xl: calc(var(--radius) * 1.75);
   --radius-3xl: calc(var(--radius) * 2.15);
   --radius-4xl: calc(var(--radius) * 2.6);
-
-  /* Shadows dịu hồng - vàng (nhẹ cho GPU) */
-  --shadow-romantic: 0 10px 26px -14px rgba(92, 58, 65, 0.22);
-  --shadow-polaroid: 0 8px 20px -10px rgba(92, 58, 65, 0.2);
 }
 
+/* Chế độ sáng pastel mặc định */
 :root {
   --radius: 1.125rem;
+
+  --palette-blush-50: #FFF5F8;
+  --palette-blush-100: #FFE5EC;
+  --palette-blush-200: #FFD6E0;
+  --palette-blush-300: #F9B5C4;
+  --palette-blush-400: #F28BA3;
+  --palette-cream-50: #FFFDF5;
+  --palette-cream-100: #FFF9E6;
+  --palette-cream-200: #FFF6CC;
+  --palette-cream-300: #FDE4A6;
+  --palette-cream-400: #E5B454;
+  --palette-cocoa-700: #7A4E57;
+  --palette-cocoa-800: #6B424A;
+  --palette-cocoa-900: #5C3A41;
+  --surface-elevated: #FFFFFF;
+
   --background: #FFF9E6;
   --foreground: #5C3A41;
-  --card: rgba(255, 252, 247, 0.82);
+  --card: #FFFDF5;
   --card-foreground: #5C3A41;
   --popover: #FFF8F3;
   --popover-foreground: #5C3A41;
-  --primary: #E87A96;
+  --primary: #D96584;
   --primary-foreground: #FFFDF9;
   --secondary: #FFF6CC;
   --secondary-foreground: #5C3A41;
@@ -79,11 +91,49 @@
   --muted-foreground: #7A4E57;
   --accent: #FDE4A6;
   --accent-foreground: #5C3A41;
-  --destructive: #D95B7A;
+  --destructive: #C94668;
   --destructive-foreground: #FFFDF9;
   --border: rgba(249, 181, 196, 0.55);
-  --input: rgba(249, 181, 196, 0.6);
-  --ring: #F28BA3;
+  --input: rgba(249, 181, 196, 0.65);
+  --ring: #E87A96;
+}
+
+/* Chế độ Ánh nến (Candlelight / Soft Night Theme) */
+:root.candlelight {
+  --palette-blush-50: #322329;
+  --palette-blush-100: #3D2B32;
+  --palette-blush-200: #563B45;
+  --palette-blush-300: #7A5160;
+  --palette-blush-400: #F29AB0;
+  --palette-cream-50: #291E23;
+  --palette-cream-100: #33252B;
+  --palette-cream-200: #423029;
+  --palette-cream-300: #6D5239;
+  --palette-cream-400: #F4C97E;
+  --palette-cocoa-700: #D8C2C8;
+  --palette-cocoa-800: #EAD9DE;
+  --palette-cocoa-900: #F7EAE4;
+  --surface-elevated: #36282E;
+
+  --background: #1D1519;
+  --foreground: #F7EAE4;
+  --card: #291E23;
+  --card-foreground: #F7EAE4;
+  --popover: #2D2227;
+  --popover-foreground: #F7EAE4;
+  --primary: #F29AB0;
+  --primary-foreground: #23161B;
+  --secondary: #38292F;
+  --secondary-foreground: #F7E9D7;
+  --muted: #33252B;
+  --muted-foreground: #D8C2C8;
+  --accent: #46342A;
+  --accent-foreground: #FCE5B8;
+  --destructive: #F0718D;
+  --destructive-foreground: #23161B;
+  --border: rgba(242, 154, 176, 0.25);
+  --input: rgba(242, 154, 176, 0.3);
+  --ring: #F29AB0;
 }
 
 @layer base {
@@ -95,7 +145,11 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     color: var(--foreground);
-    background-color: #FFF5F8;
+    background-color: #FFEFF3;
+  }
+
+  html.candlelight {
+    background-color: #1D1519;
   }
 
   body {
@@ -103,13 +157,18 @@
     min-height: 100dvh;
     overflow-x: hidden;
     background:
-      radial-gradient(ellipse 80% 60% at 15% 15%, rgba(255, 214, 224, 0.85) 0%, transparent 65%),
-      radial-gradient(ellipse 75% 55% at 85% 20%, rgba(255, 246, 204, 0.9) 0%, transparent 65%),
-      radial-gradient(ellipse 70% 65% at 50% 90%, rgba(249, 181, 196, 0.45) 0%, transparent 70%),
-      linear-gradient(155deg, #FFE5EC 0%, #FFF9E6 48%, #FFD6E0 100%);
-    color: #5C3A41;
+      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 246, 204, 0.85) 0%, transparent 65%),
+      linear-gradient(160deg, #FFE5EC 0%, #FFF9E6 52%, #FFD6E0 100%);
+    color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.candlelight body {
+    background:
+      radial-gradient(ellipse 85% 50% at 50% 0%, rgba(244, 201, 126, 0.14) 0%, transparent 62%),
+      linear-gradient(165deg, #1B1317 0%, #261A20 52%, #1D1518 100%);
   }
 
   ::-webkit-scrollbar {
@@ -122,7 +181,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(242, 139, 163, 0.42);
+    background: rgba(232, 122, 150, 0.42);
     border-radius: 999px;
   }
 
@@ -132,227 +191,117 @@
 }
 
 /* =====================================================================
-   UTILITY BỀ MẶT KÍNH MỜ GIẢ LẬP SIÊU MƯỢT & CHỮ ÁNH VÀNG HỒNG
-   (Bỏ backdrop-filter + background-position animation để tránh lag GPU/CPU)
+   HIỆU NĂNG & HIỆU ỨNG HIỂN THỊ (CHỈ DÙNG TRANSFORM / OPACITY)
    ===================================================================== */
-.glass-card {
-  background: linear-gradient(145deg,
-      rgba(255, 253, 250, 0.94) 0%,
-      rgba(255, 246, 249, 0.91) 55%,
-      rgba(255, 250, 234, 0.93) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 12px 28px -16px rgba(92, 58, 65, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
-.shimmer-title {
-  background: linear-gradient(115deg,
-      #5C3A41 0%,
-      #9A5061 38%,
-      #C78E41 58%,
-      #7A4251 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.toast-surface {
+  background: var(--popover);
+  border: 1px solid var(--border);
+  color: var(--popover-foreground);
+  border-radius: 1.15rem;
+  box-shadow: 0 8px 20px -10px rgba(30, 18, 22, 0.25);
 }
 
 /* =====================================================================
-   KEYFRAMES 60FPS GPU-ONLY (TRANSFORM / OPACITY)
+   KEYFRAMES GPU-ONLY (TRANSFORM / OPACITY)
    ===================================================================== */
-@keyframes marquee-left-2 {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes marquee-right-2 {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes marquee-left-3 {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  100% {
-    transform: translate3d(-33.333333%, 0, 0);
-  }
-}
-
-@keyframes marquee-right-3 {
-  0% {
-    transform: translate3d(-33.333333%, 0, 0);
-  }
-
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @keyframes shake-gate {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  14% {
-    transform: translate3d(-9px, 0, 0) rotate(-0.6deg);
-  }
-
-  28% {
-    transform: translate3d(9px, 0, 0) rotate(0.6deg);
-  }
-
-  42% {
-    transform: translate3d(-7px, 0, 0) rotate(-0.4deg);
-  }
-
-  56% {
-    transform: translate3d(7px, 0, 0) rotate(0.4deg);
-  }
-
-  70% {
-    transform: translate3d(-4px, 0, 0);
-  }
-
-  84% {
-    transform: translate3d(4px, 0, 0);
-  }
-}
-
-@keyframes text-shimmer {
-
-  0%,
-  100% {
-    background-position: 0% center;
-  }
-
-  50% {
-    background-position: 100% center;
-  }
-}
-
-@keyframes float-gentle {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--polaroid-tilt, 0deg));
-  }
-
-  50% {
-    transform: translate3d(0, -10px, 0) rotate(var(--polaroid-tilt, 0deg));
-  }
-}
-
-@keyframes ken-burns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
-  }
-
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-}
-
-@keyframes fade-up-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.96);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  16% { transform: translate3d(-8px, 0, 0); }
+  32% { transform: translate3d(8px, 0, 0); }
+  48% { transform: translate3d(-6px, 0, 0); }
+  64% { transform: translate3d(6px, 0, 0); }
+  80% { transform: translate3d(-3px, 0, 0); }
 }
 
 @keyframes drift-up {
   0% {
-    transform: translate3d(0, 12vh, 0) rotate(0deg) scale(0.85);
+    transform: translate3d(0, 10vh, 0) rotate(0deg);
     opacity: 0;
   }
-
   12% {
-    opacity: var(--decor-opacity, 0.55);
+    opacity: var(--decor-opacity, 0.5);
   }
-
   50% {
-    transform: translate3d(var(--decor-sway, 24px), -45vh, 0) rotate(140deg) scale(1);
+    transform: translate3d(var(--decor-sway, 20px), -45vh, 0) rotate(130deg);
   }
-
   88% {
-    opacity: var(--decor-opacity, 0.55);
+    opacity: var(--decor-opacity, 0.5);
   }
-
   100% {
-    transform: translate3d(calc(var(--decor-sway, 24px) * -0.5), -110vh, 0) rotate(280deg) scale(0.9);
+    transform: translate3d(calc(var(--decor-sway, 20px) * -0.45), -108vh, 0) rotate(260deg);
     opacity: 0;
   }
 }
 
 @keyframes twinkle-star {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.25;
-    transform: scale(0.75);
+    transform: scale(0.8);
   }
-
   50% {
     opacity: 0.9;
     transform: scale(1.18);
   }
 }
 
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.92);
-    opacity: 0.72;
-  }
-
-  100% {
-    transform: scale(1.68);
-    opacity: 0;
-  }
-}
-
 @keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes caret-blink {
+  0%, 70%, 100% { opacity: 1; }
+  20%, 50% { opacity: 0; }
+}
 
-  0%,
-  70%,
-  100% {
-    opacity: 1;
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale3d(1, 1, 1) rotate(-1.5deg);
+    opacity: 0.96;
   }
-
-  20%,
   50% {
+    transform: scale3d(0.92, 1.12, 1) rotate(1.5deg);
+    opacity: 0.84;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--smoke-x, 6px), -26px, 0) scale(1.45);
     opacity: 0;
+  }
+}
+
+@keyframes envelope-letter-rise {
+  0% {
+    transform: translate3d(0, 26%, 0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, -18%, 0);
+    opacity: 1;
   }
 }
 
@@ -361,49 +310,77 @@
 }
 
 .animate-shake-gate {
-  animation: shake-gate 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  animation: shake-gate 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-.animate-spin-slow {
-  animation: spin-slow 7s linear infinite;
+.disc-spin {
+  animation: spin-slow 8s linear infinite;
+  animation-play-state: paused;
 }
 
-.animate-pulse-ring {
-  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.disc-spin.is-playing {
+  animation-play-state: running;
 }
 
-/* Vue Transition chuyển cảnh GPU-only (bỏ filter blur nặng) */
+.candle-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.15s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.candle-flame.is-active {
+  animation-play-state: running;
+}
+
+.candle-smoke {
+  animation: smoke-rise 1.2s ease-out forwards;
+}
+
+.envelope-letter-open {
+  animation: envelope-letter-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+/* Chuyển cảnh nhẹ GPU-only */
 .scene-switch-enter-active,
 .scene-switch-leave-active {
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .scene-switch-enter-from {
   opacity: 0;
-  transform: scale(0.97) translate3d(0, 16px, 0);
+  transform: scale(0.98) translate3d(0, 12px, 0);
 }
 
 .scene-switch-leave-to {
   opacity: 0;
-  transform: scale(1.03);
+  transform: scale(1.015);
 }
 
-/* Tôn trọng người dùng bật giảm chuyển động */
+/* Giảm chuyển động khi người dùng bật prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-  .animate-spin-slow,
-  .animate-pulse-ring,
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .disc-spin,
+  .candle-flame,
+  .candle-smoke,
+  .envelope-letter-open,
   .animate-shake-gate,
   .animate-caret-blink,
-  .shimmer-title,
   .motion-safe-anim {
     animation: none !important;
   }
 
   .scene-switch-enter-active,
   .scene-switch-leave-active {
-    transition-duration: 0.15s;
+    transition-duration: 0.12s;
   }
-
 }

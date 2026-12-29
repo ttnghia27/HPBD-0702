@@ -1,69 +1,79 @@
-Hãy đóng vai một Senior Frontend Developer & UI/UX Designer giàu kinh nghiệm. Hãy thiết kế và viết mã nguồn hoàn chỉnh cho một trang web chúc mừng sinh nhật người yêu sử dụng hệ sinh thái Vue hiện đại với các yêu cầu kỹ thuật và giao diện chi tiết sau:
+Bạn là Senior Frontend Developer và UI/UX Designer giàu kinh nghiệm. Hãy đọc toàn bộ mã nguồn được đóng gói trong file `repomix-output.xml` của dự án trước khi thực hiện thay đổi.
 
-1. CÔNG NGHỆ & KIẾN TRÚC DỰ ÁN:
-- Framework: Vue 3 (Composition API với `<script setup lang="ts">`), khởi tạo bằng Vite + TypeScript.
-- Styling: Tailwind CSS v4 (cấu hình qua plugin `@tailwindcss/vite`, sử dụng `@import "tailwindcss";` và khai báo biến màu/font trong `@theme inline`).
-- UI Component Library: `shadcn-vue` (xây dựng trên Reka UI, ưu tiên phong cách bo tròn mềm mại như preset/style `maia`). Dùng đúng các component hiện hành của shadcn-vue:
-  - `Card`, `Button`, `Badge`, `Tooltip`
-  - `InputOTP` (không dùng `pin-input` cũ) cho ô nhập mật mã 8 số
-  - `Carousel` để vuốt 5 tấm ảnh chính mượt mà trên điện thoại
-  - `Dialog` để phóng to ảnh (lightbox) hoặc xem lại lời chúc/ghi chú chi tiết
-  - `Sonner` (không dùng `toast` cũ) để hiển thị thông báo ngọt ngào khi nhập sai/đúng mật mã hoặc trạng thái nhạc nền
-- Icons: `@lucide/vue` (không dùng `lucide-vue-next` cũ).
-- Quản lý dữ liệu tập trung: Tách toàn bộ thông tin dễ thay đổi (mật khẩu, mảng 15 ảnh nền kiểu Netflix, mảng 5 ảnh chính kèm chú thích & ngày kỷ niệm, nội dung lời chúc, đường dẫn nhạc MP3) vào một file riêng `src/config/birthday.ts` có chú thích tiếng Việt rõ ràng.
-- Cấu trúc component gọn gàng:
-  - `src/components/NetflixMarqueeBg.vue` (nền 15 ảnh cuộn ngang)
-  - `src/components/PasswordGate.vue` (khung nhập mật khẩu)
-  - `src/components/FeaturedMemories.vue` (5 tấm ảnh chính có hiệu ứng chuyển động)
-  - `src/components/ScrollingWish.vue` (đoạn text chạy từ dưới lên kiểu credit phim)
-  - `src/components/FloatingMusicPlayer.vue` (nút icon nhạc cố định)
-  - `src/components/FloatingDecor.vue` (cánh hoa, trái tim, hạt sáng bay chậm)
+Đây là trang web chúc mừng sinh nhật bằng Vue 3, Composition API, `<script setup lang="ts">`, Vite, TypeScript, Tailwind CSS và các component shadcn-vue/Reka UI. Hãy giữ nguyên công nghệ, phong cách lãng mạn/pastel và cấu trúc dự án hiện tại.
 
-2. PHONG CÁCH & BẢNG MÀU TỔNG THỂ:
-- Chủ đề: Lãng mạn, ngọt ngào, ấm áp, mang cảm giác điện ảnh (cinematic) dịu nhẹ.
-- Ghi đè CSS variables của `shadcn-vue` trong `src/style.css` bằng bảng màu pastel hài hòa:
-  - Hồng nhạt pastel: `#FFD6E0`, `#FFE5EC`, `#F9B5C4`
-  - Vàng nhạt kem: `#FFF6CC`, `#FFF9E6`, `#FDE4A6`
-  - Màu chữ nâu trầm / hồng đất đậm: `#5C3A41`, `#7A4E57` (đảm bảo độ tương phản dễ đọc, không bị chói)
-- Hiệu ứng thị giác: Glassmorphism (kính mờ `backdrop-blur`), bo góc mềm, đổ bóng hồng/vàng dịu, thêm hạt sáng, ngôi sao nhỏ, trái tim hoặc cánh hoa bay chậm ở lớp nền.
+## Mục tiêu
 
-3. KIỂU CHỮ (TYPOGRAPHY) HỖ TRỢ ĐẦY ĐỦ TIẾNG VIỆT:
-- Nhúng Google Fonts có subset `vietnamese` trong `index.html` và map vào `@theme inline` của Tailwind CSS v4:
-  - Font tiêu đề & họa tiết: `Dancing Script` hoặc `Charm` (nét viết tay bay bổng, giàu họa tiết, ưa nhìn).
-  - Font nội dung & đoạn chữ chạy: `Cormorant Garamond`, `Playfair Display` hoặc `Mali` (dịu dàng, dễ đọc trên cả màn hình nhỏ).
-- Trang trí tiêu đề bằng đường viền mảnh, icon ngôi sao/trái tim từ `@lucide/vue` và ánh nhũ vàng nhạt tinh tế.
+1. Tối ưu hiệu năng để trang web mượt trên điện thoại yếu, laptop và PC.
+2. Giảm lag, giật, mức sử dụng RAM/GPU và thời gian tải trang.
+3. Thêm các chức năng, tương tác cảm xúc và hiệu ứng phù hợp với chủ đề sinh nhật mà không làm trang trở nên nặng hay rối mắt.
+4. Giữ nguyên toàn bộ chức năng hiện tại: màn hình nhập mật khẩu, 15 ảnh nền marquee, 5 ảnh kỷ niệm, lightbox, lời chúc chạy, điều khiển nhạc và giao diện responsive.
 
-4. MÀN HÌNH KHÓA ĐẦU VÀO (PASSWORD GATE):
-- Nền phía sau thiết kế theo phong cách trang duyệt phim của Netflix: gồm 3–4 hàng ngang hiển thị tổng cộng **15 tấm ảnh** (dùng URL ảnh placeholder hợp lệ để xem trước ngay), xếp thẳng hoặc nghiêng nhẹ, tự động cuộn ngang vô tận ngược chiều nhau (CSS infinite marquee mượt 60fps, GPU-accelerated). Phủ thêm lớp gradient mờ pha hồng nhạt và vàng nhạt để làm nổi bật khung nhập ở giữa.
-- Hộp nhập mật khẩu ở chính giữa dùng `Card` kính mờ của `shadcn-vue`:
-  - Lời chào dễ thương (ví dụ: "Chào mừng đến với thế giới nhỏ của chúng mình — Nhập mật mã đặc biệt để mở quà nhé!").
-  - Kết hợp `InputOTP` (8 ô nhập, có thể hiển thị dạng chấm/trái tim bí mật hoặc hiện số) và bàn phím số (numpad tròn thiết kế bằng `Button`) để dễ bấm trên điện thoại lẫn laptop.
-  - Mật khẩu chính xác: **07022006**.
-  - Khi nhập SAI: rung nhẹ khung `Card` (shake keyframe), hiển thị thông báo `Sonner` dễ thương ("Ơ kìa, thử nhớ lại ngày đặc biệt xem nào!"), tự xóa sau 0.8s để nhập lại.
-  - Khi nhập ĐÚNG: bắn pháo hoa giấy màu pastel (confetti bằng Canvas thuần nhẹ hoặc `canvas-confetti`), chuyển cảnh mượt bằng Vue `<Transition>` sang màn hình chính và cố gắng tự phát nhạc nền (nếu trình duyệt chặn autoplay thì dùng `Sonner` nhắc nhẹ bấm icon nhạc).
+## Yêu cầu tối ưu hiệu năng & kỹ thuật
 
-5. NỘI DUNG MÀN HÌNH CHÍNH (SAU KHI MỞ KHÓA):
-- Giữ nền gradient hồng - vàng dịu mắt có chiều sâu kèm hiệu ứng hạt sáng/trái tim bay nhẹ.
-- Khu vực hiển thị **5 tấm ảnh chính nổi bật**:
-  - Trên laptop/desktop: bố cục cân đối kiểu Polaroid nghệ thuật / vòng cung kỷ niệm với hiệu ứng lần lượt xuất hiện (staggered fade-in + bay lên), nổi nhẹ (floating) và zoom chậm kiểu Ken Burns. Di chuột sẽ phóng to nhẹ và hiện chú thích/ngày chụp.
-  - Trên điện thoại: chuyển sang `Carousel` vuốt ngang của `shadcn-vue` mượt mà để không chiếm quá nhiều chiều dọc.
-  - Bấm vào bất kỳ tấm ảnh nào sẽ mở `Dialog` phóng to (lightbox) hiển thị ảnh sắc nét kèm dòng kỷ niệm riêng.
-- Khu vực **đoạn văn bản chúc mừng chạy từ dưới lên** (credit phim điện ảnh):
-  - Đặt trong `Card` kính mờ có viền mảnh trang nhã, chữ thoáng, căn lề đẹp.
-  - Tự động cuộn mượt từ dưới lên (dùng CSS keyframes hoặc `requestAnimationFrame` để không giật lag), hỗ trợ lặp vô hạn hoặc nút "Đọc lại từ đầu" / "Tạm dừng - Tiếp tục".
-  - Chạm/di chuột vào khung chữ sẽ tự động **tạm dừng** để đọc kỹ, và cho phép tự kéo tay (scroll) nếu muốn đọc nhanh hoặc tua lại.
-  - Dùng sẵn một đoạn lời chúc sinh nhật ngọt ngào, dễ thay trong `src/config/birthday.ts`.
+- Ưu tiên CSS `transform` và `opacity`; tránh animation liên tục trên `top`, `left`, `width`, `height`, `filter`, `blur`, `box-shadow` hoặc `background-position`.
+- Tối ưu ảnh: dùng `loading="lazy"`, `decoding="async"`, kích thước phù hợp, `content-visibility` khi hợp lý, tránh tải nhiều ảnh lớn cùng lúc và đặt rõ `aspect-ratio` hoặc kích thước khung để tránh nhảy bố cục (CLS).
+- Giảm số lượng DOM node, animation và particle đang hoạt động đồng thời.
+- Nếu dùng `<canvas>` cho confetti hoặc hạt bay, chỉ dùng duy nhất 1 lớp canvas `pointer-events: none`, giới hạn `devicePixelRatio` tối đa `1.5` trên mobile và giới hạn số hạt tối đa (khoảng 25–40 hạt trên mobile, 60–80 hạt trên desktop).
+- Dùng `requestAnimationFrame` có giới hạn frame rate phù hợp, tự động tạm dừng animation khi tab không visible (`visibilitychange`).
+- Dùng `IntersectionObserver` để chỉ chạy animation hoặc tải tài nguyên khi phần tử xuất hiện; với hiệu ứng reveal chạy 1 lần, gọi `unobserve()` ngay sau khi kích hoạt.
+- Dừng các marquee, hiệu ứng bay, confetti hoặc animation không cần thiết khi người dùng bật `prefers-reduced-motion: reduce`.
+- Hạn chế import toàn bộ thư viện nặng; ưu tiên dynamic import cho chức năng ít dùng và không thêm thư viện animation nặng nếu CSS hoặc API trình duyệt có thể đáp ứng.
+- Chỉ giữ audio preload cần thiết và không tự phát âm thanh nếu trình duyệt không cho phép.
+- Kiểm tra lại việc dùng `backdrop-filter`, glow, blur, `box-shadow` và gradient có thể gây lag trên điện thoại.
+- Dùng `100dvh` thay vì `100vh` cho các màn hình full-height (màn hình mật khẩu, lightbox) và áp dụng `env(safe-area-inset-bottom)` cho các nút nổi để không bị thanh điều hướng của Safari/Chrome che khuất.
+- Dọn dẹp tài nguyên nghiêm ngặt: hủy toàn bộ `IntersectionObserver`, `ResizeObserver`, `requestAnimationFrame`, timer và event listener trong `onUnmounted` hoặc `onScopeDispose` để tránh memory leak.
+- Đảm bảo thao tác vuốt, cuộn, click và mở ảnh đáp ứng nhanh.
+- Tối ưu dựa trên nguyên nhân thực tế trong mã nguồn thay vì tối ưu theo suy đoán.
+- Không thay đổi mật khẩu, cấu hình ảnh, nhạc hoặc nội dung sinh nhật sẵn có trừ khi cần sửa lỗi.
 
-6. NÚT ĐIỀU KHIỂN NHẠC (FLOATING MUSIC ICON):
-- Đặt cố định ở góc màn hình (dễ bấm bằng ngón tay cái trên điện thoại, kèm `Tooltip` trên desktop).
-- Dùng `Button` bo tròn của `shadcn-vue` kết hợp icon đĩa nhạc/nốt nhạc từ `@lucide/vue`: khi phát nhạc sẽ xoay tròn mượt và tỏa vòng sóng pastel (pulse ring); khi tắt sẽ đứng yên.
-- Nhúng thẻ `<audio loop>` trỏ tới file `/music.mp3` (trong thư mục `public/`) và chú thích rõ cách thay bài hát.
+## Các chức năng & hiệu ứng bổ sung
 
-7. TƯƠNG THÍCH ĐA THIẾT BỊ (RESPONSIVE):
-- Thiết kế mobile-first bằng các breakpoint của Tailwind (`sm`, `md`, `lg`, `xl`), hiển thị cân đối từ điện thoại dọc (360px–430px), tablet đến laptop/màn hình rộng.
-- Khung mật khẩu không bị tràn màn hình điện thoại; bàn phím số bấm thoải mái (tối thiểu 44×44px mỗi nút).
+### 1. Điểm nhấn cảm xúc & Tương tác sinh nhật (nhẹ, không cần thư viện ngoài)
+- **Mở thư / mở quà khi mở khóa:** Hiệu ứng mở thư hoặc mở quà nhẹ nhàng sau khi nhập đúng mật khẩu.
+- **Nâng cấp màn hình mật khẩu:** Thêm nút gợi ý mật khẩu tinh tế (ẩn mặc định), hiệu ứng rung nhẹ bằng CSS `transform: translateX` kèm lời nhắn dễ thương khi nhập sai, và ghi nhớ trạng thái đã mở khóa trong `sessionStorage` (kèm nút "Khóa lại để xem từ đầu").
+- **Tương tác thổi nến ước nguyện:** Thêm một khu vực nhỏ với bánh sinh nhật SVG/CSS tối giản và vài ngọn nến đang cháy nhẹ. Khi người dùng chạm vào nến (hoặc bấm nút "Ước một điều & thổi nến"), nến tắt kèm hiệu ứng khói mờ nhẹ, bắn một đợt pháo giấy pastel ngắn trên Canvas 2D và hiện ra một lời chúc đặc biệt.
+- **Lọ điều ước / Nút "Rút một lời chúc nhỏ":** Cho phép bấm để mở ngẫu nhiên các mẩu nhắn ngắn dễ thương, tạo lý do để người nhận tương tác nhiều lần.
+- **Countdown:** Đếm ngược đến ngày sinh nhật hoặc đếm ngày đến/từ một mốc kỷ niệm.
+- **Bất ngờ ẩn (Easter Egg):** Khi người dùng đọc hết lời chúc hoặc nhấn đủ số lần vào biểu tượng bánh kem/trái tim ở cuối trang, mở ra một đoạn "Tái bút (P.S.)" bí mật nhẹ nhàng.
+- **Phần cuối trang:** Có nút trở lại đầu trang, lời chúc nhỏ và hiệu ứng chạm thả tim/lấp lánh nhẹ (tap-to-sparkle) với cơ chế giới hạn số hạt tối đa (object pooling) để tuyệt đối không tụt FPS.
 
-8. YÊU CẦU ĐẦU RA:
-- Xuất đầy đủ cấu trúc thư mục, lệnh cài đặt các package/component cần thiết và code hoàn chỉnh từng file (`index.html`, `src/style.css`, `src/config/birthday.ts`, `src/App.vue` và toàn bộ các component trong `src/components/`).
-- Không dùng thư viện animation nặng không cần thiết; ưu tiên CSS transition/keyframes mượt mà 60fps.
-- Đảm bảo chạy ngay không lỗi TypeScript sau khi `npm install` và `npm run dev`.
+### 2. Nâng cấp trải nghiệm xem ảnh, đọc lời chúc & nghe nhạc
+- **Chuyện đằng sau 5 ảnh kỷ niệm:** Hỗ trợ hiển thị caption ngắn và ngày kỷ niệm tinh tế (kiểu khung Polaroid hoặc trong Lightbox) để bộ ảnh mang cảm giác kể chuyện.
+- **Cải thiện Carousel & Lightbox:** Cảm giác vuốt tự nhiên trên điện thoại; Lightbox hỗ trợ vuốt trái/phải, xem ảnh trước/kế tiếp, nút đóng lớn dễ bấm và khóa cuộn nền.
+- **Điều khiển lời chúc:** Thêm nút "Đọc lại", "Tạm dừng", "Cuộn nhanh" và nút sao chép lời chúc hoặc chia sẻ trang.
+- **Trải nghiệm nhạc tinh tế:** Thông báo nhạc nhẹ nhàng, không gây phiền; hiển thị tên bài hát đang phát; biểu tượng đĩa nhạc xoay mượt bằng CSS `transform: rotate` (dùng `animation-play-state: paused` khi dừng để tiết kiệm CPU) và hiệu ứng tăng âm lượng dần (fade-in) khi bắt đầu phát.
+
+### 3. Tiện ích giao diện, chế độ hiển thị & Storytelling
+- **Chế độ "Ánh nến" (Candlelight / Soft Night Theme):** Chuyển nhanh giữa tông pastel sáng ban ngày và tông pastel trầm ấm dịu mắt (phù hợp khi mở web lúc nửa đêm), lưu lựa chọn vào `localStorage`.
+- **Kiểm soát hiệu năng cho người dùng:** Nút "Bật/tắt hiệu ứng" để giảm tải thiết bị và chế độ "Tiết kiệm pin" tự động giảm particle/marquee trên điện thoại cấu hình thấp.
+- **Nhịp điệu hiển thị:** Thanh tiến trình đọc siêu mảnh ở mép trên cùng cập nhật bằng `transform: scaleX(...)` (không gây reflow) và hiệu ứng Scroll Reveal nhẹ bằng `opacity` + `translateY`.
+- **Hỗ trợ truy cập (Accessibility):** Hỗ trợ bàn phím (Escape, mũi tên trái/phải...), focus rõ ràng, `aria-label`, độ tương phản tốt và vùng chạm thân thiện trên màn hình cảm ứng.
+
+### Nguyên tắc tích hợp tính năng
+- Chỉ chọn và tích hợp hài hòa những tính năng thực sự phù hợp với bố cục sẵn có trong `repomix-output.xml`; không nhồi nhét làm rối giao diện, giữ đúng tinh thần tinh tế, lãng mạn và gọn gàng.
+- Gom toàn bộ nội dung mẫu mới thêm vào (câu chúc ngẫu nhiên, lời nhắn bí mật, gợi ý mật khẩu, caption kỷ niệm, mốc countdown) vào một file config/data riêng (hoặc nối tiếp file config sẵn có), có ghi chú rõ để chủ web tự thay nội dung cá nhân.
+
+## Quy trình làm việc
+
+1. Phân tích toàn bộ cấu trúc và các file quan trọng trong `repomix-output.xml`.
+2. Liệt kê ngắn gọn các vấn đề hiệu năng hiện tại và các điểm sẽ cải thiện.
+3. Áp dụng thay đổi trực tiếp vào mã nguồn hiện tại (ưu tiên xử lý dứt điểm tối ưu hiệu năng trước, sau đó tích hợp các tính năng mới trên nền đã tối ưu).
+4. Giữ code TypeScript, Vue và Tailwind nhất quán với project.
+5. Tách hoặc tái sử dụng component/composable khi cần để code gọn, sạch và dễ bảo trì.
+6. Không tạo file prompt hoặc tài liệu thừa.
+7. Không xóa hoặc thay đổi nội dung cá nhân ngoài yêu cầu.
+8. Kiểm tra build bằng `npm run build`.
+9. Nếu có lỗi TypeScript hoặc runtime, sửa cho đến khi build thành công hoàn toàn.
+10. Tóm tắt rõ các file đã thay đổi và lý do thay đổi.
+
+## Yêu cầu kiểm thử
+
+- Kiểm tra giao diện trên điện thoại 360px–430px, tablet và desktop.
+- Kiểm tra hoạt động khi bật `prefers-reduced-motion: reduce`, chế độ Ánh nến và chế độ Tiết kiệm pin.
+- Kiểm tra khi ẩn tab rồi quay lại (animation và tài nguyên phải dừng/khôi phục đúng).
+- Kiểm tra đầy đủ: mật khẩu (đúng/sai/gợi ý/khóa lại), mở thư, carousel, lightbox, nhạc, cuộn lời chúc, thổi nến và lọ điều ước.
+- Đảm bảo không bị tràn ngang, không nhảy bố cục và không bị treo khi đổi kích thước màn hình.
+- Đảm bảo không có lỗi TypeScript, console error hoặc memory leak rõ ràng.
+
+Ưu tiên hàng đầu: trang phải đẹp và giàu cảm xúc, nhưng quan trọng nhất là **mượt, nhẹ, ổn định** và dùng tốt trên cả điện thoại yếu lẫn laptop/PC.

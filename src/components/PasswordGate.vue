@@ -4,120 +4,95 @@ import {
   Eye,
   EyeOff,
   Heart,
+  HelpCircle,
   Lock,
+  Moon,
   RotateCcw,
   Sparkles,
   Star,
-} from "@lucide/vue";
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { toast } from "vue-sonner";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-} from "@/components/ui/card";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
-import { BIRTHDAY_CONFIG } from "@/config/birthday";
+  Sun,
+} from '@lucide/vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { toast } from 'vue-sonner'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
+import { useAppPreferences } from '@/composables/useAppPreferences'
+import { useCanvasFx } from '@/composables/useCanvasFx'
+import { BIRTHDAY_CONFIG } from '@/config/birthday'
 
 const emit = defineEmits<{
-  (event: "unlock-start"): void;
-  (event: "unlocked"): void;
-}>();
+  (event: 'unlock-start'): void
+  (event: 'unlocked'): void
+}>()
 
-const PASSCODE_LENGTH = BIRTHDAY_CONFIG.passcode.length;
+const { isCandlelight, toggleCandlelight } = useAppPreferences()
+const canvasFx = useCanvasFx()
+
+const PASSCODE_LENGTH = BIRTHDAY_CONFIG.passcode.length
 const OTP_GROUPS = [
   [0, 1],
   [2, 3],
   [4, 5, 6, 7],
-] as const;
-const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
-const CONFETTI_PALETTE = [
-  "#FFD6E0",
-  "#FFE5EC",
-  "#F9B5C4",
-  "#FFF6CC",
-  "#FDE4A6",
-  "#E87A96",
-  "#FFFFFF",
-];
+] as const
+const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 const DIGIT_BTN_CLASS =
-  "border-blush-200 hover:border-blush-400 hover:bg-blush-50 active:bg-blush-100 text-cocoa-900 size-13 touch-manipulation rounded-full border bg-white text-lg font-semibold shadow-xs transition-transform duration-150 active:scale-92 sm:size-14 sm:text-xl";
+  'border-blush-200 hover:border-blush-400 hover:bg-blush-50 active:bg-blush-100 text-cocoa-900 bg-surface-elevated size-13 touch-manipulation rounded-full border text-lg font-semibold shadow-xs transition-transform duration-150 active:scale-92 sm:size-14 sm:text-xl'
 
-const code = ref("");
-const isMasked = ref(true);
-const isError = ref(false);
-const isUnlocking = ref(false);
+const code = ref('')
+const isMasked = ref(true)
+const showHint = ref(false)
+const isError = ref(false)
+const isUnlocking = ref(false)
 
-const isBusy = computed(() => isError.value || isUnlocking.value);
-let timer: number | undefined;
-
-async function firePastelConfetti() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const { default: confetti } = await import("canvas-confetti");
-  const isCompact = window.innerWidth < 640;
-
-  confetti({
-    particleCount: isCompact ? 28 : 45,
-    spread: 72,
-    origin: { y: 0.56 },
-    colors: CONFETTI_PALETTE,
-    ticks: isCompact ? 140 : 190,
-    gravity: 0.9,
-    disableForReducedMotion: true,
-  });
-}
+const isBusy = computed(() => isError.value || isUnlocking.value)
+let timer: number | undefined
 
 function verifyPasscode(value: string) {
-  if (isBusy.value || value.length !== PASSCODE_LENGTH) return;
+  if (isBusy.value || value.length !== PASSCODE_LENGTH) return
 
   if (value === BIRTHDAY_CONFIG.passcode) {
-    isUnlocking.value = true;
-    emit("unlock-start");
-    void firePastelConfetti();
+    isUnlocking.value = true
+    emit('unlock-start')
+    canvasFx.burstConfetti(0.5, 0.54)
     toast.success(BIRTHDAY_CONFIG.gate.successToastTitle, {
       description: BIRTHDAY_CONFIG.gate.successToastDescription,
-      duration: 3800,
-    });
-    timer = window.setTimeout(() => emit("unlocked"), 520);
-    return;
+      duration: 3600,
+    })
+    timer = window.setTimeout(() => emit('unlocked'), 520)
+    return
   }
 
-  isError.value = true;
+  isError.value = true
   toast.error(BIRTHDAY_CONFIG.gate.wrongToastTitle, {
     description: BIRTHDAY_CONFIG.gate.wrongToastDescription,
     duration: 2800,
-  });
+  })
   timer = window.setTimeout(() => {
-    code.value = "";
-    isError.value = false;
-  }, 800);
+    code.value = ''
+    isError.value = false
+  }, 800)
 }
 
 function appendDigit(digit: string) {
-  if (isBusy.value || code.value.length >= PASSCODE_LENGTH) return;
-  code.value += digit;
+  if (isBusy.value || code.value.length >= PASSCODE_LENGTH) return
+  code.value += digit
 }
 
 function removeLastDigit() {
-  if (isBusy.value || !code.value.length) return;
-  code.value = code.value.slice(0, -1);
+  if (isBusy.value || !code.value.length) return
+  code.value = code.value.slice(0, -1)
 }
 
 function clearDigits() {
-  if (isBusy.value || !code.value.length) return;
-  code.value = "";
+  if (isBusy.value || !code.value.length) return
+  code.value = ''
 }
 
 function handleModelUpdate(next: string | undefined) {
-  if (isBusy.value) return;
-  code.value = (next ?? "").replace(/\D/g, "").slice(0, PASSCODE_LENGTH);
+  if (isBusy.value) return
+  code.value = (next ?? '').replace(/\D/g, '').slice(0, PASSCODE_LENGTH)
 }
 
 function isEditableTarget(target: EventTarget | null) {
@@ -125,57 +100,72 @@ function isEditableTarget(target: EventTarget | null) {
     target instanceof HTMLInputElement ||
     target instanceof HTMLTextAreaElement ||
     (target instanceof HTMLElement && target.isContentEditable)
-  );
+  )
 }
 
 function handleGlobalKeydown(event: KeyboardEvent) {
-  if (isBusy.value || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (isEditableTarget(event.target)) return;
+  if (isBusy.value || event.ctrlKey || event.metaKey || event.altKey) return
+  if (isEditableTarget(event.target)) return
 
   if (/^[0-9]$/.test(event.key)) {
-    event.preventDefault();
-    appendDigit(event.key);
-  } else if (event.key === "Backspace") {
-    event.preventDefault();
-    removeLastDigit();
-  } else if (event.key === "Delete" || event.key === "Escape") {
-    event.preventDefault();
-    clearDigits();
+    event.preventDefault()
+    appendDigit(event.key)
+  } else if (event.key === 'Backspace') {
+    event.preventDefault()
+    removeLastDigit()
+  } else if (event.key === 'Delete' || event.key === 'Escape') {
+    event.preventDefault()
+    clearDigits()
   }
 }
 
 function handleGlobalPaste(event: ClipboardEvent) {
-  if (isBusy.value || isEditableTarget(event.target)) return;
-  const digits = (event.clipboardData?.getData("text") ?? "")
-    .replace(/\D/g, "")
-    .slice(0, PASSCODE_LENGTH);
-  if (!digits) return;
-  event.preventDefault();
-  code.value = digits;
+  if (isBusy.value || isEditableTarget(event.target)) return
+  const digits = (event.clipboardData?.getData('text') ?? '')
+    .replace(/\D/g, '')
+    .slice(0, PASSCODE_LENGTH)
+  if (!digits) return
+  event.preventDefault()
+  code.value = digits
 }
 
 watch(code, (value) => {
-  if (value.length === PASSCODE_LENGTH) verifyPasscode(value);
-});
+  if (value.length === PASSCODE_LENGTH) verifyPasscode(value)
+})
 
 onMounted(() => {
-  window.addEventListener("keydown", handleGlobalKeydown);
-  window.addEventListener("paste", handleGlobalPaste);
-});
+  window.addEventListener('keydown', handleGlobalKeydown)
+  window.addEventListener('paste', handleGlobalPaste)
+})
 
 onBeforeUnmount(() => {
-  window.removeEventListener("keydown", handleGlobalKeydown);
-  window.removeEventListener("paste", handleGlobalPaste);
-  window.clearTimeout(timer);
-});
+  window.removeEventListener('keydown', handleGlobalKeydown)
+  window.removeEventListener('paste', handleGlobalPaste)
+  window.clearTimeout(timer)
+})
 </script>
 
 <template>
   <section
     class="relative z-10 flex min-h-dvh w-full items-center justify-center px-3 py-5 sm:px-6 sm:py-10"
   >
+    <!-- Nút chuyển chế độ Ánh nến ngay góc trên màn khóa -->
+    <Button
+      type="button"
+      variant="outline"
+      size="icon"
+      :aria-label="isCandlelight ? 'Chuyển sang chế độ sáng pastel' : 'Chuyển sang chế độ Ánh nến'"
+      :aria-pressed="isCandlelight"
+      class="bg-cream-50 border-border text-cocoa-900 hover:bg-blush-50 fixed right-3 z-20 size-11 touch-manipulation rounded-full shadow-sm active:scale-95 sm:right-5"
+      style="top: calc(0.75rem + env(safe-area-inset-top))"
+      @click="toggleCandlelight"
+    >
+      <Sun v-if="isCandlelight" class="text-cream-400 size-5" />
+      <Moon v-else class="text-cocoa-700 size-5" />
+    </Button>
+
     <Card
-      class="bg-cream-50 relative w-full max-w-[351px] gap-4 rounded-[2rem] border border-white px-3.5 py-5 shadow-md transition-transform duration-300 sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
+      class="bg-cream-50 border-border relative w-full max-w-[351px] gap-4 rounded-[2rem] border px-3.5 py-5 shadow-md transition-transform duration-300 sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
       :class="{
         'animate-shake-gate ring-destructive/45 ring-3': isError,
         'scale-[1.03]': isUnlocking,
@@ -191,7 +181,7 @@ onBeforeUnmount(() => {
         </Badge>
 
         <div
-          class="bg-blush-100 mx-auto flex size-14 items-center justify-center rounded-full border-2 border-white shadow-sm"
+          class="bg-blush-100 border-border mx-auto flex size-14 items-center justify-center rounded-full border-2 shadow-sm"
         >
           <Lock class="text-primary size-6" :stroke-width="2" />
         </div>
@@ -235,7 +225,7 @@ onBeforeUnmount(() => {
                   :key="idx"
                   :index="idx"
                   :masked="isMasked"
-                  class="border-blush-300 h-10 w-[1.85rem] rounded-xl bg-white text-sm sm:w-[2.25rem] sm:text-base"
+                  class="border-blush-300 h-10 w-[1.85rem] rounded-xl text-sm sm:w-[2.25rem] sm:text-base"
                 />
               </InputOTPGroup>
             </template>
@@ -254,7 +244,7 @@ onBeforeUnmount(() => {
             >
               <Eye v-if="isMasked" class="size-3.5" />
               <EyeOff v-else class="size-3.5" />
-              {{ isMasked ? "Hiện số" : "Ẩn số" }}
+              {{ isMasked ? 'Hiện số' : 'Ẩn số' }}
             </Button>
           </div>
         </div>
@@ -281,7 +271,7 @@ onBeforeUnmount(() => {
             variant="ghost"
             :disabled="isBusy || !code.length"
             aria-label="Xóa toàn bộ"
-            class="border-cream-300 bg-cream-50 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
+            class="border-cream-300 bg-cream-100 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
             @click="clearDigits"
           >
             <RotateCcw class="size-5" />
@@ -307,6 +297,31 @@ onBeforeUnmount(() => {
           >
             <Delete class="size-5" />
           </Button>
+        </div>
+
+        <!-- Nút gợi ý mật khẩu (ẩn mặc định) -->
+        <div class="flex w-full flex-col items-center gap-1.5 pt-0.5">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs"
+            :aria-expanded="showHint"
+            @click="showHint = !showHint"
+          >
+            <HelpCircle class="text-primary size-3.5" />
+            {{ showHint ? 'Ẩn gợi ý' : 'Cần gợi ý?' }}
+          </Button>
+
+          <Transition name="scene-switch">
+            <p
+              v-if="showHint"
+              class="bg-cream-100 border-border text-cocoa-700 rounded-2xl border px-3.5 py-2 text-center text-xs leading-relaxed"
+              role="note"
+            >
+              {{ BIRTHDAY_CONFIG.gate.hint }}
+            </p>
+          </Transition>
         </div>
       </CardContent>
     </Card>

@@ -76,6 +76,8 @@ export const BIRTHDAY_CONFIG = {
   gate: {
     badge: "Chút đôi lời gửi cho em",
     subtitle: "Nhập đúng ngày đặc biệt của em để vào xem nha",
+    /** Gợi ý ẩn mặc định — chỉ hiện khi bấm nút "Cần gợi ý?" */
+    hint: "Gợi ý nhỏ: Ngày sinh của em theo dạng DDMMYYYY (8 chữ số) ♡",
     wrongToastTitle: "Sai rồi đó thấy chưa liuliu",
     wrongToastDescription:
       "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì",
@@ -107,7 +109,7 @@ export const BIRTHDAY_CONFIG = {
     title: "A Thousand Years (Piano & Cello Cover) — The Piano Guys",
     autoplayBlockedTitle: "Bật nhạc lên nghe cho vui tai nha ♪",
     autoplayBlockedDescription:
-      "Trình duyệt chưa cho tự phát nhạc, em bấm vô hình cái đĩa góc màn hình nghen!",
+      "Trình duyệt chưa cho tự phát nhạc, em bấm vô hình cái đĩa góc màn hình nhen!",
     missingFileDescription:
       "Chưa phát được file nhạc trong public/Music/ — kiểm tra lại tên file MP3 nha!",
   },
@@ -225,4 +227,105 @@ export const BIRTHDAY_CONFIG = {
     },
     { heading: true, text: "Chúc em sinh nhật vui vẻ nha!" },
   ] satisfies WishParagraph[],
+
+  /**
+   * -------------------------------------------------------------------
+   * 6. HIỆU ỨNG MỞ PHONG BÌ THƯ (SAU KHI NHẬP ĐÚNG MẬT KHẨU)
+   * -------------------------------------------------------------------
+   */
+  envelope: {
+    badge: "Đã mở khóa thành công",
+    title: "Có Một Bức Thư Nhỏ Gửi Em",
+    subtitle: "Bấm vô con dấu trái tim hoặc nút bên dưới để mở thư nhen ♡",
+    openLabel: "Mở thiệp ngay",
+  },
+
+  /**
+   * -------------------------------------------------------------------
+   * 7. ĐẾM NGƯỢC SINH NHẬT & MỐC NGÀY ĐẶC BIỆT
+   * -------------------------------------------------------------------
+   * Chỉnh ngày/tháng/năm sinh ở đây để countdown tự động tính chính xác.
+   */
+  countdown: {
+    birthMonth: 2,
+    birthDay: 7,
+    birthYear: 2006,
+    todayTitle: "Hôm Nay Là Sinh Nhật Em Đó!",
+    todaySubtitle: "Chúc em một ngày thiệt vui, thiệt trọn vẹn và ngập tràn niềm cười nhen ♡",
+    upcomingLabel: "Đếm ngược tới sinh nhật tiếp theo (07/02)",
+    milestoneLabel: "Em đã mang niềm vui tới thế giới này được",
+  },
+
+  /**
+   * -------------------------------------------------------------------
+   * 8. BÁNH SINH NHẬT & TƯƠNG TÁC THỔI NẾN ƯỚC NGUYỆN
+   * -------------------------------------------------------------------
+   */
+  cake: {
+    badge: "Nghi thức sinh nhật",
+    title: "Ước Một Điều Rồi Thổi Nến Nha",
+    instruction: "Chạm trực tiếp vào từng ngọn nến hoặc bấm nút bên dưới để thổi tắt hết nến.",
+    blowButtonLabel: "Ước một điều & thổi nến",
+    relightButtonLabel: "Thắp lại nến",
+    candleCount: 5,
+    wishUnlockedTitle: "Điều ước đã được gửi lên mây rồi ✨",
+    wishUnlockedText:
+      "Chúc điều em vừa ước sớm thành sự thật. Mong cả năm mới của em nhẹ nhàng, bình yên và gặp toàn chuyện dễ thương nha!",
+  },
+
+  /**
+   * -------------------------------------------------------------------
+   * 9. LỌ ĐIỀU ƯỚC — RÚT NGẪU NHIÊN MẨU NHẮN NHỎ
+   * -------------------------------------------------------------------
+   * Bạn có thể thêm, bớt hoặc sửa từng câu nhắn ngắn trong mảng `notes`.
+   */
+  wishJar: {
+    badge: "Lọ điều ước nhỏ",
+    title: "Rút Một Lời Chúc Nhỏ",
+    subtitle: "Mỗi lần bấm là một mẩu nhắn ngẫu nhiên khác nhau, thử rút coi hôm nay trúng câu gì nè!",
+    drawButtonLabel: "Rút một lời chúc nhỏ",
+    notes: [
+      "Hôm nay em nhớ uống đủ nước và ăn đúng bữa nghe chưa!",
+      "Mỗi khi thấy mệt, nghỉ 10 phút hít thở sâu rồi tính tiếp nha.",
+      "Cười một cái coi nào — cười lên là nhìn sáng bừng liền á.",
+      "Chúc em đi học, đi làm suôn sẻ, deadline né em xa thiệt xa.",
+      "Mong em luôn gặp người thật lòng, tử tế và dịu dàng với em.",
+      "Tối nay nhớ ngủ sớm chút nha, đừng có thức khuya bấm điện thoại hoài.",
+      "Chúc em luôn giữ được sự tự tin và niềm vui từ những điều nhỏ xíu.",
+      "Bữa nào thèm món gì ngon thì tự thưởng cho mình một bữa liền đi!",
+      "Em giỏi hơn em nghĩ nhiều lắm á, cứ vững bụng mà bước tiếp nhen.",
+      "Có chuyện gì khó chịu thì kể anh nghe, không cần giữ trong lòng một mình.",
+      "Chúc túi tiền của em lúc nào cũng rủng rỉnh, mua gì cũng vừa ý.",
+      "Mong năm mới của em có thật nhiều nắng đẹp và những ngày nhẹ đầu.",
+    ],
+  },
+
+  /**
+   * -------------------------------------------------------------------
+   * 10. BẤT NGỜ ẨN — TÁI BÚT (P.S.)
+   * -------------------------------------------------------------------
+   * Mở ra khi em đọc hết khung lời chúc HOẶC bấm đủ `unlockTaps` lần
+   * vào biểu tượng bánh kem / trái tim ở cuối trang.
+   */
+  secretPostscript: {
+    triggerHint: "Bấm đủ 5 lần vào biểu tượng nhỏ ở trên (hoặc đọc hết thư) để mở bí mật nha",
+    unlockTaps: 5,
+    badge: "Bí mật nhỏ vừa mở",
+    title: "Tái bút (P.S.)",
+    paragraphs: [
+      "Nếu em đọc được tới dòng này nghĩa là em đã kiên nhẫn đi hết góc nhỏ anh làm rồi đó.",
+      "Cảm ơn em đã dành chút thời gian mở quà, coi hình và đọc hết mấy dòng lủng củng này nha.",
+      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày — sinh nhật thật vui nhen!",
+    ],
+  },
+
+  /**
+   * -------------------------------------------------------------------
+   * 11. THÔNG TIN KHI BẤM CHIA SẺ TRANG
+   * -------------------------------------------------------------------
+   */
+  share: {
+    title: "Chúc Mừng Sinh Nhật Em Thơ ♡",
+    text: "Một góc nhỏ lưu giữ lời chúc và vài tấm hình dễ thương gửi tặng ngày sinh nhật em.",
+  },
 } as const;

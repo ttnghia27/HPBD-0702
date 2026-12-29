@@ -1,0 +1,3956 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  favicon.svg
+  HPBD.ico
+  HPBD.webp
+  icons.svg
+src/
+  assets/
+    hero.png
+    vite.svg
+    vue.svg
+  components/
+    ui/
+      badge/
+        Badge.vue
+        index.ts
+      button/
+        Button.vue
+        index.ts
+      card/
+        Card.vue
+        CardAction.vue
+        CardContent.vue
+        CardDescription.vue
+        CardFooter.vue
+        CardHeader.vue
+        CardTitle.vue
+        index.ts
+      carousel/
+        Carousel.vue
+        CarouselContent.vue
+        CarouselItem.vue
+        CarouselNext.vue
+        CarouselPrevious.vue
+        index.ts
+        interface.ts
+        useCarousel.ts
+      dialog/
+        Dialog.vue
+        DialogClose.vue
+        DialogContent.vue
+        DialogDescription.vue
+        DialogFooter.vue
+        DialogHeader.vue
+        DialogOverlay.vue
+        DialogScrollContent.vue
+        DialogTitle.vue
+        DialogTrigger.vue
+        index.ts
+      input-otp/
+        index.ts
+        InputOTP.vue
+        InputOTPGroup.vue
+        InputOTPSeparator.vue
+        InputOTPSlot.vue
+      sonner/
+        index.ts
+        Sonner.vue
+      tooltip/
+        index.ts
+        Tooltip.vue
+        TooltipContent.vue
+        TooltipProvider.vue
+        TooltipTrigger.vue
+    FeaturedMemories.vue
+    FloatingDecor.vue
+    FloatingMusicPlayer.vue
+    HelloWorld.vue
+    NetflixMarqueeBg.vue
+    PasswordGate.vue
+    ScrollingWish.vue
+  config/
+    birthday.ts
+  lib/
+    utils.ts
+  App.vue
+  main.ts
+  style.css
+.gitignore
+AIAgent.md
+components.json
+index.html
+package.json
+README.md
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="public/icons.svg">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+  </symbol>
+  <symbol id="discord-icon" viewBox="0 0 20 19">
+    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+  </symbol>
+  <symbol id="documentation-icon" viewBox="0 0 21 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+  </symbol>
+  <symbol id="github-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+  </symbol>
+  <symbol id="social-icon" viewBox="0 0 20 20">
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+  </symbol>
+  <symbol id="x-icon" viewBox="0 0 19 19">
+    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+  </symbol>
+</svg>
+</file>
+
+<file path="src/assets/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
+</file>
+
+<file path="src/assets/vue.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="37.07" height="36" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 198"><path fill="#41B883" d="M204.8 0H256L128 220.8L0 0h97.92L128 51.2L157.44 0h47.36Z"></path><path fill="#41B883" d="m0 0l128 220.8L256 0h-51.2L128 132.48L50.56 0H0Z"></path><path fill="#35495E" d="M50.56 0L128 133.12L204.8 0h-47.36L128 51.2L97.92 0H50.56Z"></path></svg>
+</file>
+
+<file path="src/components/ui/badge/Badge.vue">
+<script setup lang="ts">
+import type { PrimitiveProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import type { BadgeVariants } from "."
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import { Primitive } from "reka-ui"
+import { badgeVariants } from "."
+
+const props = defineProps<PrimitiveProps & {
+  variant?: BadgeVariants["variant"]
+  class?: HTMLAttributes["class"]
+}>()
+
+const delegatedProps = reactiveOmit(props, "class")
+</script>
+
+<template>
+  <Primitive
+    data-slot="badge"
+    :class="cn(badgeVariants({ variant }), props.class)"
+    v-bind="delegatedProps"
+  >
+    <slot />
+  </Primitive>
+</template>
+</file>
+
+<file path="src/components/ui/badge/index.ts">
+import type { VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
+
+export { default as Badge } from "./Badge.vue"
+
+export const badgeVariants = cva(
+  "inline-flex items-center justify-center rounded-full border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden",
+  {
+    variants: {
+      variant: {
+        default:
+          "border-transparent bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
+        secondary:
+          "border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
+        destructive:
+         "border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+        outline:
+          "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+)
+export type BadgeVariants = VariantProps<typeof badgeVariants>
+</file>
+
+<file path="src/components/ui/button/Button.vue">
+<script setup lang="ts">
+import type { PrimitiveProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import type { ButtonVariants } from "."
+import { cn } from "cn"
+import { Primitive } from "reka-ui"
+import { buttonVariants } from "."
+
+interface Props extends PrimitiveProps {
+  variant?: ButtonVariants["variant"]
+  size?: ButtonVariants["size"]
+  class?: HTMLAttributes["class"]
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  as: "button",
+})
+</script>
+
+<template>
+  <Primitive
+    data-slot="button"
+    :data-variant="variant"
+    :data-size="size"
+    :as="as"
+    :as-child="asChild"
+    :class="cn(buttonVariants({ variant, size }), props.class)"
+  >
+    <slot />
+  </Primitive>
+</template>
+</file>
+
+<file path="src/components/ui/button/index.ts">
+import type { VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
+
+export { default as Button } from "./Button.vue"
+
+export const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  {
+    variants: {
+      variant: {
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary/90",
+        destructive:
+          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+        outline:
+          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost:
+          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        "default": "h-9 px-4 py-2 has-[>svg]:px-3",
+        "xs": "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
+        "sm": "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
+        "lg": "h-10 rounded-md px-6 has-[>svg]:px-4",
+        "icon": "size-9",
+        "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-8",
+        "icon-lg": "size-10",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  },
+)
+export type ButtonVariants = VariantProps<typeof buttonVariants>
+</file>
+
+<file path="src/components/ui/card/Card.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <div
+    data-slot="card"
+    :class="
+      cn(
+        'bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm',
+        props.class,
+      )
+    "
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/card/CardAction.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <div
+    data-slot="card-action"
+    :class="cn('col-start-2 row-span-2 row-start-1 self-start justify-self-end', props.class)"
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/card/CardContent.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <div
+    data-slot="card-content"
+    :class="cn('px-6', props.class)"
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/card/CardDescription.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <p
+    data-slot="card-description"
+    :class="cn('text-muted-foreground text-sm', props.class)"
+  >
+    <slot />
+  </p>
+</template>
+</file>
+
+<file path="src/components/ui/card/CardFooter.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <div
+    data-slot="card-footer"
+    :class="cn('flex items-center px-6 [.border-t]:pt-6', props.class)"
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/card/CardHeader.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <div
+    data-slot="card-header"
+    :class="cn('@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6', props.class)"
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/card/CardTitle.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <h3
+    data-slot="card-title"
+    :class="cn('leading-none font-semibold', props.class)"
+  >
+    <slot />
+  </h3>
+</template>
+</file>
+
+<file path="src/components/ui/card/index.ts">
+export { default as Card } from "./Card.vue"
+export { default as CardAction } from "./CardAction.vue"
+export { default as CardContent } from "./CardContent.vue"
+export { default as CardDescription } from "./CardDescription.vue"
+export { default as CardFooter } from "./CardFooter.vue"
+export { default as CardHeader } from "./CardHeader.vue"
+export { default as CardTitle } from "./CardTitle.vue"
+</file>
+
+<file path="src/components/ui/carousel/Carousel.vue">
+<script setup lang="ts">
+import type { CarouselEmits, CarouselProps, WithClassAsProps } from "./interface"
+import { cn } from "cn"
+import { useProvideCarousel } from "./useCarousel"
+
+const props = withDefaults(defineProps<CarouselProps & WithClassAsProps>(), {
+  orientation: "horizontal",
+})
+
+const emits = defineEmits<CarouselEmits>()
+
+const { canScrollNext, canScrollPrev, carouselApi, carouselRef, orientation, scrollNext, scrollPrev } = useProvideCarousel(props, emits)
+
+defineExpose({
+  canScrollNext,
+  canScrollPrev,
+  carouselApi,
+  carouselRef,
+  orientation,
+  scrollNext,
+  scrollPrev,
+})
+
+function onKeyDown(event: KeyboardEvent) {
+  const prevKey = props.orientation === "vertical" ? "ArrowUp" : "ArrowLeft"
+  const nextKey = props.orientation === "vertical" ? "ArrowDown" : "ArrowRight"
+
+  if (event.key === prevKey) {
+    event.preventDefault()
+    scrollPrev()
+
+    return
+  }
+
+  if (event.key === nextKey) {
+    event.preventDefault()
+    scrollNext()
+  }
+}
+</script>
+
+<template>
+  <div
+    data-slot="carousel"
+    :class="cn('relative', props.class)"
+    role="region"
+    aria-roledescription="carousel"
+    tabindex="0"
+    @keydown="onKeyDown"
+  >
+    <slot :can-scroll-next :can-scroll-prev :carousel-api :carousel-ref :orientation :scroll-next :scroll-prev />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/carousel/CarouselContent.vue">
+<script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
+import type { WithClassAsProps } from './interface'
+import { cn } from 'cn'
+import { useCarousel } from './useCarousel'
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const props = defineProps<WithClassAsProps>()
+
+const { carouselRef, orientation } = useCarousel()
+
+function setCarouselRef(el: Element | ComponentPublicInstance | null) {
+  carouselRef.value = el instanceof HTMLElement ? el : undefined
+}
+</script>
+
+<template>
+  <div
+    :ref="setCarouselRef"
+    data-slot="carousel-content"
+    class="overflow-hidden"
+  >
+    <div
+      :class="
+        cn(
+          'flex',
+          orientation === 'horizontal' ? '-ml-4' : '-mt-4 flex-col',
+          props.class,
+        )"
+      v-bind="$attrs"
+    >
+      <slot />
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/carousel/CarouselItem.vue">
+<script setup lang="ts">
+import type { WithClassAsProps } from "./interface"
+import { cn } from "cn"
+import { useCarousel } from "./useCarousel"
+
+const props = defineProps<WithClassAsProps>()
+
+const { orientation } = useCarousel()
+</script>
+
+<template>
+  <div
+    data-slot="carousel-item"
+    role="group"
+    aria-roledescription="slide"
+    :class="cn(
+      'min-w-0 shrink-0 grow-0 basis-full',
+      orientation === 'horizontal' ? 'pl-4' : 'pt-4',
+      props.class,
+    )"
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/carousel/CarouselNext.vue">
+<script setup lang="ts">
+import type { WithClassAsProps } from "./interface"
+import type { ButtonVariants } from '@/components/ui/button'
+import { ArrowRight } from "@lucide/vue"
+import { cn } from "cn"
+import { Button } from '@/components/ui/button'
+import { useCarousel } from "./useCarousel"
+
+const props = withDefaults(defineProps<{
+  variant?: ButtonVariants["variant"]
+  size?: ButtonVariants["size"]
+}
+& WithClassAsProps>(), {
+  variant: "outline",
+  size: "icon",
+})
+
+const { orientation, canScrollNext, scrollNext } = useCarousel()
+</script>
+
+<template>
+  <Button
+    data-slot="carousel-next"
+    :disabled="!canScrollNext"
+    :class="cn(
+      'absolute size-8 rounded-full',
+      orientation === 'horizontal'
+        ? 'top-1/2 -right-12 -translate-y-1/2'
+        : '-bottom-12 left-1/2 -translate-x-1/2 rotate-90',
+      props.class,
+    )"
+    :variant="variant"
+    :size="size"
+    @click="scrollNext"
+  >
+    <slot>
+      <ArrowRight />
+      <span class="sr-only">Next Slide</span>
+    </slot>
+  </Button>
+</template>
+</file>
+
+<file path="src/components/ui/carousel/CarouselPrevious.vue">
+<script setup lang="ts">
+import type { WithClassAsProps } from "./interface"
+import type { ButtonVariants } from '@/components/ui/button'
+import { ArrowLeft } from "@lucide/vue"
+import { cn } from "cn"
+import { Button } from '@/components/ui/button'
+import { useCarousel } from "./useCarousel"
+
+const props = withDefaults(defineProps<{
+  variant?: ButtonVariants["variant"]
+  size?: ButtonVariants["size"]
+}
+& WithClassAsProps>(), {
+  variant: "outline",
+  size: "icon",
+})
+
+const { orientation, canScrollPrev, scrollPrev } = useCarousel()
+</script>
+
+<template>
+  <Button
+    data-slot="carousel-previous"
+    :disabled="!canScrollPrev"
+    :class="cn(
+      'absolute size-8 rounded-full',
+      orientation === 'horizontal'
+        ? 'top-1/2 -left-12 -translate-y-1/2'
+        : '-top-12 left-1/2 -translate-x-1/2 rotate-90',
+      props.class,
+    )"
+    :variant="variant"
+    :size="size"
+    @click="scrollPrev"
+  >
+    <slot>
+      <ArrowLeft />
+      <span class="sr-only">Previous Slide</span>
+    </slot>
+  </Button>
+</template>
+</file>
+
+<file path="src/components/ui/carousel/index.ts">
+export { default as Carousel } from "./Carousel.vue"
+export { default as CarouselContent } from "./CarouselContent.vue"
+export { default as CarouselItem } from "./CarouselItem.vue"
+export { default as CarouselNext } from "./CarouselNext.vue"
+export { default as CarouselPrevious } from "./CarouselPrevious.vue"
+export type {
+  UnwrapRefCarouselApi as CarouselApi,
+} from "./interface"
+
+export { useCarousel } from "./useCarousel"
+</file>
+
+<file path="src/components/ui/carousel/interface.ts">
+import type useEmblaCarousel from "embla-carousel-vue"
+import type {
+  EmblaCarouselVueType,
+} from "embla-carousel-vue"
+import type { HTMLAttributes, UnwrapRef } from "vue"
+
+type CarouselApi = EmblaCarouselVueType[1]
+type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
+type CarouselOptions = UseCarouselParameters[0]
+type CarouselPlugin = UseCarouselParameters[1]
+
+export type UnwrapRefCarouselApi = UnwrapRef<CarouselApi>
+
+export interface CarouselProps {
+  opts?: CarouselOptions
+  plugins?: CarouselPlugin
+  orientation?: "horizontal" | "vertical"
+}
+
+export interface CarouselEmits {
+  (e: "init-api", payload: UnwrapRefCarouselApi): void
+}
+
+export interface WithClassAsProps {
+  class?: HTMLAttributes["class"]
+}
+</file>
+
+<file path="src/components/ui/carousel/useCarousel.ts">
+import type { UnwrapRefCarouselApi as CarouselApi, CarouselEmits, CarouselProps } from "./interface"
+import { createInjectionState } from "@vueuse/core"
+import emblaCarouselVue from "embla-carousel-vue"
+import { onMounted, ref } from "vue"
+
+const [useProvideCarousel, useInjectCarousel] = createInjectionState(
+  ({
+    opts,
+    orientation,
+    plugins,
+  }: CarouselProps, emits: CarouselEmits) => {
+    const [emblaNode, emblaApi] = emblaCarouselVue({
+      ...opts,
+      axis: orientation === "horizontal" ? "x" : "y",
+    }, plugins)
+
+    function scrollPrev() {
+      emblaApi.value?.scrollPrev()
+    }
+    function scrollNext() {
+      emblaApi.value?.scrollNext()
+    }
+
+    const canScrollNext = ref(false)
+    const canScrollPrev = ref(false)
+
+    function onSelect(api: CarouselApi) {
+      canScrollNext.value = api?.canScrollNext() || false
+      canScrollPrev.value = api?.canScrollPrev() || false
+    }
+
+    onMounted(() => {
+      if (!emblaApi.value)
+        return
+
+      emblaApi.value?.on("init", onSelect)
+      emblaApi.value?.on("reInit", onSelect)
+      emblaApi.value?.on("select", onSelect)
+
+      emits("init-api", emblaApi.value)
+    })
+
+    return { carouselRef: emblaNode, carouselApi: emblaApi, canScrollPrev, canScrollNext, scrollPrev, scrollNext, orientation }
+  },
+)
+
+function useCarousel() {
+  const carouselState = useInjectCarousel()
+
+  if (!carouselState)
+    throw new Error("useCarousel must be used within a <Carousel />")
+
+  return carouselState
+}
+
+export { useCarousel, useProvideCarousel }
+</file>
+
+<file path="src/components/ui/dialog/Dialog.vue">
+<script setup lang="ts">
+import type { DialogRootEmits, DialogRootProps } from "reka-ui"
+import { DialogRoot, useForwardPropsEmits } from "reka-ui"
+
+const props = defineProps<DialogRootProps>()
+const emits = defineEmits<DialogRootEmits>()
+
+const forwarded = useForwardPropsEmits(props, emits)
+</script>
+
+<template>
+  <DialogRoot
+    v-slot="slotProps"
+    data-slot="dialog"
+    v-bind="forwarded"
+  >
+    <slot v-bind="slotProps" />
+  </DialogRoot>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogClose.vue">
+<script setup lang="ts">
+import type { DialogCloseProps } from "reka-ui"
+import { DialogClose } from "reka-ui"
+
+const props = defineProps<DialogCloseProps>()
+</script>
+
+<template>
+  <DialogClose
+    data-slot="dialog-close"
+    v-bind="props"
+  >
+    <slot />
+  </DialogClose>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogContent.vue">
+<script setup lang="ts">
+import type { DialogContentEmits, DialogContentProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import { X } from "@lucide/vue"
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import {
+  DialogClose,
+  DialogContent,
+  DialogPortal,
+  useForwardPropsEmits,
+} from "reka-ui"
+import DialogOverlay from "./DialogOverlay.vue"
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const props = withDefaults(defineProps<DialogContentProps & { class?: HTMLAttributes["class"], showCloseButton?: boolean }>(), {
+  showCloseButton: true,
+})
+const emits = defineEmits<DialogContentEmits>()
+
+const delegatedProps = reactiveOmit(props, "class")
+
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
+</script>
+
+<template>
+  <DialogPortal>
+    <DialogOverlay />
+    <DialogContent
+      data-slot="dialog-content"
+      v-bind="{ ...$attrs, ...forwarded }"
+      :class="
+        cn(
+          'bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 sm:max-w-lg',
+          props.class,
+        )"
+    >
+      <slot />
+
+      <DialogClose
+        v-if="showCloseButton"
+        data-slot="dialog-close"
+        class="ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+      >
+        <X />
+        <span class="sr-only">Close</span>
+      </DialogClose>
+    </DialogContent>
+  </DialogPortal>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogDescription.vue">
+<script setup lang="ts">
+import type { DialogDescriptionProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import { DialogDescription, useForwardProps } from "reka-ui"
+
+const props = defineProps<DialogDescriptionProps & { class?: HTMLAttributes["class"] }>()
+
+const delegatedProps = reactiveOmit(props, "class")
+
+const forwardedProps = useForwardProps(delegatedProps)
+</script>
+
+<template>
+  <DialogDescription
+    data-slot="dialog-description"
+    v-bind="forwardedProps"
+    :class="cn('text-muted-foreground text-sm', props.class)"
+  >
+    <slot />
+  </DialogDescription>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogFooter.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+import { DialogClose } from "reka-ui"
+import { Button } from '@/components/ui/button'
+
+const props = withDefaults(defineProps<{
+  class?: HTMLAttributes["class"]
+  showCloseButton?: boolean
+}>(), {
+  showCloseButton: false,
+})
+</script>
+
+<template>
+  <div
+    data-slot="dialog-footer"
+    :class="cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', props.class)"
+  >
+    <slot />
+    <DialogClose v-if="showCloseButton" as-child>
+      <Button variant="outline">
+        Close
+      </Button>
+    </DialogClose>
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogHeader.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { cn } from "cn"
+
+const props = defineProps<{
+  class?: HTMLAttributes["class"]
+}>()
+</script>
+
+<template>
+  <div
+    data-slot="dialog-header"
+    :class="cn('flex flex-col gap-2 text-center sm:text-left', props.class)"
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogOverlay.vue">
+<script setup lang="ts">
+import type { DialogOverlayProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import { DialogOverlay } from "reka-ui"
+
+const props = defineProps<DialogOverlayProps & { class?: HTMLAttributes["class"] }>()
+
+const delegatedProps = reactiveOmit(props, "class")
+</script>
+
+<template>
+  <DialogOverlay
+    data-slot="dialog-overlay"
+    v-bind="delegatedProps"
+    :class="cn('data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/80', props.class)"
+  >
+    <slot />
+  </DialogOverlay>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogScrollContent.vue">
+<script setup lang="ts">
+import type { DialogContentEmits, DialogContentProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import { X } from "@lucide/vue"
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import {
+  DialogClose,
+  DialogContent,
+  DialogOverlay,
+  DialogPortal,
+  useForwardPropsEmits,
+} from "reka-ui"
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const props = defineProps<DialogContentProps & { class?: HTMLAttributes["class"] }>()
+const emits = defineEmits<DialogContentEmits>()
+
+const delegatedProps = reactiveOmit(props, "class")
+
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
+</script>
+
+<template>
+  <DialogPortal>
+    <DialogOverlay
+      class="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+    >
+      <DialogContent
+        :class="
+          cn(
+            'relative z-50 grid w-full max-w-lg my-8 gap-4 border border-border bg-background p-6 shadow-lg duration-200 sm:rounded-lg md:w-full',
+            props.class,
+          )
+        "
+        v-bind="{ ...$attrs, ...forwarded }"
+        @pointer-down-outside="(event) => {
+          const originalEvent = event.detail.originalEvent;
+          const target = originalEvent.target as HTMLElement;
+          if (originalEvent.offsetX > target.clientWidth || originalEvent.offsetY > target.clientHeight) {
+            event.preventDefault();
+          }
+        }"
+      >
+        <slot />
+
+        <DialogClose
+          class="absolute top-4 right-4 p-0.5 transition-colors rounded-md hover:bg-secondary"
+        >
+          <X class="w-4 h-4" />
+          <span class="sr-only">Close</span>
+        </DialogClose>
+      </DialogContent>
+    </DialogOverlay>
+  </DialogPortal>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogTitle.vue">
+<script setup lang="ts">
+import type { DialogTitleProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import { DialogTitle, useForwardProps } from "reka-ui"
+
+const props = defineProps<DialogTitleProps & { class?: HTMLAttributes["class"] }>()
+
+const delegatedProps = reactiveOmit(props, "class")
+
+const forwardedProps = useForwardProps(delegatedProps)
+</script>
+
+<template>
+  <DialogTitle
+    data-slot="dialog-title"
+    v-bind="forwardedProps"
+    :class="cn('text-lg leading-none font-semibold', props.class)"
+  >
+    <slot />
+  </DialogTitle>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/DialogTrigger.vue">
+<script setup lang="ts">
+import type { DialogTriggerProps } from "reka-ui"
+import { DialogTrigger } from "reka-ui"
+
+const props = defineProps<DialogTriggerProps>()
+</script>
+
+<template>
+  <DialogTrigger
+    data-slot="dialog-trigger"
+    v-bind="props"
+  >
+    <slot />
+  </DialogTrigger>
+</template>
+</file>
+
+<file path="src/components/ui/dialog/index.ts">
+export { default as Dialog } from "./Dialog.vue"
+export { default as DialogClose } from "./DialogClose.vue"
+export { default as DialogContent } from "./DialogContent.vue"
+export { default as DialogDescription } from "./DialogDescription.vue"
+export { default as DialogFooter } from "./DialogFooter.vue"
+export { default as DialogHeader } from "./DialogHeader.vue"
+export { default as DialogOverlay } from "./DialogOverlay.vue"
+export { default as DialogScrollContent } from "./DialogScrollContent.vue"
+export { default as DialogTitle } from "./DialogTitle.vue"
+export { default as DialogTrigger } from "./DialogTrigger.vue"
+</file>
+
+<file path="src/components/ui/input-otp/index.ts">
+export { default as InputOTP } from "./InputOTP.vue"
+export { default as InputOTPGroup } from "./InputOTPGroup.vue"
+export { default as InputOTPSeparator } from "./InputOTPSeparator.vue"
+export { default as InputOTPSlot } from "./InputOTPSlot.vue"
+</file>
+
+<file path="src/components/ui/input-otp/InputOTP.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import type { OTPInputEmits, OTPInputProps } from 'vue-input-otp'
+import { reactiveOmit } from '@vueuse/core'
+import { cn } from 'cn'
+import { useForwardPropsEmits } from 'reka-ui'
+import { OTPInput } from 'vue-input-otp'
+
+const props = defineProps<
+  OTPInputProps & {
+    class?: HTMLAttributes['class']
+    modelValue?: string
+  }
+>()
+
+const emits = defineEmits<
+  OTPInputEmits & {
+    (event: 'update:modelValue', value: string | undefined): void
+  }
+>()
+
+const delegatedProps = reactiveOmit(props, 'class')
+
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
+</script>
+
+<template>
+  <OTPInput
+    v-slot="slotProps"
+    v-bind="forwarded"
+    :container-class="cn('flex items-center gap-2 has-disabled:opacity-50', props.class)"
+    data-slot="input-otp"
+    class="disabled:cursor-not-allowed"
+  >
+    <slot v-bind="slotProps" />
+  </OTPInput>
+</template>
+</file>
+
+<file path="src/components/ui/input-otp/InputOTPGroup.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import { useForwardProps } from "reka-ui"
+
+const props = defineProps<{ class?: HTMLAttributes["class"] }>()
+
+const delegatedProps = reactiveOmit(props, "class")
+
+const forwarded = useForwardProps(delegatedProps)
+</script>
+
+<template>
+  <div
+    data-slot="input-otp-group"
+    v-bind="forwarded"
+    :class="cn('flex items-center', props.class)"
+  >
+    <slot />
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/input-otp/InputOTPSeparator.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from "vue"
+import { MinusIcon } from "@lucide/vue"
+import { useForwardProps } from "reka-ui"
+
+const props = defineProps<{ class?: HTMLAttributes["class"] }>()
+
+const forwarded = useForwardProps(props)
+</script>
+
+<template>
+  <div
+    data-slot="input-otp-separator"
+    role="separator"
+    v-bind="forwarded"
+  >
+    <slot>
+      <MinusIcon />
+    </slot>
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/input-otp/InputOTPSlot.vue">
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+import { Heart } from '@lucide/vue'
+import { reactiveOmit } from '@vueuse/core'
+import { cn } from 'cn'
+import { useForwardProps } from 'reka-ui'
+import { computed } from 'vue'
+import { useVueOTPContext } from 'vue-input-otp'
+
+const props = defineProps<{
+  index: number
+  class?: HTMLAttributes['class']
+  /** Nếu bật true, ký tự đã nhập sẽ hiện biểu tượng trái tim bí mật */
+  masked?: boolean
+}>()
+
+const delegatedProps = reactiveOmit(props, 'class', 'masked')
+
+const forwarded = useForwardProps(delegatedProps)
+
+const context = useVueOTPContext()
+
+const slot = computed(() => context?.value.slots[props.index])
+</script>
+
+<template>
+  <div
+    v-bind="forwarded"
+    data-slot="input-otp-slot"
+    :data-active="slot?.isActive"
+    :class="
+      cn(
+        'data-[active=true]:border-ring data-[active=true]:ring-ring/45 data-[active=true]:aria-invalid:ring-destructive/20 aria-invalid:border-destructive border-input relative flex h-10 w-9 items-center justify-center rounded-xl border bg-white/70 text-base font-semibold text-foreground shadow-xs transition-all duration-200 outline-none data-[active=true]:z-10 data-[active=true]:scale-105 data-[active=true]:bg-white/95 data-[active=true]:ring-3',
+        props.class,
+      )
+    "
+  >
+    <template v-if="slot?.char">
+      <Heart
+        v-if="props.masked"
+        class="size-3.5 fill-primary text-primary transition-transform duration-200"
+      />
+      <span v-else class="leading-none">{{ slot.char }}</span>
+    </template>
+    <div
+      v-if="slot?.hasFakeCaret"
+      class="pointer-events-none absolute inset-0 flex items-center justify-center"
+    >
+      <div class="animate-caret-blink bg-primary h-4 w-0.5 rounded-full" />
+    </div>
+  </div>
+</template>
+</file>
+
+<file path="src/components/ui/sonner/index.ts">
+export { default as Toaster } from "./Sonner.vue"
+</file>
+
+<file path="src/components/ui/sonner/Sonner.vue">
+<script lang="ts" setup>
+import type { ToasterProps } from "vue-sonner"
+import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon, XIcon } from "@lucide/vue"
+import { cn } from "cn"
+import { Toaster as Sonner } from "vue-sonner"
+
+const props = defineProps<ToasterProps>()
+</script>
+
+<template>
+  <Sonner
+    :class="cn('toaster group', props.class)"
+    :style="{
+      '--normal-bg': 'var(--popover)',
+      '--normal-text': 'var(--popover-foreground)',
+      '--normal-border': 'var(--border)',
+      '--border-radius': 'var(--radius)',
+    }"
+    v-bind="props"
+  >
+    <template #success-icon>
+      <CircleCheckIcon class="size-4" />
+    </template>
+    <template #info-icon>
+      <InfoIcon class="size-4" />
+    </template>
+    <template #warning-icon>
+      <TriangleAlertIcon class="size-4" />
+    </template>
+    <template #error-icon>
+      <OctagonXIcon class="size-4" />
+    </template>
+    <template #loading-icon>
+      <div>
+        <Loader2Icon class="size-4 animate-spin" />
+      </div>
+    </template>
+    <template #close-icon>
+      <XIcon class="size-4" />
+    </template>
+  </Sonner>
+</template>
+</file>
+
+<file path="src/components/ui/tooltip/index.ts">
+export { default as Tooltip } from "./Tooltip.vue"
+export { default as TooltipContent } from "./TooltipContent.vue"
+export { default as TooltipProvider } from "./TooltipProvider.vue"
+export { default as TooltipTrigger } from "./TooltipTrigger.vue"
+</file>
+
+<file path="src/components/ui/tooltip/Tooltip.vue">
+<script setup lang="ts">
+import type { TooltipRootEmits, TooltipRootProps } from "reka-ui"
+import { TooltipRoot, useForwardPropsEmits } from "reka-ui"
+
+const props = defineProps<TooltipRootProps>()
+const emits = defineEmits<TooltipRootEmits>()
+
+const forwarded = useForwardPropsEmits(props, emits)
+</script>
+
+<template>
+  <TooltipRoot
+    v-slot="slotProps"
+    data-slot="tooltip"
+    v-bind="forwarded"
+  >
+    <slot v-bind="slotProps" />
+  </TooltipRoot>
+</template>
+</file>
+
+<file path="src/components/ui/tooltip/TooltipContent.vue">
+<script setup lang="ts">
+import type { TooltipContentEmits, TooltipContentProps } from "reka-ui"
+import type { HTMLAttributes } from "vue"
+import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
+import { TooltipArrow, TooltipContent, TooltipPortal, useForwardPropsEmits } from "reka-ui"
+
+defineOptions({
+  inheritAttrs: false,
+})
+
+const props = withDefaults(defineProps<TooltipContentProps & { class?: HTMLAttributes["class"] }>(), {
+  sideOffset: 4,
+})
+
+const emits = defineEmits<TooltipContentEmits>()
+
+const delegatedProps = reactiveOmit(props, "class")
+const forwarded = useForwardPropsEmits(delegatedProps, emits)
+</script>
+
+<template>
+  <TooltipPortal>
+    <TooltipContent
+      data-slot="tooltip-content"
+      v-bind="{ ...forwarded, ...$attrs }"
+      :class="cn('bg-foreground text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-fit rounded-md px-3 py-1.5 text-xs text-balance', props.class)"
+    >
+      <slot />
+
+      <TooltipArrow class="bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-xs" />
+    </TooltipContent>
+  </TooltipPortal>
+</template>
+</file>
+
+<file path="src/components/ui/tooltip/TooltipProvider.vue">
+<script setup lang="ts">
+import type { TooltipProviderProps } from "reka-ui"
+import { TooltipProvider } from "reka-ui"
+
+const props = withDefaults(defineProps<TooltipProviderProps>(), {
+  delayDuration: 0,
+})
+</script>
+
+<template>
+  <TooltipProvider v-bind="props">
+    <slot />
+  </TooltipProvider>
+</template>
+</file>
+
+<file path="src/components/ui/tooltip/TooltipTrigger.vue">
+<script setup lang="ts">
+import type { TooltipTriggerProps } from "reka-ui"
+import { TooltipTrigger } from "reka-ui"
+
+const props = defineProps<TooltipTriggerProps>()
+</script>
+
+<template>
+  <TooltipTrigger
+    data-slot="tooltip-trigger"
+    v-bind="props"
+  >
+    <slot />
+  </TooltipTrigger>
+</template>
+</file>
+
+<file path="src/lib/utils.ts">
+export { cn } from "cn"
+</file>
+
+<file path="src/main.ts">
+import { createApp } from 'vue'
+import 'vue-sonner/style.css'
+import './style.css'
+import App from './App.vue'
+
+createApp(App).mount('#app')
+</file>
+
+<file path="AIAgent.md">
+Hãy đóng vai một Senior Frontend Developer & UI/UX Designer giàu kinh nghiệm. Hãy thiết kế và viết mã nguồn hoàn chỉnh cho một trang web chúc mừng sinh nhật người yêu sử dụng hệ sinh thái Vue hiện đại với các yêu cầu kỹ thuật và giao diện chi tiết sau:
+
+1. CÔNG NGHỆ & KIẾN TRÚC DỰ ÁN:
+- Framework: Vue 3 (Composition API với `<script setup lang="ts">`), khởi tạo bằng Vite + TypeScript.
+- Styling: Tailwind CSS v4 (cấu hình qua plugin `@tailwindcss/vite`, sử dụng `@import "tailwindcss";` và khai báo biến màu/font trong `@theme inline`).
+- UI Component Library: `shadcn-vue` (xây dựng trên Reka UI, ưu tiên phong cách bo tròn mềm mại như preset/style `maia`). Dùng đúng các component hiện hành của shadcn-vue:
+  - `Card`, `Button`, `Badge`, `Tooltip`
+  - `InputOTP` (không dùng `pin-input` cũ) cho ô nhập mật mã 8 số
+  - `Carousel` để vuốt 5 tấm ảnh chính mượt mà trên điện thoại
+  - `Dialog` để phóng to ảnh (lightbox) hoặc xem lại lời chúc/ghi chú chi tiết
+  - `Sonner` (không dùng `toast` cũ) để hiển thị thông báo ngọt ngào khi nhập sai/đúng mật mã hoặc trạng thái nhạc nền
+- Icons: `@lucide/vue` (không dùng `lucide-vue-next` cũ).
+- Quản lý dữ liệu tập trung: Tách toàn bộ thông tin dễ thay đổi (mật khẩu, mảng 15 ảnh nền kiểu Netflix, mảng 5 ảnh chính kèm chú thích & ngày kỷ niệm, nội dung lời chúc, đường dẫn nhạc MP3) vào một file riêng `src/config/birthday.ts` có chú thích tiếng Việt rõ ràng.
+- Cấu trúc component gọn gàng:
+  - `src/components/NetflixMarqueeBg.vue` (nền 15 ảnh cuộn ngang)
+  - `src/components/PasswordGate.vue` (khung nhập mật khẩu)
+  - `src/components/FeaturedMemories.vue` (5 tấm ảnh chính có hiệu ứng chuyển động)
+  - `src/components/ScrollingWish.vue` (đoạn text chạy từ dưới lên kiểu credit phim)
+  - `src/components/FloatingMusicPlayer.vue` (nút icon nhạc cố định)
+  - `src/components/FloatingDecor.vue` (cánh hoa, trái tim, hạt sáng bay chậm)
+
+2. PHONG CÁCH & BẢNG MÀU TỔNG THỂ:
+- Chủ đề: Lãng mạn, ngọt ngào, ấm áp, mang cảm giác điện ảnh (cinematic) dịu nhẹ.
+- Ghi đè CSS variables của `shadcn-vue` trong `src/style.css` bằng bảng màu pastel hài hòa:
+  - Hồng nhạt pastel: `#FFD6E0`, `#FFE5EC`, `#F9B5C4`
+  - Vàng nhạt kem: `#FFF6CC`, `#FFF9E6`, `#FDE4A6`
+  - Màu chữ nâu trầm / hồng đất đậm: `#5C3A41`, `#7A4E57` (đảm bảo độ tương phản dễ đọc, không bị chói)
+- Hiệu ứng thị giác: Glassmorphism (kính mờ `backdrop-blur`), bo góc mềm, đổ bóng hồng/vàng dịu, thêm hạt sáng, ngôi sao nhỏ, trái tim hoặc cánh hoa bay chậm ở lớp nền.
+
+3. KIỂU CHỮ (TYPOGRAPHY) HỖ TRỢ ĐẦY ĐỦ TIẾNG VIỆT:
+- Nhúng Google Fonts có subset `vietnamese` trong `index.html` và map vào `@theme inline` của Tailwind CSS v4:
+  - Font tiêu đề & họa tiết: `Dancing Script` hoặc `Charm` (nét viết tay bay bổng, giàu họa tiết, ưa nhìn).
+  - Font nội dung & đoạn chữ chạy: `Cormorant Garamond`, `Playfair Display` hoặc `Mali` (dịu dàng, dễ đọc trên cả màn hình nhỏ).
+- Trang trí tiêu đề bằng đường viền mảnh, icon ngôi sao/trái tim từ `@lucide/vue` và ánh nhũ vàng nhạt tinh tế.
+
+4. MÀN HÌNH KHÓA ĐẦU VÀO (PASSWORD GATE):
+- Nền phía sau thiết kế theo phong cách trang duyệt phim của Netflix: gồm 3–4 hàng ngang hiển thị tổng cộng **15 tấm ảnh** (dùng URL ảnh placeholder hợp lệ để xem trước ngay), xếp thẳng hoặc nghiêng nhẹ, tự động cuộn ngang vô tận ngược chiều nhau (CSS infinite marquee mượt 60fps, GPU-accelerated). Phủ thêm lớp gradient mờ pha hồng nhạt và vàng nhạt để làm nổi bật khung nhập ở giữa.
+- Hộp nhập mật khẩu ở chính giữa dùng `Card` kính mờ của `shadcn-vue`:
+  - Lời chào dễ thương (ví dụ: "Chào mừng đến với thế giới nhỏ của chúng mình — Nhập mật mã đặc biệt để mở quà nhé!").
+  - Kết hợp `InputOTP` (8 ô nhập, có thể hiển thị dạng chấm/trái tim bí mật hoặc hiện số) và bàn phím số (numpad tròn thiết kế bằng `Button`) để dễ bấm trên điện thoại lẫn laptop.
+  - Mật khẩu chính xác: **07022006**.
+  - Khi nhập SAI: rung nhẹ khung `Card` (shake keyframe), hiển thị thông báo `Sonner` dễ thương ("Ơ kìa, thử nhớ lại ngày đặc biệt xem nào!"), tự xóa sau 0.8s để nhập lại.
+  - Khi nhập ĐÚNG: bắn pháo hoa giấy màu pastel (confetti bằng Canvas thuần nhẹ hoặc `canvas-confetti`), chuyển cảnh mượt bằng Vue `<Transition>` sang màn hình chính và cố gắng tự phát nhạc nền (nếu trình duyệt chặn autoplay thì dùng `Sonner` nhắc nhẹ bấm icon nhạc).
+
+5. NỘI DUNG MÀN HÌNH CHÍNH (SAU KHI MỞ KHÓA):
+- Giữ nền gradient hồng - vàng dịu mắt có chiều sâu kèm hiệu ứng hạt sáng/trái tim bay nhẹ.
+- Khu vực hiển thị **5 tấm ảnh chính nổi bật**:
+  - Trên laptop/desktop: bố cục cân đối kiểu Polaroid nghệ thuật / vòng cung kỷ niệm với hiệu ứng lần lượt xuất hiện (staggered fade-in + bay lên), nổi nhẹ (floating) và zoom chậm kiểu Ken Burns. Di chuột sẽ phóng to nhẹ và hiện chú thích/ngày chụp.
+  - Trên điện thoại: chuyển sang `Carousel` vuốt ngang của `shadcn-vue` mượt mà để không chiếm quá nhiều chiều dọc.
+  - Bấm vào bất kỳ tấm ảnh nào sẽ mở `Dialog` phóng to (lightbox) hiển thị ảnh sắc nét kèm dòng kỷ niệm riêng.
+- Khu vực **đoạn văn bản chúc mừng chạy từ dưới lên** (credit phim điện ảnh):
+  - Đặt trong `Card` kính mờ có viền mảnh trang nhã, chữ thoáng, căn lề đẹp.
+  - Tự động cuộn mượt từ dưới lên (dùng CSS keyframes hoặc `requestAnimationFrame` để không giật lag), hỗ trợ lặp vô hạn hoặc nút "Đọc lại từ đầu" / "Tạm dừng - Tiếp tục".
+  - Chạm/di chuột vào khung chữ sẽ tự động **tạm dừng** để đọc kỹ, và cho phép tự kéo tay (scroll) nếu muốn đọc nhanh hoặc tua lại.
+  - Dùng sẵn một đoạn lời chúc sinh nhật ngọt ngào, dễ thay trong `src/config/birthday.ts`.
+
+6. NÚT ĐIỀU KHIỂN NHẠC (FLOATING MUSIC ICON):
+- Đặt cố định ở góc màn hình (dễ bấm bằng ngón tay cái trên điện thoại, kèm `Tooltip` trên desktop).
+- Dùng `Button` bo tròn của `shadcn-vue` kết hợp icon đĩa nhạc/nốt nhạc từ `@lucide/vue`: khi phát nhạc sẽ xoay tròn mượt và tỏa vòng sóng pastel (pulse ring); khi tắt sẽ đứng yên.
+- Nhúng thẻ `<audio loop>` trỏ tới file `/music.mp3` (trong thư mục `public/`) và chú thích rõ cách thay bài hát.
+
+7. TƯƠNG THÍCH ĐA THIẾT BỊ (RESPONSIVE):
+- Thiết kế mobile-first bằng các breakpoint của Tailwind (`sm`, `md`, `lg`, `xl`), hiển thị cân đối từ điện thoại dọc (360px–430px), tablet đến laptop/màn hình rộng.
+- Khung mật khẩu không bị tràn màn hình điện thoại; bàn phím số bấm thoải mái (tối thiểu 44×44px mỗi nút).
+
+8. YÊU CẦU ĐẦU RA:
+- Xuất đầy đủ cấu trúc thư mục, lệnh cài đặt các package/component cần thiết và code hoàn chỉnh từng file (`index.html`, `src/style.css`, `src/config/birthday.ts`, `src/App.vue` và toàn bộ các component trong `src/components/`).
+- Không dùng thư viện animation nặng không cần thiết; ưu tiên CSS transition/keyframes mượt mà 60fps.
+- Đảm bảo chạy ngay không lỗi TypeScript sau khi `npm install` và `npm run dev`.
+</file>
+
+<file path="components.json">
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "new-york",
+  "font": "inter",
+  "typescript": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/style.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "pointer": false,
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "composables": "@/composables"
+  },
+  "registries": {}
+}
+</file>
+
+<file path="package.json">
+{
+  "name": "birthday-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.96.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vueuse/core": "^15.1.0",
+    "canvas-confetti": "^1.9.4",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "embla-carousel-vue": "^8.6.0",
+    "reka-ui": "^2.13.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.48",
+    "vue-input-otp": "^0.4.0",
+    "vue-sonner": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/tsconfig": "^0.9.1",
+    "tw-animate-css": "^1.5.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5",
+    "vue-tsc": "^3.4.3"
+  }
+}
+</file>
+
+<file path="tsconfig.app.json">
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "types": [
+      "vite/client"
+    ],
+    "allowArbitraryExtensions": true,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue"
+  ]
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  }
+}
+</file>
+
+<file path="tsconfig.node.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/webp" href="/HPBD.webp" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFE5EC" />
+  <title>Chúc Mừng Sinh Nhật Em Thơ</title>
+
+  <!-- Google Fonts hỗ trợ đầy đủ dấu tiếng Việt (subset=vietnamese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap&subset=vietnamese"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
+</file>
+
+<file path="vite.config.ts">
+import path from 'node:path'
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [vue(), tailwindcss()],
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
+  },
+})
+</file>
+
+<file path="src/components/FloatingMusicPlayer.vue">
+<script setup lang="ts">
+import { Disc3, VolumeX } from "@lucide/vue";
+import { onBeforeUnmount, ref, shallowRef } from "vue";
+import { toast } from "vue-sonner";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { BIRTHDAY_CONFIG } from "@/config/birthday";
+
+const props = withDefaults(
+  defineProps<{
+    src: string;
+    title?: string;
+    showButton?: boolean;
+  }>(),
+  {
+    showButton: true,
+  },
+);
+
+const audioRef = shallowRef<HTMLAudioElement | null>(null);
+const isPlaying = ref(false);
+
+async function tryPlay(options?: { showBlockedToast?: boolean }) {
+  const audio = audioRef.value;
+  if (!audio) return false;
+
+  try {
+    audio.volume = 0.7;
+    await audio.play();
+    isPlaying.value = true;
+    return true;
+  } catch (error) {
+    isPlaying.value = false;
+    if (options?.showBlockedToast) {
+      const isMissing =
+        Boolean(audio.error) ||
+        (error instanceof DOMException && error.name === "NotSupportedError");
+      toast.info(
+        isMissing
+          ? "Chưa phát được nhạc nền ♪"
+          : BIRTHDAY_CONFIG.music.autoplayBlockedTitle,
+        {
+          description: isMissing
+            ? BIRTHDAY_CONFIG.music.missingFileDescription
+            : BIRTHDAY_CONFIG.music.autoplayBlockedDescription,
+          duration: 4500,
+        },
+      );
+    }
+    return false;
+  }
+}
+
+async function toggleMusic() {
+  const audio = audioRef.value;
+  if (!audio) return;
+
+  if (isPlaying.value) {
+    audio.pause();
+    isPlaying.value = false;
+    toast("Đã tạm dừng nhạc nền", {
+      description:
+        "Bấm lại nút đĩa nhạc bất cứ lúc nào em muốn nghe tiếp nhé ♪",
+      duration: 2400,
+    });
+    return;
+  }
+
+  if (await tryPlay({ showBlockedToast: true })) {
+    toast.success("Đang phát nhạc nền ♪", {
+      description: props.title || BIRTHDAY_CONFIG.music.title,
+      duration: 2600,
+    });
+  }
+}
+
+onBeforeUnmount(() => audioRef.value?.pause());
+
+defineExpose({
+  tryPlay,
+  toggleMusic,
+  isPlaying,
+});
+</script>
+
+<template>
+  <audio
+    ref="audioRef"
+    :src="src"
+    loop
+    preload="none"
+    @play="isPlaying = true"
+    @pause="isPlaying = false"
+    @error="isPlaying = false"
+  />
+
+  <div
+    v-if="showButton"
+    class="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6"
+  >
+    <Tooltip>
+      <TooltipTrigger as-child>
+        <Button
+          type="button"
+          size="icon-lg"
+          variant="outline"
+          :aria-label="isPlaying ? 'Tắt nhạc nền' : 'Phát nhạc nền'"
+          :aria-pressed="isPlaying"
+          class="size-13 touch-manipulation rounded-full border-2 border-white shadow-md transition-transform duration-150 active:scale-92 sm:size-14"
+          :class="
+            isPlaying
+              ? 'bg-blush-200 text-cocoa-900'
+              : 'bg-white text-cocoa-700 hover:bg-blush-50'
+          "
+          @click="toggleMusic"
+        >
+          <Disc3
+            v-if="isPlaying"
+            class="text-primary size-6 sm:size-7"
+            :stroke-width="1.9"
+          />
+          <VolumeX
+            v-else
+            class="text-cocoa-700 size-5 sm:size-6"
+            :stroke-width="1.9"
+          />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent
+        side="left"
+        class="border-blush-200 bg-cream-50 text-cocoa-900 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-sm"
+      >
+        {{
+          isPlaying
+            ? `Đang phát: ${title || BIRTHDAY_CONFIG.music.title}`
+            : "Bật nhạc nền lãng mạn ♪"
+        }}
+      </TooltipContent>
+    </Tooltip>
+  </div>
+</template>
+</file>
+
+<file path="src/components/HelloWorld.vue">
+<script setup lang="ts">
+import { ref } from "vue";
+import heroImg from "../assets/hero.png";
+import viteLogo from "../assets/vite.svg";
+import vueLogo from "../assets/vue.svg";
+
+const count = ref(0);
+
+const DOCS_LINKS = [
+  {
+    href: "https://vite.dev/",
+    src: viteLogo,
+    iconClass: "logo",
+    label: "Explore Vite",
+  },
+  {
+    href: "https://vuejs.org/",
+    src: vueLogo,
+    iconClass: "button-icon",
+    label: "Learn more",
+  },
+] as const;
+
+const SOCIAL_LINKS = [
+  {
+    href: "https://github.com/vitejs/vite",
+    icon: "#github-icon",
+    label: "GitHub",
+  },
+  { href: "https://chat.vite.dev/", icon: "#discord-icon", label: "Discord" },
+  { href: "https://x.com/vite_js", icon: "#x-icon", label: "X.com" },
+  {
+    href: "https://bsky.app/profile/vite.dev",
+    icon: "#bluesky-icon",
+    label: "Bluesky",
+  },
+] as const;
+</script>
+
+<template>
+  <section id="center">
+    <div class="hero">
+      <img :src="heroImg" class="base" width="170" height="179" alt="" />
+      <img :src="vueLogo" class="framework" alt="Vue logo" />
+      <img :src="viteLogo" class="vite" alt="Vite logo" />
+    </div>
+    <div>
+      <h1>Get started</h1>
+      <p>Edit <code>src/App.vue</code> and save to test <code>HMR</code></p>
+    </div>
+    <button type="button" class="counter" @click="count++">
+      Count is {{ count }}
+    </button>
+  </section>
+
+  <div class="ticks" />
+
+  <section id="next-steps">
+    <div id="docs">
+      <svg class="icon" aria-hidden="true">
+        <use href="/icons.svg#documentation-icon" />
+      </svg>
+      <h2>Documentation</h2>
+      <p>Your questions, answered</p>
+      <ul>
+        <li v-for="link in DOCS_LINKS" :key="link.href">
+          <a :href="link.href" target="_blank" rel="noopener noreferrer">
+            <img :class="link.iconClass" :src="link.src" alt="" />
+            {{ link.label }}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div id="social">
+      <svg class="icon" aria-hidden="true">
+        <use href="/icons.svg#social-icon" />
+      </svg>
+      <h2>Connect with us</h2>
+      <p>Join the Vite community</p>
+      <ul>
+        <li v-for="link in SOCIAL_LINKS" :key="link.href">
+          <a :href="link.href" target="_blank" rel="noopener noreferrer">
+            <svg class="button-icon" aria-hidden="true">
+              <use :href="`/icons.svg${link.icon}`" />
+            </svg>
+            {{ link.label }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ticks" />
+  <section id="spacer" />
+</template>
+</file>
+
+<file path="src/App.vue">
+<script setup lang="ts">
+import { Gift, Heart, Sparkles, Star } from "@lucide/vue";
+import { defineAsyncComponent, onBeforeUnmount, ref } from "vue";
+import FloatingDecor from "@/components/FloatingDecor.vue";
+import FloatingMusicPlayer from "@/components/FloatingMusicPlayer.vue";
+import NetflixMarqueeBg from "@/components/NetflixMarqueeBg.vue";
+import PasswordGate from "@/components/PasswordGate.vue";
+import { Badge } from "@/components/ui/badge";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { BIRTHDAY_CONFIG } from "@/config/birthday";
+
+const FeaturedMemories = defineAsyncComponent(
+  () => import("@/components/FeaturedMemories.vue"),
+);
+const ScrollingWish = defineAsyncComponent(
+  () => import("@/components/ScrollingWish.vue"),
+);
+
+const isUnlocked = ref(false);
+const musicPlayerRef = ref<InstanceType<typeof FloatingMusicPlayer> | null>(
+  null,
+);
+let unlockAudioTimer: number | null = null;
+
+function handleUnlockStart() {
+  void musicPlayerRef.value?.tryPlay({ showBlockedToast: false });
+}
+
+async function handleUnlocked() {
+  isUnlocked.value = true;
+
+  // Nếu nhạc chưa phát được ngay lúc mở khóa thì thử lại 1 lần và nhắc nhẹ bằng Sonner
+  if (unlockAudioTimer !== null) window.clearTimeout(unlockAudioTimer);
+  unlockAudioTimer = window.setTimeout(() => {
+    unlockAudioTimer = null;
+    if (!musicPlayerRef.value?.isPlaying) {
+      void musicPlayerRef.value?.tryPlay({ showBlockedToast: true });
+    }
+  }, 450);
+}
+
+onBeforeUnmount(() => {
+  if (unlockAudioTimer !== null) {
+    window.clearTimeout(unlockAudioTimer);
+    unlockAudioTimer = null;
+  }
+});
+</script>
+
+<template>
+  <TooltipProvider :delay-duration="220">
+    <div class="relative min-h-dvh w-full overflow-x-clip">
+      <!-- Thông báo Sonner ngọt ngào toàn ứng dụng -->
+      <Toaster
+        position="top-center"
+        :rich-colors="false"
+        :toast-options="{
+          style: {
+            background: 'rgba(255, 250, 245, 0.96)',
+            border: '1px solid rgba(249, 181, 196, 0.72)',
+            color: '#5C3A41',
+            borderRadius: '1.15rem',
+            boxShadow: '0 8px 20px -10px rgba(92, 58, 65, 0.2)',
+          },
+        }"
+      />
+
+      <!-- ===================== MÀN HÌNH KHÓA ĐẦU VÀO ===================== -->
+      <div
+        v-if="!isUnlocked"
+        key="gate-scene"
+        class="relative min-h-dvh w-full"
+      >
+        <NetflixMarqueeBg :photos="BIRTHDAY_CONFIG.backgroundPhotos" />
+        <FloatingDecor density="light" />
+        <PasswordGate
+          @unlock-start="handleUnlockStart"
+          @unlocked="handleUnlocked"
+        />
+      </div>
+
+      <!-- ===================== MÀN HÌNH CHÍNH ===================== -->
+      <main
+        v-else
+        key="main-scene"
+        class="relative min-h-dvh w-full pb-24 sm:pb-28"
+      >
+        <FloatingDecor density="rich" />
+
+        <div
+          class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pt-10 sm:gap-16 sm:px-6 sm:pt-14 lg:px-10 lg:pt-16"
+        >
+          <!-- Phần tiêu đề sinh nhật lãng mạn -->
+          <header class="flex flex-col items-center gap-3 text-center sm:gap-4">
+            <Badge
+              variant="secondary"
+              class="border-blush-300/65 bg-cream-50/94 text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium tracking-wider"
+            >
+              <Gift class="text-primary size-3.5" />
+              {{ BIRTHDAY_CONFIG.hero.badge }}
+            </Badge>
+
+            <h1
+              class="font-display text-cocoa-900 max-w-[18ch] px-2 text-[2.7rem] leading-[1.15] font-bold sm:max-w-none sm:text-6xl lg:text-7xl"
+            >
+              {{ BIRTHDAY_CONFIG.hero.title }}
+            </h1>
+
+            <!-- Họa tiết đường kẻ mảnh + tim + sao -->
+            <div class="flex items-center justify-center gap-3 py-0.5">
+              <span
+                class="via-blush-300 h-px w-14 bg-gradient-to-r from-transparent sm:w-24"
+              />
+              <Star class="fill-cream-300 text-cream-400 size-3.5" />
+              <Heart class="fill-primary/80 text-primary size-4" />
+              <Star class="fill-cream-300 text-cream-400 size-3.5" />
+              <span
+                class="via-blush-300 h-px w-14 bg-gradient-to-l from-transparent sm:w-24"
+              />
+            </div>
+
+            <p
+              class="font-serif text-cocoa-700 max-w-[46ch] text-lg leading-relaxed italic sm:text-xl"
+            >
+              {{ BIRTHDAY_CONFIG.hero.subtitle }}
+            </p>
+          </header>
+
+          <!-- 5 tấm ảnh chính nổi bật (Polaroid arc trên desktop / Carousel trên điện thoại) -->
+          <FeaturedMemories :memories="BIRTHDAY_CONFIG.featuredMemories" />
+
+          <!-- Đoạn lời chúc chạy từ dưới lên kiểu credit phim -->
+          <ScrollingWish
+            :header="BIRTHDAY_CONFIG.wishHeader"
+            :paragraphs="BIRTHDAY_CONFIG.wishParagraphs"
+          />
+
+          <!-- Dòng kết ngọt ngào -->
+          <footer class="flex flex-col items-center gap-2 pt-2 text-center">
+            <div class="text-cocoa-700/80 flex items-center gap-2 text-xs">
+              <span
+                >Làm bằng cả tấm lòng dành riêng cho
+                {{ BIRTHDAY_CONFIG.recipientName }}</span
+              >
+            </div>
+            <p class="font-display text-cocoa-900/75 text-xl">
+              {{ BIRTHDAY_CONFIG.specialDate }}
+            </p>
+          </footer>
+        </div>
+      </main>
+
+      <!-- Nút điều khiển nhạc cố định (chỉ hiện sau khi mở khóa; thẻ audio vẫn sẵn sàng để tự phát) -->
+      <FloatingMusicPlayer
+        ref="musicPlayerRef"
+        :src="BIRTHDAY_CONFIG.music.src"
+        :title="BIRTHDAY_CONFIG.music.title"
+        :show-button="isUnlocked"
+      />
+    </div>
+  </TooltipProvider>
+</template>
+</file>
+
+<file path="src/style.css">
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =====================================================================
+   TAILWIND CSS v4 THEME — BẢNG MÀU PASTEL & TYPOGRAPHY TIẾNG VIỆT
+   ===================================================================== */
+@theme inline {
+  /* Fonts */
+  --font-display: "Dancing Script", "Charm", cursive;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Mali", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-display);
+
+  /* Pastel romantic custom palette */
+  --color-blush-50: #FFF5F8;
+  --color-blush-100: #FFE5EC;
+  --color-blush-200: #FFD6E0;
+  --color-blush-300: #F9B5C4;
+  --color-blush-400: #F28BA3;
+  --color-cream-50: #FFFDF5;
+  --color-cream-100: #FFF9E6;
+  --color-cream-200: #FFF6CC;
+  --color-cream-300: #FDE4A6;
+  --color-cream-400: #F7CB73;
+  --color-cocoa-700: #7A4E57;
+  --color-cocoa-800: #6B424A;
+  --color-cocoa-900: #5C3A41;
+
+  /* Map shadcn-vue tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Bo góc mềm mại theo phong cách maia */
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.85);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.15);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Shadows dịu hồng - vàng (nhẹ cho GPU) */
+  --shadow-romantic: 0 10px 26px -14px rgba(92, 58, 65, 0.22);
+  --shadow-polaroid: 0 8px 20px -10px rgba(92, 58, 65, 0.2);
+}
+
+:root {
+  --radius: 1.125rem;
+  --background: #FFF9E6;
+  --foreground: #5C3A41;
+  --card: rgba(255, 252, 247, 0.82);
+  --card-foreground: #5C3A41;
+  --popover: #FFF8F3;
+  --popover-foreground: #5C3A41;
+  --primary: #E87A96;
+  --primary-foreground: #FFFDF9;
+  --secondary: #FFF6CC;
+  --secondary-foreground: #5C3A41;
+  --muted: #FFE5EC;
+  --muted-foreground: #7A4E57;
+  --accent: #FDE4A6;
+  --accent-foreground: #5C3A41;
+  --destructive: #D95B7A;
+  --destructive-foreground: #FFFDF9;
+  --border: rgba(249, 181, 196, 0.55);
+  --input: rgba(249, 181, 196, 0.6);
+  --ring: #F28BA3;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background-color: #FFF5F8;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 15%, rgba(255, 214, 224, 0.85) 0%, transparent 65%),
+      radial-gradient(ellipse 75% 55% at 85% 20%, rgba(255, 246, 204, 0.9) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 65% at 50% 90%, rgba(249, 181, 196, 0.45) 0%, transparent 70%),
+      linear-gradient(155deg, #FFE5EC 0%, #FFF9E6 48%, #FFD6E0 100%);
+    color: #5C3A41;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(242, 139, 163, 0.42);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(232, 122, 150, 0.68);
+  }
+}
+
+/* =====================================================================
+   UTILITY BỀ MẶT KÍNH MỜ GIẢ LẬP SIÊU MƯỢT & CHỮ ÁNH VÀNG HỒNG
+   (Bỏ backdrop-filter + background-position animation để tránh lag GPU/CPU)
+   ===================================================================== */
+.glass-card {
+  background: linear-gradient(145deg,
+      rgba(255, 253, 250, 0.94) 0%,
+      rgba(255, 246, 249, 0.91) 55%,
+      rgba(255, 250, 234, 0.93) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 28px -16px rgba(92, 58, 65, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.shimmer-title {
+  background: linear-gradient(115deg,
+      #5C3A41 0%,
+      #9A5061 38%,
+      #C78E41 58%,
+      #7A4251 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =====================================================================
+   KEYFRAMES 60FPS GPU-ONLY (TRANSFORM / OPACITY)
+   ===================================================================== */
+@keyframes marquee-left-2 {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right-2 {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marquee-left-3 {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+@keyframes marquee-right-3 {
+  0% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shake-gate {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  14% {
+    transform: translate3d(-9px, 0, 0) rotate(-0.6deg);
+  }
+
+  28% {
+    transform: translate3d(9px, 0, 0) rotate(0.6deg);
+  }
+
+  42% {
+    transform: translate3d(-7px, 0, 0) rotate(-0.4deg);
+  }
+
+  56% {
+    transform: translate3d(7px, 0, 0) rotate(0.4deg);
+  }
+
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  84% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+@keyframes text-shimmer {
+
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes float-gentle {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--polaroid-tilt, 0deg));
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(var(--polaroid-tilt, 0deg));
+  }
+}
+
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-up-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes drift-up {
+  0% {
+    transform: translate3d(0, 12vh, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: var(--decor-opacity, 0.55);
+  }
+
+  50% {
+    transform: translate3d(var(--decor-sway, 24px), -45vh, 0) rotate(140deg) scale(1);
+  }
+
+  88% {
+    opacity: var(--decor-opacity, 0.55);
+  }
+
+  100% {
+    transform: translate3d(calc(var(--decor-sway, 24px) * -0.5), -110vh, 0) rotate(280deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-star {
+
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+
+  100% {
+    transform: scale(1.68);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes caret-blink {
+
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1.2s ease-out infinite;
+}
+
+.animate-shake-gate {
+  animation: shake-gate 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 7s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Vue Transition chuyển cảnh GPU-only (bỏ filter blur nặng) */
+.scene-switch-enter-active,
+.scene-switch-leave-active {
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-switch-enter-from {
+  opacity: 0;
+  transform: scale(0.97) translate3d(0, 16px, 0);
+}
+
+.scene-switch-leave-to {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+/* Tôn trọng người dùng bật giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-spin-slow,
+  .animate-pulse-ring,
+  .animate-shake-gate,
+  .animate-caret-blink,
+  .shimmer-title,
+  .motion-safe-anim {
+    animation: none !important;
+  }
+
+  .scene-switch-enter-active,
+  .scene-switch-leave-active {
+    transition-duration: 0.15s;
+  }
+
+}
+</file>
+
+<file path="src/components/FeaturedMemories.vue">
+<script setup lang="ts">
+import type { CarouselApi } from "@/components/ui/carousel";
+import type { FeaturedMemory } from "@/config/birthday";
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  MapPin,
+  ZoomIn,
+} from "@lucide/vue";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+const props = defineProps<{
+  memories: readonly FeaturedMemory[];
+}>();
+
+const isDesktop = ref(false);
+const selectedIndex = ref<number | null>(null);
+const carouselApi = shallowRef<CarouselApi>();
+const currentSlide = ref(0);
+
+const activeMemory = computed(() =>
+  selectedIndex.value === null
+    ? null
+    : (props.memories[selectedIndex.value] ?? null),
+);
+
+let mediaQuery: MediaQueryList | null = null;
+
+function handleMediaChange(event: MediaQueryListEvent | MediaQueryList) {
+  isDesktop.value = event.matches;
+}
+
+function handleSlideSelect() {
+  if (carouselApi.value) {
+    currentSlide.value = carouselApi.value.selectedScrollSnap();
+  }
+}
+
+function setCarouselApi(api: CarouselApi) {
+  carouselApi.value?.off("select", handleSlideSelect);
+  carouselApi.value = api;
+  if (!api) return;
+  currentSlide.value = api.selectedScrollSnap();
+  api.on("select", handleSlideSelect);
+}
+
+function stepMemory(delta: number) {
+  if (selectedIndex.value === null || !props.memories.length) return;
+  const total = props.memories.length;
+  selectedIndex.value = (selectedIndex.value + delta + total) % total;
+}
+
+onMounted(() => {
+  mediaQuery = window.matchMedia("(min-width: 768px)");
+  handleMediaChange(mediaQuery);
+  mediaQuery.addEventListener("change", handleMediaChange);
+});
+
+onBeforeUnmount(() => {
+  carouselApi.value?.off("select", handleSlideSelect);
+  mediaQuery?.removeEventListener("change", handleMediaChange);
+});
+</script>
+
+<template>
+  <section class="w-full" aria-label="Những khoảnh khắc kỷ niệm nổi bật">
+    <div class="mb-5 flex flex-col items-center gap-1.5 text-center sm:mb-8">
+      <div
+        class="text-cocoa-700 flex items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase"
+      >
+        <span class="bg-blush-300 h-px w-6 sm:w-10" />
+        <span>5 Khung Hình Dễ Gây Thương Nhớ</span>
+        <span class="bg-blush-300 h-px w-6 sm:w-10" />
+      </div>
+      <p class="text-cocoa-700 text-[13px] leading-relaxed sm:text-sm">
+        Chạm vào từng tấm ảnh để phóng to và đọc dòng lời chúc nha!!!
+      </p>
+    </div>
+
+    <!-- DESKTOP: POLAROID VÒNG CUNG -->
+    <div
+      v-if="isDesktop"
+      class="flex items-center justify-center gap-2 py-6 lg:gap-4"
+    >
+      <button
+        v-for="(memory, index) in memories"
+        :key="memory.id"
+        type="button"
+        class="group bg-cream-50 relative flex w-[138px] cursor-pointer touch-manipulation flex-col rounded-xl border border-white p-2 pb-4 text-left shadow-sm transition-transform duration-150 ease-out rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[172px] lg:p-2.5 lg:pb-5 xl:w-[198px]"
+        :style="{
+          marginTop: `${memory.arcOffset}px`,
+          '--polaroid-tilt': `${memory.tilt}deg`,
+        }"
+        :aria-label="`Phóng to ảnh ${memory.title}`"
+        @click="selectedIndex = index"
+      >
+        <span
+          class="bg-cream-200 pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-11 -translate-x-1/2 rounded-xs border border-white"
+        />
+
+        <div
+          class="bg-blush-100 relative aspect-[4/5] w-full overflow-hidden rounded-lg"
+        >
+          <img
+            :src="memory.src"
+            :alt="memory.title"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
+
+          <div
+            class="bg-cocoa-900/70 absolute inset-0 flex flex-col justify-end p-2.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+          >
+            <span
+              class="text-cream-100 mb-0.5 flex items-center gap-1 text-[11px] font-medium"
+            >
+              <Calendar class="size-3" />
+              {{ memory.date }}
+            </span>
+            <p class="line-clamp-3 text-[11px] leading-relaxed text-white">
+              {{ memory.caption }}
+            </p>
+            <span
+              class="text-cream-200 mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium"
+            >
+              <ZoomIn class="size-3" />
+              Xem rõ hơn
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="mt-2.5 flex flex-col items-center gap-0.5 px-0.5 text-center"
+        >
+          <span
+            class="font-display text-cocoa-900 line-clamp-1 text-base leading-tight font-bold lg:text-lg"
+          >
+            {{ memory.title }}
+          </span>
+          <span class="text-cocoa-700 text-[11px] tracking-wide">
+            {{ memory.date }}
+          </span>
+        </div>
+      </button>
+    </div>
+
+    <!-- MOBILE: CAROUSEL -->
+    <div v-else class="mx-auto w-full max-w-[343px] px-1">
+      <Carousel
+        :opts="{ align: 'center', loop: true }"
+        class="w-full"
+        @init-api="setCarouselApi"
+      >
+        <CarouselContent class="-ml-3">
+          <CarouselItem
+            v-for="(memory, index) in memories"
+            :key="memory.id"
+            class="basis-[90%] pl-3"
+          >
+            <button
+              type="button"
+              class="bg-cream-50 relative flex w-full touch-manipulation flex-col rounded-2xl border border-white p-3 pb-4 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
+              :aria-label="`Phóng to ảnh ${memory.title}`"
+              @click="selectedIndex = index"
+            >
+              <span
+                class="bg-cream-200 pointer-events-none absolute -top-2 left-1/2 z-10 h-4 w-12 -translate-x-1/2 rounded-xs border border-white"
+              />
+
+              <div
+                class="bg-blush-100 relative aspect-[4/5] w-full overflow-hidden rounded-xl"
+              >
+                <img
+                  :src="memory.src"
+                  :alt="memory.title"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+                <Badge
+                  variant="secondary"
+                  class="text-cocoa-900 absolute right-2.5 bottom-2.5 gap-1 rounded-full border border-white bg-white px-2.5 py-0.5 text-[11px]"
+                >
+                  <ZoomIn class="size-3" />
+                  Chạm để phóng to
+                </Badge>
+              </div>
+
+              <div class="mt-3 flex flex-col items-center gap-0.5 text-center">
+                <span
+                  class="font-display text-cocoa-900 text-2xl leading-tight font-bold"
+                >
+                  {{ memory.title }}
+                </span>
+                <span class="text-cocoa-700 flex items-center gap-1 text-xs">
+                  <Calendar class="size-3" />
+                  {{ memory.date }}
+                </span>
+                <p
+                  class="text-cocoa-700 mt-1 line-clamp-2 px-1 text-[13px] leading-relaxed"
+                >
+                  {{ memory.caption }}
+                </p>
+              </div>
+            </button>
+          </CarouselItem>
+        </CarouselContent>
+
+        <CarouselPrevious
+          class="text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 left-0 size-11 touch-manipulation border-white bg-white shadow-sm active:scale-92"
+        />
+        <CarouselNext
+          class="text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 right-0 size-11 touch-manipulation border-white bg-white shadow-sm active:scale-92"
+        />
+      </Carousel>
+
+      <div class="mt-2 flex items-center justify-center gap-0.5">
+        <button
+          v-for="(memory, index) in memories"
+          :key="`dot-${memory.id}`"
+          type="button"
+          class="flex size-11 touch-manipulation items-center justify-center rounded-full active:scale-90"
+          :aria-label="`Chuyển tới ảnh ${index + 1}`"
+          @click="carouselApi?.scrollTo(index)"
+        >
+          <span
+            class="h-2 w-2 rounded-full transition-[transform,background-color] duration-200"
+            :class="
+              currentSlide === index
+                ? 'bg-primary scale-x-250'
+                : 'bg-blush-300 scale-x-100'
+            "
+          />
+        </button>
+      </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <Dialog
+      :open="selectedIndex !== null"
+      @update:open="
+        (open) => {
+          if (!open) selectedIndex = null;
+        }
+      "
+    >
+      <DialogContent
+        v-if="activeMemory"
+        class="bg-cream-50 max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[440px] gap-3 overflow-y-auto overscroll-contain rounded-[1.75rem] border-white p-3.5 shadow-md sm:max-w-[520px] sm:gap-4 sm:p-5"
+      >
+        <div
+          class="bg-blush-100 relative flex max-h-[56dvh] w-full items-center justify-center overflow-hidden rounded-2xl"
+        >
+          <img
+            :src="activeMemory.src"
+            :alt="activeMemory.title"
+            decoding="async"
+            class="max-h-[56dvh] w-full object-contain"
+          />
+          <Badge
+            variant="secondary"
+            class="bg-cream-50 text-cocoa-900 absolute top-3 left-3 gap-1.5 rounded-full border border-white px-3 py-1 text-xs shadow-xs"
+          >
+            <Calendar class="text-primary size-3.5" />
+            {{ activeMemory.date }}
+          </Badge>
+        </div>
+
+        <DialogHeader class="space-y-1.5 text-center">
+          <DialogTitle
+            class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl"
+          >
+            {{ activeMemory.title }}
+          </DialogTitle>
+          <div
+            class="text-cocoa-700 flex items-center justify-center gap-1.5 text-xs"
+          >
+            <MapPin class="text-primary size-3.5" />
+            <span>{{ activeMemory.location }}</span>
+          </div>
+          <DialogDescription
+            class="font-serif text-cocoa-900 mx-auto max-w-[42ch] pt-1 text-[1.05rem] leading-relaxed italic sm:text-lg"
+          >
+            “{{ activeMemory.caption }}”
+          </DialogDescription>
+        </DialogHeader>
+
+        <div class="flex items-center justify-between pt-1">
+          <Button
+            type="button"
+            variant="outline"
+            class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full bg-white px-4 active:scale-95"
+            @click="stepMemory(-1)"
+          >
+            <ChevronLeft class="size-4" />
+            Trước
+          </Button>
+          <span
+            class="text-cocoa-700 flex items-center gap-1 text-xs font-medium"
+          >
+            <Heart class="fill-primary text-primary size-3.5" />
+            {{ (selectedIndex ?? 0) + 1 }} / {{ memories.length }}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full bg-white px-4 active:scale-95"
+            @click="stepMemory(1)"
+          >
+            Sau
+            <ChevronRight class="size-4" />
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  </section>
+</template>
+</file>
+
+<file path="src/components/FloatingDecor.vue">
+<script setup lang="ts">
+import type { Component } from "vue";
+import { Heart, Sparkles, Star } from "@lucide/vue";
+
+interface DecorParticle {
+  id: number;
+  icon?: Component;
+  left: string;
+  size: number;
+  duration: number;
+  delay: number;
+  sway: string;
+  opacity: number;
+  colorClass: string;
+  desktopOnly?: boolean;
+  richOnly?: boolean;
+}
+
+withDefaults(
+  defineProps<{
+    density?: "light" | "rich";
+  }>(),
+  {
+    density: "rich",
+  },
+);
+
+const PARTICLES: readonly DecorParticle[] = [
+  {
+    id: 1,
+    left: "8%",
+    size: 15,
+    duration: 18,
+    delay: -2,
+    sway: "26px",
+    opacity: 0.52,
+    colorClass: "bg-blush-200",
+  },
+  {
+    id: 2,
+    icon: Heart,
+    left: "22%",
+    size: 14,
+    duration: 20,
+    delay: -8,
+    sway: "-22px",
+    opacity: 0.42,
+    colorClass: "text-blush-300 fill-blush-200",
+  },
+  {
+    id: 3,
+    left: "68%",
+    size: 16,
+    duration: 19,
+    delay: -5,
+    sway: "-24px",
+    opacity: 0.5,
+    colorClass: "bg-cream-200",
+    desktopOnly: true,
+  },
+  {
+    id: 4,
+    icon: Sparkles,
+    left: "86%",
+    size: 13,
+    duration: 21,
+    delay: -12,
+    sway: "-18px",
+    opacity: 0.5,
+    colorClass: "text-cream-400",
+    desktopOnly: true,
+  },
+  {
+    id: 5,
+    icon: Star,
+    left: "38%",
+    size: 12,
+    duration: 22,
+    delay: -9,
+    sway: "18px",
+    opacity: 0.48,
+    colorClass: "text-cream-400 fill-cream-300",
+    desktopOnly: true,
+    richOnly: true,
+  },
+];
+
+const TWINKLES = [
+  {
+    id: 1,
+    left: "10%",
+    top: "18%",
+    size: 6,
+    duration: 3.6,
+    delay: 0,
+    color: "#FDE4A6",
+    desktopOnly: false,
+  },
+  {
+    id: 2,
+    left: "80%",
+    top: "16%",
+    size: 6,
+    duration: 4.2,
+    delay: -1.8,
+    color: "#FDE4A6",
+    desktopOnly: false,
+  },
+  {
+    id: 3,
+    left: "24%",
+    top: "78%",
+    size: 5,
+    duration: 3.8,
+    delay: -1.1,
+    color: "#F9B5C4",
+    desktopOnly: true,
+  },
+] as const;
+</script>
+
+<template>
+  <div
+    class="decor-layer pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+    aria-hidden="true"
+  >
+    <span
+      v-for="dot in TWINKLES"
+      :key="`t-${dot.id}`"
+      class="motion-safe-anim absolute rounded-full"
+      :class="dot.desktopOnly ? 'hidden sm:block' : ''"
+      :style="{
+        left: dot.left,
+        top: dot.top,
+        width: `${dot.size}px`,
+        height: `${dot.size}px`,
+        backgroundColor: dot.color,
+        animation: `twinkle-star ${dot.duration}s ease-in-out ${dot.delay}s infinite`,
+      }"
+    />
+
+    <template v-for="p in PARTICLES" :key="p.id">
+      <span
+        v-if="!p.richOnly || density === 'rich'"
+        class="motion-safe-anim absolute bottom-0"
+        :class="p.desktopOnly ? 'hidden sm:block' : ''"
+        :style="{
+          left: p.left,
+          '--decor-sway': p.sway,
+          '--decor-opacity': p.opacity,
+          animation: `drift-up ${p.duration}s linear ${p.delay}s infinite`,
+        }"
+      >
+        <span
+          v-if="!p.icon"
+          class="block rounded-[70%_30%_70%_30%]"
+          :class="p.colorClass"
+          :style="{ width: `${p.size}px`, height: `${p.size * 0.72}px` }"
+        />
+        <component
+          :is="p.icon"
+          v-else
+          :class="p.colorClass"
+          :size="p.size"
+          :stroke-width="1.6"
+        />
+      </span>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+@media (prefers-reduced-motion: reduce) {
+  .decor-layer {
+    display: none;
+  }
+}
+</style>
+</file>
+
+<file path="src/components/PasswordGate.vue">
+<script setup lang="ts">
+import {
+  Delete,
+  Eye,
+  EyeOff,
+  Heart,
+  Lock,
+  RotateCcw,
+  Sparkles,
+  Star,
+} from "@lucide/vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { toast } from "vue-sonner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+} from "@/components/ui/card";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+import { BIRTHDAY_CONFIG } from "@/config/birthday";
+
+const emit = defineEmits<{
+  (event: "unlock-start"): void;
+  (event: "unlocked"): void;
+}>();
+
+const PASSCODE_LENGTH = BIRTHDAY_CONFIG.passcode.length;
+const OTP_GROUPS = [
+  [0, 1],
+  [2, 3],
+  [4, 5, 6, 7],
+] as const;
+const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+const CONFETTI_PALETTE = [
+  "#FFD6E0",
+  "#FFE5EC",
+  "#F9B5C4",
+  "#FFF6CC",
+  "#FDE4A6",
+  "#E87A96",
+  "#FFFFFF",
+];
+const DIGIT_BTN_CLASS =
+  "border-blush-200 hover:border-blush-400 hover:bg-blush-50 active:bg-blush-100 text-cocoa-900 size-13 touch-manipulation rounded-full border bg-white text-lg font-semibold shadow-xs transition-transform duration-150 active:scale-92 sm:size-14 sm:text-xl";
+
+const code = ref("");
+const isMasked = ref(true);
+const isError = ref(false);
+const isUnlocking = ref(false);
+
+const isBusy = computed(() => isError.value || isUnlocking.value);
+let timer: number | undefined;
+
+async function firePastelConfetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { default: confetti } = await import("canvas-confetti");
+  const isCompact = window.innerWidth < 640;
+
+  confetti({
+    particleCount: isCompact ? 28 : 45,
+    spread: 72,
+    origin: { y: 0.56 },
+    colors: CONFETTI_PALETTE,
+    ticks: isCompact ? 140 : 190,
+    gravity: 0.9,
+    disableForReducedMotion: true,
+  });
+}
+
+function verifyPasscode(value: string) {
+  if (isBusy.value || value.length !== PASSCODE_LENGTH) return;
+
+  if (value === BIRTHDAY_CONFIG.passcode) {
+    isUnlocking.value = true;
+    emit("unlock-start");
+    void firePastelConfetti();
+    toast.success(BIRTHDAY_CONFIG.gate.successToastTitle, {
+      description: BIRTHDAY_CONFIG.gate.successToastDescription,
+      duration: 3800,
+    });
+    timer = window.setTimeout(() => emit("unlocked"), 520);
+    return;
+  }
+
+  isError.value = true;
+  toast.error(BIRTHDAY_CONFIG.gate.wrongToastTitle, {
+    description: BIRTHDAY_CONFIG.gate.wrongToastDescription,
+    duration: 2800,
+  });
+  timer = window.setTimeout(() => {
+    code.value = "";
+    isError.value = false;
+  }, 800);
+}
+
+function appendDigit(digit: string) {
+  if (isBusy.value || code.value.length >= PASSCODE_LENGTH) return;
+  code.value += digit;
+}
+
+function removeLastDigit() {
+  if (isBusy.value || !code.value.length) return;
+  code.value = code.value.slice(0, -1);
+}
+
+function clearDigits() {
+  if (isBusy.value || !code.value.length) return;
+  code.value = "";
+}
+
+function handleModelUpdate(next: string | undefined) {
+  if (isBusy.value) return;
+  code.value = (next ?? "").replace(/\D/g, "").slice(0, PASSCODE_LENGTH);
+}
+
+function isEditableTarget(target: EventTarget | null) {
+  return (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    (target instanceof HTMLElement && target.isContentEditable)
+  );
+}
+
+function handleGlobalKeydown(event: KeyboardEvent) {
+  if (isBusy.value || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (isEditableTarget(event.target)) return;
+
+  if (/^[0-9]$/.test(event.key)) {
+    event.preventDefault();
+    appendDigit(event.key);
+  } else if (event.key === "Backspace") {
+    event.preventDefault();
+    removeLastDigit();
+  } else if (event.key === "Delete" || event.key === "Escape") {
+    event.preventDefault();
+    clearDigits();
+  }
+}
+
+function handleGlobalPaste(event: ClipboardEvent) {
+  if (isBusy.value || isEditableTarget(event.target)) return;
+  const digits = (event.clipboardData?.getData("text") ?? "")
+    .replace(/\D/g, "")
+    .slice(0, PASSCODE_LENGTH);
+  if (!digits) return;
+  event.preventDefault();
+  code.value = digits;
+}
+
+watch(code, (value) => {
+  if (value.length === PASSCODE_LENGTH) verifyPasscode(value);
+});
+
+onMounted(() => {
+  window.addEventListener("keydown", handleGlobalKeydown);
+  window.addEventListener("paste", handleGlobalPaste);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", handleGlobalKeydown);
+  window.removeEventListener("paste", handleGlobalPaste);
+  window.clearTimeout(timer);
+});
+</script>
+
+<template>
+  <section
+    class="relative z-10 flex min-h-dvh w-full items-center justify-center px-3 py-5 sm:px-6 sm:py-10"
+  >
+    <Card
+      class="bg-cream-50 relative w-full max-w-[351px] gap-4 rounded-[2rem] border border-white px-3.5 py-5 shadow-md transition-transform duration-300 sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
+      :class="{
+        'animate-shake-gate ring-destructive/45 ring-3': isError,
+        'scale-[1.03]': isUnlocking,
+      }"
+    >
+      <CardHeader v-once class="items-center space-y-2.5 p-0 text-center">
+        <Badge
+          variant="secondary"
+          class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium tracking-wide"
+        >
+          <Sparkles class="text-cream-400 size-3.5" />
+          {{ BIRTHDAY_CONFIG.gate.badge }}
+        </Badge>
+
+        <div
+          class="bg-blush-100 mx-auto flex size-14 items-center justify-center rounded-full border-2 border-white shadow-sm"
+        >
+          <Lock class="text-primary size-6" :stroke-width="2" />
+        </div>
+
+        <div class="flex w-full items-center justify-center gap-2.5 py-0.5">
+          <span class="bg-blush-300/60 h-px w-12" />
+          <Heart class="fill-primary/70 text-primary size-3.5" />
+          <Star class="fill-cream-300 text-cream-400 size-3" />
+          <Heart class="fill-primary/70 text-primary size-3.5" />
+          <span class="bg-blush-300/60 h-px w-12" />
+        </div>
+
+        <CardDescription
+          class="text-cocoa-700 mx-auto w-full max-w-[30ch] text-center text-[13px] leading-relaxed sm:text-sm"
+        >
+          {{ BIRTHDAY_CONFIG.gate.subtitle }}
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent class="flex flex-col items-center gap-3.5 p-0">
+        <div class="flex w-full flex-col items-center gap-1">
+          <InputOTP
+            :model-value="code"
+            :maxlength="PASSCODE_LENGTH"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            aria-label="Nhập mật mã 8 số"
+            class="max-w-full justify-center gap-0.5 sm:gap-1.5"
+            @update:model-value="handleModelUpdate"
+          >
+            <template v-for="(group, groupIdx) in OTP_GROUPS" :key="groupIdx">
+              <span
+                v-if="groupIdx > 0"
+                class="text-blush-400 px-0.5 text-xs font-bold select-none"
+              >
+                •
+              </span>
+              <InputOTPGroup class="gap-1">
+                <InputOTPSlot
+                  v-for="idx in group"
+                  :key="idx"
+                  :index="idx"
+                  :masked="isMasked"
+                  class="border-blush-300 h-10 w-[1.85rem] rounded-xl bg-white text-sm sm:w-[2.25rem] sm:text-base"
+                />
+              </InputOTPGroup>
+            </template>
+          </InputOTP>
+
+          <div class="flex w-full items-center justify-between px-1">
+            <span class="text-cocoa-700 text-xs font-medium">
+              Đã nhập {{ code.length }}/{{ PASSCODE_LENGTH }} số
+            </span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              class="text-cocoa-700 hover:bg-blush-100 active:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3 text-xs active:scale-95"
+              @click="isMasked = !isMasked"
+            >
+              <Eye v-if="isMasked" class="size-3.5" />
+              <EyeOff v-else class="size-3.5" />
+              {{ isMasked ? "Hiện số" : "Ẩn số" }}
+            </Button>
+          </div>
+        </div>
+
+        <div
+          class="grid w-full max-w-[272px] grid-cols-3 justify-items-center gap-2.5 sm:max-w-[292px] sm:gap-3"
+          role="group"
+          aria-label="Bàn phím số nhập mật mã"
+        >
+          <Button
+            v-for="digit in DIGITS"
+            :key="digit"
+            type="button"
+            variant="outline"
+            :disabled="isBusy"
+            :class="DIGIT_BTN_CLASS"
+            @click="appendDigit(digit)"
+          >
+            {{ digit }}
+          </Button>
+
+          <Button
+            type="button"
+            variant="ghost"
+            :disabled="isBusy || !code.length"
+            aria-label="Xóa toàn bộ"
+            class="border-cream-300 bg-cream-50 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
+            @click="clearDigits"
+          >
+            <RotateCcw class="size-5" />
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            :disabled="isBusy"
+            :class="DIGIT_BTN_CLASS"
+            @click="appendDigit('0')"
+          >
+            0
+          </Button>
+
+          <Button
+            type="button"
+            variant="ghost"
+            :disabled="isBusy || !code.length"
+            aria-label="Xóa một số"
+            class="border-blush-200 bg-blush-50 text-cocoa-700 hover:bg-blush-200 active:bg-blush-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
+            @click="removeLastDigit"
+          >
+            <Delete class="size-5" />
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  </section>
+</template>
+</file>
+
+<file path="src/config/birthday.ts">
+/**
+ * =====================================================================
+ * FILE CẤU HÌNH TẬP TRUNG CHO TRANG WEB SINH NHẬT
+ * =====================================================================
+ * Bạn chỉ cần chỉnh sửa file này để thay đổi:
+ *  - Mật khẩu mở quà
+ *  - Tên người yêu / tiêu đề / thông báo
+ *  - 15 tấm ảnh nền cuộn ngang kiểu Netflix
+ *  - 5 tấm ảnh kỷ niệm chính (kèm ngày chụp, chú thích & lời nhắn riêng)
+ *  - Toàn bộ đoạn thư chúc mừng sinh nhật chạy từ dưới lên
+ *  - Đường dẫn nhạc nền MP3
+ *
+ * 💡 Mẹo dùng ảnh cá nhân:
+ *  1. Chép ảnh của bạn vào thư mục `public/images/` (ví dụ: `public/images/bg-01.webp`)
+ *  2. Thay URL bên dưới thành `/images/bg-01.webp`
+ */
+
+export interface BackgroundPhoto {
+  /** Mã định danh duy nhất */
+  id: number;
+  /** Đường dẫn ảnh (URL ngoài hoặc đường dẫn trong thư mục public/) */
+  src: string;
+  /** Mô tả ngắn cho ảnh (hỗ trợ trợ năng alt) */
+  alt: string;
+}
+
+export interface FeaturedMemory {
+  /** Mã định danh duy nhất */
+  id: number;
+  /** Đường dẫn ảnh chất lượng cao */
+  src: string;
+  /** Tiêu đề ngắn trên khung Polaroid */
+  title: string;
+  /** Ngày kỷ niệm hoặc ngày chụp */
+  date: string;
+  /** Địa điểm nhỏ (tùy chọn) */
+  location: string;
+  /** Lời nhắn ngắn hiện khi di chuột / trong khung lightbox */
+  caption: string;
+  /** Góc nghiêng nghệ thuật trên màn hình máy tính (đơn vị: độ) */
+  tilt: number;
+  /** Độ dịch chuyển dọc tạo bố cục vòng cung kỷ niệm trên desktop (px) */
+  arcOffset: number;
+}
+
+export interface WishParagraph {
+  /** Nếu true sẽ hiển thị kiểu tiêu đề nhỏ nhấn mạnh */
+  heading?: boolean;
+  /** Nếu true sẽ hiển thị kiểu chữ ký cuối thư */
+  signature?: boolean;
+  /** Nội dung dòng / đoạn văn */
+  text: string;
+}
+
+export const BIRTHDAY_CONFIG = {
+  /**
+   * -------------------------------------------------------------------
+   * 1. MẬT KHẨU MỞ KHÓA (đúng 8 chữ số)
+   * -------------------------------------------------------------------
+   * Ví dụ: ngày sinh nhật dạng DDMMYYYY -> "07022006"
+   */
+  passcode: "07022006",
+
+  /** Tên gọi thân mật của người thương */
+  recipientName: "Em",
+
+  /** Tên người gửi (hiển thị ở chữ ký cuối thư) */
+  senderName: "Anh của em",
+
+  /** Ngày đặc biệt hiển thị trên huy hiệu (badge) */
+  specialDate: "07 · 02 · 2006",
+
+  /** Gợi ý nhẹ nhàng dưới khung nhập mật mã */
+
+  /** Nội dung chữ trên màn hình khóa */
+  gate: {
+    badge: "Chút đôi lời gửi cho em",
+    subtitle: "Nhập đúng ngày đặc biệt của em để vào xem nha",
+    wrongToastTitle: "Sai rồi đó thấy chưa liuliu",
+    wrongToastDescription:
+      "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì",
+    successToastTitle: "Đúng rồi nè",
+    successToastDescription:
+      "Vô coi mấy tấm hình với vài dòng anh viết cho em nhe.",
+  },
+
+  /** Tiêu đề phần màn hình chính sau khi mở khóa */
+  hero: {
+    badge: "Sinh nhật vui vẻ nhaaaa 07/02",
+    title: "Chúc Mừng Sinh Nhật Em Thơ 12 Tuổi",
+    subtitle:
+      "Gom mấy tấm hình dễ thương của em kèm theo vài dòng anh viết cho em.",
+  },
+
+  /**
+   * -------------------------------------------------------------------
+   * 2. NHẠC NỀN MP3
+   * -------------------------------------------------------------------
+   * Cách thay bài hát:
+   *  1. Chọn file nhạc định dạng .mp3 bạn thích
+   *  2. Đổi tên thành `music.mp3` rồi đặt vào thư mục `public/` (`public/music.mp3`)
+   *  3. Hoặc đổi giá trị `src` bên dưới thành đường dẫn file khác trong `public/`
+   */
+  music: {
+    // Dùng raw `&` (không encode thành %26) vì Vite dev server không decode %26 trong thư mục public/
+    src: "/Music/Christina Perri - A Thousand Years (Piano & Cello Cover) - The Piano Guys.mp3",
+    title: "A Thousand Years (Piano & Cello Cover) — The Piano Guys",
+    autoplayBlockedTitle: "Bật nhạc lên nghe cho vui tai nha ♪",
+    autoplayBlockedDescription:
+      "Trình duyệt chưa cho tự phát nhạc, em bấm vô hình cái đĩa góc màn hình nhen!",
+    missingFileDescription:
+      "Chưa phát được file nhạc trong public/Music/ — kiểm tra lại tên file MP3 nha!",
+  },
+
+  /**
+   * -------------------------------------------------------------------
+   * 3. MẢNG 15 ẢNH NỀN PHONG CÁCH NETFLIX (CHIA 3 HÀNG × 5 ẢNH)
+   * -------------------------------------------------------------------
+   * Đã kết nối trực tiếp tới các ảnh trong `public/Images/BG/` (sắp theo thứ tự 6 → 20).
+   */
+  backgroundPhotos: [
+    // Hàng 1 (cuộn sang trái)
+    { id: 1, src: "/Images/BG/89d9112d2e70ad2ef46114.webp", alt: "1" },
+    { id: 2, src: "/Images/BG/246e7750490dca53931c10.webp", alt: "2" },
+    { id: 3, src: "/Images/BG/e1bcd028ef756c2b356412.webp", alt: "3" },
+    { id: 4, src: "/Images/BG/b2685c3a6367e039b97616.webp", alt: "4" },
+    { id: 5, src: "/Images/BG/79de6a03555ed6008f4f11.webp", alt: "5" },
+
+    // Hàng 2 (cuộn sang phải)
+    { id: 6, src: "/Images/BG/c444774a4d17ce49970620.webp", alt: "6" },
+    { id: 7, src: "/Images/BG/e58e0ee330beb3e0eaaf6.webp", alt: "7" },
+    { id: 8, src: "/Images/BG/023c01193d44be1ae75517.webp", alt: "8" },
+    { id: 9, src: "/Images/BG/8637553a6967ea39b37618.webp", alt: "9" },
+    { id: 10, src: "/Images/BG/4950b37a8d270e7957368.webp", alt: "10" },
+
+    // Hàng 3 (cuộn sang trái chậm hơn)
+    { id: 11, src: "/Images/BG/e48570074f5acc04954b15.webp", alt: "11" },
+    { id: 12, src: "/Images/BG/c62f5f77612ae274bb3b9.webp", alt: "12" },
+    { id: 13, src: "/Images/BG/8a2745787b25f87ba1347.webp", alt: "13" },
+    { id: 14, src: "/Images/BG/beb963ba5de7deb987f613.webp", alt: "14" },
+    { id: 15, src: "/Images/BG/4199cd94f1c972972bd819.webp", alt: "15" },
+  ] satisfies BackgroundPhoto[],
+
+  /**
+   * -------------------------------------------------------------------
+   * 4. MẢNG 5 ẢNH CHÍNH NỔI BẬT (BỐ CỤC POLAROID / CAROUSEL)
+   * -------------------------------------------------------------------
+   * Đã kết nối trực tiếp tới các ảnh trong `public/Images/Main/` (sắp theo thứ tự 1 → 5).
+   */
+  featuredMemories: [
+    {
+      id: 1,
+      src: "/Images/Main/cac20799-4c9a-4d07-8bfa-3d22d02db1b8.webp",
+      title: "Chúc Em Xinh Đẹp",
+      date: "Lời chúc 1",
+      location: "Ngày nào cũng xinh",
+      caption:
+        "Mong em ngày càng xinh đẹp, luôn tự tin và rạng rỡ. Lúc nào cũng tươi tắn, yêu đời và nhớ chăm chút cho bản thân em nhiều hơn đó nghe chưa.",
+      tilt: 6.2,
+      arcOffset: 28,
+    },
+    {
+      id: 2,
+      src: "/Images/Main/8f82805889050a5b53144.webp",
+      title: "Chúc Em May Mắn",
+      date: "Lời chúc 2",
+      location: "Bình yên hằng ngày",
+      caption:
+        "Mong em gặp nhiều may mắn, đi đâu cũng gặp người tốt và làm gì cũng thuận lợi. Hy vọng mỗi ngày trôi qua đều có thêm vài điều khiến em vui.",
+      tilt: 2.8,
+      arcOffset: 8,
+    },
+    {
+      id: 3,
+      src: "/Images/Main/56563072382fbb71e23e3.webp",
+      title: "Chúc Em Vững Vàng",
+      date: "Lời chúc 3",
+      location: "Chuyện gì cũng xong",
+      caption:
+        "Mong những dự định em đang ấp ủ đều sớm thành hiện thực. Dù đôi lúc có khó khăn, cứ bình tĩnh từng bước, anh tin em sẽ làm được. Cố lên!!!",
+      tilt: 0,
+      arcOffset: -12,
+    },
+    {
+      id: 4,
+      src: "/Images/Main/83bf8e53-8f7e-4f36-bc65-e073264f7b7f.webp",
+      title: "Chúc Em Hay Cười",
+      date: "Lời chúc 4",
+      location: "Cứ vui lên nha",
+      caption:
+        "Mong em luôn vui vẻ và giữ nụ cười như hiện tại. Dù có những ngày không được như ý, hy vọng em vẫn tìm thấy niềm vui từ những điều nhỏ bé.",
+      tilt: -2.5,
+      arcOffset: 8,
+    },
+    {
+      id: 5,
+      src: "/Images/Main/be8d1478-3e58-40cb-8979-f6de92f1ed2e.webp",
+      title: "Chúc Em Khỏe Mạnh",
+      date: "Lời chúc 5",
+      location: "Luôn khỏe mạnh nha",
+      caption:
+        "Tuổi mới mong em luôn khỏe mạnh, ăn uống đầy đủ và ngủ nghỉ đúng giờ. Có mệt thì nhớ nghỉ ngơi, đừng cố quá mà quên chăm sóc bản thân nha.",
+      tilt: -6,
+      arcOffset: 28,
+    },
+  ] satisfies FeaturedMemory[],
+
+  /**
+   * -------------------------------------------------------------------
+   * 5. NỘI DUNG LỜI CHÚC SINH NHẬT (CHẠY TỪ DƯỚI LÊN KIỂU CREDIT PHIM)
+   * -------------------------------------------------------------------
+   * Bạn có thể thêm, bớt hoặc sửa từng đoạn bên dưới tùy ý.
+   */
+  wishHeader: "Anh Có Vài Điều Muốn Nhắn Nhủ Với Em",
+  wishParagraphs: [
+    { heading: true, text: "Gửi em" },
+    {
+      text: "Chúc em tuổi mới luôn có thiệt nhiều người luôn quý mến và bên cạnh. Mong em gặp được nhiều người bạn tốt và đối xử với em hết lòng. Đi tới đâu em cũng được trân trọng, lắng nghe và lúc nào cũng thấy vui vẻ, bình yên nha.",
+    },
+    {
+      text: "Đừng có ôm hết chuyện vô đầu rồi tự rầu một mình nhen. Bữa nào thấy oải quá thì cứ gác qua một bên, ngủ một giấc cho đã hoặc đi ăn món gì ngon ngon. Có chuyện gì bực mình cứ kể anh nghe, anh ngồi nghe em sấy thoải mái luôn.",
+    },
+    {
+      text: "Hôm nay sinh nhật mà, cho phép bản thân được thong thả chút nha. Ăn miếng bánh kem, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước.",
+    },
+    { heading: true, text: "Chúc em sinh nhật vui vẻ nha!" },
+  ] satisfies WishParagraph[],
+} as const;
+</file>
+
+<file path="src/components/ScrollingWish.vue">
+<script setup lang="ts">
+import type { WishParagraph } from "@/config/birthday";
+import { Heart, Pause, Play, RotateCcw, Sparkles } from "@lucide/vue";
+import { onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+defineProps<{
+  header: string;
+  paragraphs: readonly WishParagraph[];
+}>();
+
+const SCROLL_SPEED = 24;
+
+const scrollRef = shallowRef<HTMLElement | null>(null);
+const isPaused = ref(false);
+const isHovering = ref(false);
+
+let isTouching = false;
+let isPageVisible = true;
+let rafId = 0;
+let lastTime = 0;
+let lastFrameTime = 0;
+let scrollPos = 0;
+let lastInt = -1;
+let resumeTimer: number | undefined;
+let resizeObserver: ResizeObserver | null = null;
+let cachedMaxScroll = 0;
+
+function stop() {
+  window.cancelAnimationFrame(rafId);
+  rafId = 0;
+  lastTime = 0;
+  lastFrameTime = 0;
+}
+
+function tick(now: number) {
+  const el = scrollRef.value;
+  if (
+    !el ||
+    !isPageVisible ||
+    isPaused.value ||
+    isHovering.value ||
+    isTouching
+  ) {
+    stop();
+    return;
+  }
+
+  if (lastFrameTime && now - lastFrameTime < 50) {
+    rafId = window.requestAnimationFrame(tick);
+    return;
+  }
+  lastFrameTime = now;
+
+  if (lastTime) {
+    const dt = Math.min((now - lastTime) / 1000, 0.08);
+    if (cachedMaxScroll > 4) {
+      scrollPos += SCROLL_SPEED * dt;
+      if (scrollPos >= cachedMaxScroll) scrollPos = 0;
+
+      const next = Math.floor(scrollPos);
+      if (next !== lastInt) {
+        lastInt = next;
+        el.scrollTop = next;
+      }
+    }
+  }
+
+  lastTime = now;
+  rafId = window.requestAnimationFrame(tick);
+}
+
+function start() {
+  const el = scrollRef.value;
+  if (
+    rafId ||
+    !el ||
+    !isPageVisible ||
+    isPaused.value ||
+    isHovering.value ||
+    isTouching
+  )
+    return;
+  scrollPos = el.scrollTop;
+  lastInt = Math.floor(scrollPos);
+  lastTime = 0;
+  lastFrameTime = 0;
+  rafId = window.requestAnimationFrame(tick);
+}
+
+function handleInteract() {
+  isTouching = true;
+  stop();
+  window.clearTimeout(resumeTimer);
+  resumeTimer = window.setTimeout(() => {
+    isTouching = false;
+    start();
+  }, 1800);
+}
+
+function togglePause() {
+  isPaused.value = !isPaused.value;
+  if (isPaused.value) stop();
+  else start();
+}
+
+function restart() {
+  if (!scrollRef.value) return;
+  window.clearTimeout(resumeTimer);
+  isPaused.value = false;
+  isTouching = false;
+  scrollPos = 0;
+  lastInt = 0;
+  scrollRef.value.scrollTop = 0;
+  start();
+}
+
+function updateCachedMaxScroll() {
+  const el = scrollRef.value;
+  if (!el) return;
+  cachedMaxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+}
+
+function handleVisibilityChange() {
+  isPageVisible = document.visibilityState === "visible";
+  if (isPageVisible) start();
+  else stop();
+}
+
+onMounted(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    isPaused.value = true;
+  }
+  updateCachedMaxScroll();
+  resizeObserver =
+    typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(updateCachedMaxScroll)
+      : null;
+  if (scrollRef.value) resizeObserver?.observe(scrollRef.value);
+  isPageVisible = document.visibilityState === "visible";
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+  start();
+});
+
+onBeforeUnmount(() => {
+  stop();
+  window.clearTimeout(resumeTimer);
+  resizeObserver?.disconnect();
+  resizeObserver = null;
+  document.removeEventListener("visibilitychange", handleVisibilityChange);
+});
+</script>
+
+<template>
+  <section
+    class="mx-auto w-full max-w-3xl"
+    aria-label="Lời chúc mừng sinh nhật"
+  >
+    <Card
+      class="bg-cream-50 relative gap-0 overflow-hidden rounded-[2rem] border border-white p-0 shadow-md"
+    >
+      <div
+        class="border-blush-200 pointer-events-none absolute inset-2.5 rounded-[1.5rem] border sm:inset-3.5"
+      />
+
+      <div
+        class="border-blush-200 flex flex-col items-center gap-2 border-b px-4 pt-6 pb-4 text-center sm:px-8 sm:pt-7"
+      >
+        <Badge
+          variant="secondary"
+          class="border-cream-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium"
+        >
+          <Sparkles class="text-cream-400 size-3" />
+          Hôm Nay Là Ngày Của Em
+        </Badge>
+        <h2
+          class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl"
+        >
+          {{ header }}
+        </h2>
+        <p class="text-cocoa-700 text-xs leading-relaxed">
+          Di chuột hoặc chạm vào khung để tạm dừng hoặc em cũng có thể tự cuộn
+          để đọc theo ý thích
+        </p>
+      </div>
+
+      <CardContent class="relative p-0">
+        <div
+          class="from-cream-50 pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b to-transparent sm:h-16"
+        />
+        <div
+          class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20"
+        />
+
+        <div
+          ref="scrollRef"
+          class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
+          tabindex="0"
+          aria-live="off"
+          @mouseenter="
+            isHovering = true;
+            stop();
+          "
+          @mouseleave="
+            isHovering = false;
+            start();
+          "
+          @wheel.passive="handleInteract"
+          @touchstart.passive="handleInteract"
+          @pointerdown="handleInteract"
+        >
+          <div
+            class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]"
+          >
+            <Heart class="fill-blush-200 text-primary size-5" />
+
+            <template v-for="(item, index) in paragraphs" :key="index">
+              <p
+                v-if="item.heading"
+                class="font-display text-cocoa-900 pt-2 text-[1.75rem] leading-snug font-bold tracking-wide sm:text-[2.1rem]"
+              >
+                {{ item.text }}
+              </p>
+
+              <p
+                v-else-if="item.signature"
+                class="font-display text-primary pt-3 whitespace-pre-line text-2xl leading-relaxed font-bold sm:text-3xl"
+              >
+                {{ item.text }}
+              </p>
+
+              <p
+                v-else
+                class="font-serif text-cocoa-900 text-[1.2rem] leading-[1.88] font-medium sm:text-[1.35rem] sm:leading-[1.92]"
+              >
+                {{ item.text }}
+              </p>
+            </template>
+
+            <div class="flex items-center gap-3 pt-4">
+              <span class="bg-blush-300 h-px w-10" />
+              <Heart class="fill-primary text-primary size-4" />
+              <Sparkles class="text-cream-400 size-4" />
+              <Heart class="fill-primary text-primary size-4" />
+              <span class="bg-blush-300 h-px w-10" />
+            </div>
+          </div>
+        </div>
+      </CardContent>
+
+      <div
+        class="border-blush-200 flex flex-wrap items-center justify-center gap-2.5 border-t px-4 py-4 sm:gap-3"
+      >
+        <Button
+          type="button"
+          variant="outline"
+          class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full bg-white px-5 active:scale-95"
+          @click="togglePause"
+        >
+          <Play v-if="isPaused" class="text-primary size-4" />
+          <Pause v-else class="text-primary size-4" />
+          {{ isPaused ? "Tiếp tục cuộn" : "Tạm dừng" }}
+        </Button>
+
+        <Button
+          type="button"
+          variant="secondary"
+          class="border-cream-300 bg-cream-100 text-cocoa-900 hover:bg-cream-200 active:bg-cream-200 min-h-11 touch-manipulation rounded-full border px-5 active:scale-95"
+          @click="restart"
+        >
+          <RotateCcw class="text-cocoa-700 size-4" />
+          Đọc lại từ đầu
+        </Button>
+
+        <span
+          v-if="isHovering && !isPaused"
+          class="text-cocoa-700 hidden items-center gap-1 text-xs italic sm:inline-flex"
+        >
+          Đang tạm dừng để em đọc kỹ
+        </span>
+      </div>
+    </Card>
+  </section>
+</template>
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Giữ ảnh và nhạc ở máy, không đẩy lên GitHub
+public/Images/
+public/Music/
+
+# File cấu hình tạm nếu dùng CLI deploy
+.vercel
+.netlify
+</file>
+
+<file path="src/components/NetflixMarqueeBg.vue">
+<script setup lang="ts">
+import type { BackgroundPhoto } from "@/config/birthday";
+import { computed } from "vue";
+
+const props = defineProps<{
+  photos: readonly BackgroundPhoto[];
+}>();
+
+const rows = computed(() => {
+  const size = Math.ceil(props.photos.length / 3);
+  return [
+    props.photos.slice(0, size),
+    props.photos.slice(size, size * 2),
+    props.photos.slice(size * 2),
+  ].map((items, i) => ({
+    id: i,
+    items: [...items, ...items],
+    reverse: i === 1,
+    duration: `${46 + i * 6}s`,
+  }));
+});
+</script>
+
+<template>
+  <div
+    class="pointer-events-none fixed inset-0 z-0 flex flex-col justify-center gap-2 overflow-hidden opacity-35 select-none sm:gap-5"
+    aria-hidden="true"
+  >
+    <div
+      v-for="row in rows"
+      :key="row.id"
+      class="marquee-track flex w-max"
+      :style="{
+        animationDuration: row.duration,
+        animationDirection: row.reverse ? 'reverse' : 'normal',
+      }"
+    >
+      <img
+        v-for="(photo, index) in row.items"
+        :key="`${row.id}-${photo.id}-${index}`"
+        :src="photo.src"
+        :alt="photo.alt"
+        width="192"
+        height="256"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+        class="h-[170px] w-[128px] shrink-0 border-y border-r border-white object-cover first:border-l sm:h-48 sm:w-36 md:h-56 md:w-44 lg:h-64 lg:w-48"
+      />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.marquee-track {
+  animation: marquee linear infinite;
+  contain: layout paint;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-play-state: paused;
+  }
+}
+</style>
+</file>
+
+</files>
