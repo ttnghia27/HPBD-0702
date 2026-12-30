@@ -12,7 +12,7 @@ function normalizeBase(raw?: string, fallback = '/'): string {
 export default defineConfig(({ command }) => ({
   base: normalizeBase(
     process.env.VITE_BASE_PATH,
-    command === 'build' ? '/HPBD-0702/' : '/',
+    command === 'build' ? '/hpbd-0702/' : '/',
   ),
   plugins: [vue(), tailwindcss()],
   resolve: {
