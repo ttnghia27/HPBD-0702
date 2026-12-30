@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
 <template>
   <section ref="sectionRef" class="reveal-section w-full" :class="{ 'is-visible': isVisible }"
     aria-label="Những khoảnh khắc kỷ niệm nổi bật">
-    <div class="mb-5 flex flex-col items-center gap-1.5 text-center sm:mb-8">
+    <div class="py-3 flex flex-col items-center gap-1.5 text-center ">
       <div class="text-cocoa-700 flex items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase">
         <span class="bg-blush-300 h-px w-6 sm:w-10" />
         <span>5 Khung Hình Dễ Gây Thương Nhớ</span>
@@ -145,7 +145,8 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- DESKTOP: POLAROID VÒNG CUNG (chừa lề rộng để không mất góc) -->
-    <div v-if="isDesktop" class="flex items-center justify-center gap-2 px-5 pt-9 pb-12 lg:gap-3.5 lg:px-7 lg:pt-10 lg:pb-14 xl:gap-4">
+    <div v-if="isDesktop"
+      class="flex items-center justify-center gap-2 px-5 pt-9 pb-12 lg:gap-3.5 lg:px-7 lg:pt-10 lg:pb-14 xl:gap-4">
       <button v-for="(memory, index) in memories" :key="memory.id" type="button"
         class="group bg-cream-50 border-border relative flex w-[126px] cursor-pointer touch-manipulation flex-col rounded-xl border p-2.5 pb-4 text-left shadow-sm transition-transform duration-150 ease-out [contain:layout_style] rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[160px] lg:p-3 lg:pb-5 xl:w-[184px]"
         :style="{
