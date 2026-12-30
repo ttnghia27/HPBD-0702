@@ -1,25 +1,21 @@
 <script setup lang="ts">
 import type { WishParagraph } from '@/config/birthday'
 import {
-  Copy,
   FastForward,
   Heart,
   Pause,
   Play,
   RotateCcw,
-  Share2,
   Sparkles,
 } from '@lucide/vue'
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import { toast } from 'vue-sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useAppPreferences } from '@/composables/useAppPreferences'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
 
-const props = defineProps<{
+defineProps<{
   header: string
   paragraphs: readonly WishParagraph[]
 }>()
@@ -172,66 +168,6 @@ function restart() {
   start()
 }
 
-async function copyTextSafe(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text)
-      return true
-    }
-  } catch {
-    // fallback phía dưới
-  }
-  try {
-    const textarea = document.createElement('textarea')
-    textarea.value = text
-    textarea.style.position = 'fixed'
-    textarea.style.opacity = '0'
-    document.body.appendChild(textarea)
-    textarea.select()
-    const ok = document.execCommand('copy')
-    textarea.remove()
-    return ok
-  } catch {
-    return false
-  }
-}
-
-async function handleCopyWish() {
-  const fullText = [props.header, '', ...props.paragraphs.map((p) => p.text)].join('\n\n')
-  const ok = await copyTextSafe(fullText)
-  if (ok) {
-    toast.success('Đã sao chép lời chúc ♡', {
-      description: 'Em có thể lưu lại làm kỷ niệm bất cứ lúc nào nha!',
-      duration: 2400,
-    })
-  } else {
-    toast.error('Chưa sao chép được, em thử chọn tay nhé.')
-  }
-}
-
-async function handleSharePage() {
-  const shareUrl = window.location.href
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: BIRTHDAY_CONFIG.share.title,
-        text: BIRTHDAY_CONFIG.share.text,
-        url: shareUrl,
-      })
-      return
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return
-    }
-  }
-  const ok = await copyTextSafe(shareUrl)
-  if (ok) {
-    toast.success('Đã sao chép đường dẫn trang ♡', {
-      description: 'Gửi link này cho người đặc biệt nha!',
-      duration: 2400,
-    })
-  }
-}
-
 function updateCachedMaxScroll() {
   const el = scrollRef.value
   if (!el) return
@@ -368,20 +304,6 @@ onBeforeUnmount(() => {
           @click="restart">
           <RotateCcw class="text-cocoa-700 size-4" />
           Đọc lại
-        </Button>
-
-        <Button type="button" variant="ghost" aria-label="Sao chép lời chúc"
-          class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs sm:text-sm active:scale-95"
-          @click="handleCopyWish">
-          <Copy class="size-4" />
-          Sao chép
-        </Button>
-
-        <Button type="button" variant="ghost" aria-label="Chia sẻ trang"
-          class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs sm:text-sm active:scale-95"
-          @click="handleSharePage">
-          <Share2 class="size-4" />
-          Chia sẻ
         </Button>
       </div>
     </Card>

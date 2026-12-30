@@ -43,7 +43,6 @@ const BirthdayFooter = defineAsyncComponent(
 
 const {
   effectsEnabled,
-  canAnimate,
   toggleEffects,
   initAppPreferences,
   cleanupAppPreferences,
@@ -97,7 +96,7 @@ function handleUnlockStart() {
 function handleUnlocked() {
   isUnlocked.value = true
   writeSessionUnlocked(true)
-  showEnvelope.value = canAnimate.value
+  showEnvelope.value = true
 
   if (unlockAudioTimer !== undefined) window.clearTimeout(unlockAudioTimer)
   unlockAudioTimer = window.setTimeout(() => {
@@ -179,6 +178,7 @@ onBeforeUnmount(() => {
 
       <!-- Thông báo Sonner đồng bộ giao diện tối ấm -->
       <Toaster
+        theme="dark"
         position="top-center"
         :rich-colors="false"
         :toast-options="{

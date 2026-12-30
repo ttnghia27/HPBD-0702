@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
     aria-label="Đếm ngược sinh nhật"
   >
     <Card
-      class="bg-cream-50 border-border flex flex-col items-center gap-4 rounded-[2rem] border px-4 py-6 text-center shadow-sm sm:px-8 sm:py-7"
+      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
     >
       <Badge
         variant="secondary"

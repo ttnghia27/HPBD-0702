@@ -227,7 +227,7 @@ onBeforeUnmount(() => {
           >
             <button
               type="button"
-              class="bg-cream-50 border-border relative flex w-full touch-manipulation flex-col rounded-2xl border p-3 pb-4 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
+              class="bg-cream-50 border-border relative flex h-full w-full touch-manipulation flex-col justify-between rounded-2xl border p-3 pb-4 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
               :aria-label="`Phóng to ảnh ${memory.title}`"
               @click="selectedIndex = index"
             >
@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
                   <Calendar class="size-3" />
                   {{ memory.date }}
                 </span>
-                <p class="text-cocoa-700 mt-1 line-clamp-2 px-1 text-[13px] leading-relaxed">
+                <p class="text-cocoa-700 mt-1 line-clamp-2 min-h-[2.65rem] px-1 text-[13px] leading-relaxed">
                   {{ memory.caption }}
                 </p>
               </div>

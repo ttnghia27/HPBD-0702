@@ -171,6 +171,22 @@
   box-shadow: 0 8px 20px -10px rgba(30, 18, 22, 0.25);
 }
 
+[data-sonner-toast].toast-surface [data-title] {
+  color: var(--popover-foreground);
+}
+
+[data-sonner-toast].toast-surface [data-description] {
+  color: var(--palette-cocoa-800);
+}
+
+[data-sonner-toast][data-type="error"].toast-surface [data-icon] {
+  color: var(--destructive);
+}
+
+[data-sonner-toast][data-type="success"].toast-surface [data-icon] {
+  color: var(--palette-cream-400);
+}
+
 /* =====================================================================
    KEYFRAMES GPU-ONLY (TRANSFORM / OPACITY)
    ===================================================================== */

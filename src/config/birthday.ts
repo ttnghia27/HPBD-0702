@@ -76,11 +76,11 @@ export const BIRTHDAY_CONFIG = {
   gate: {
     badge: "Chút đôi lời gửi cho em",
     subtitle: "Nhập đúng ngày đặc biệt của em để vào xem nha",
-    /** Gợi ý ẩn mặc định — chỉ hiện khi bấm nút "Cần gợi ý?" */
+    /** Gợi ý ẩn mặc định - chỉ hiện khi bấm nút "Cần gợi ý?" */
     hint: "Gợi ý nhỏ: Ngày sinh của em theo dạng DD/MM/YYYY",
     wrongToastTitle: "Sai rồi đó thấy chưa liuliu",
     wrongToastDescription:
-      "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì",
+      "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì.",
     successToastTitle: "Đúng rồi nè",
     successToastDescription:
       "Vô coi mấy tấm hình với vài dòng anh viết cho em nhe.",
@@ -106,12 +106,12 @@ export const BIRTHDAY_CONFIG = {
   music: {
     // Dùng raw `&` (không encode thành %26) vì Vite dev server không decode %26 trong thư mục public/
     src: "/Music/Christina Perri - A Thousand Years (Piano & Cello Cover) - The Piano Guys.mp3",
-    title: "A Thousand Years (Piano & Cello Cover) — The Piano Guys",
+    title: "A Thousand Years (Piano & Cello Cover) - The Piano Guys",
     autoplayBlockedTitle: "Bật nhạc lên nghe cho vui tai nha ♪",
     autoplayBlockedDescription:
       "Trình duyệt chưa cho tự phát nhạc, em bấm vô hình cái đĩa góc màn hình nhen!",
     missingFileDescription:
-      "Chưa phát được file nhạc trong public/Music/ — kiểm tra lại tên file MP3 nha!",
+      "Chưa phát được file nhạc trong public/Music/ - kiểm tra lại tên file MP3 nha!",
   },
 
   /**
@@ -123,11 +123,11 @@ export const BIRTHDAY_CONFIG = {
    * 3 file PNG gốc vẫn được giữ nguyên trong `public/Images/BG/`.
    */
   backgroundPhotos: [
-    // Hàng 1 (cuộn sang trái) — từ merged-image-2026-12-29T23-01-14.png
+    // Hàng 1 (cuộn sang trái) - từ merged-image-2026-12-29T23-01-14.png
     { id: 1, src: "/Images/BG/opt/row-1.jpg", alt: "Dải ảnh kỷ niệm hàng 1" },
-    // Hàng 2 (cuộn sang phải) — từ merged-image-2026-12-29T23-02-31.png
+    // Hàng 2 (cuộn sang phải) - từ merged-image-2026-12-29T23-02-31.png
     { id: 2, src: "/Images/BG/opt/row-2.jpg", alt: "Dải ảnh kỷ niệm hàng 2" },
-    // Hàng 3 (cuộn sang trái) — từ merged-image-2026-12-29T23-06-26.png
+    // Hàng 3 (cuộn sang trái) - từ merged-image-2026-12-29T23-06-26.png
     { id: 3, src: "/Images/BG/opt/row-3.jpg", alt: "Dải ảnh kỷ niệm hàng 3" },
   ] satisfies BackgroundPhoto[],
 
@@ -224,7 +224,6 @@ export const BIRTHDAY_CONFIG = {
   envelope: {
     badge: "Đã mở khóa thành công",
     title: "Có Một Bức Thư Nhỏ Gửi Em",
-    subtitle: "Bấm vô con dấu trái tim hoặc nút bên dưới để mở thư nhen ♡",
     openLabel: "Mở thiệp ngay",
   },
 
@@ -263,7 +262,7 @@ export const BIRTHDAY_CONFIG = {
 
   /**
    * -------------------------------------------------------------------
-   * 9. BẤT NGỜ ẨN — TÁI BÚT (P.S.)
+   * 9. BẤT NGỜ ẨN - TÁI BÚT (P.S.)
    * -------------------------------------------------------------------
    * Mở ra khi em đọc hết khung lời chúc HOẶC bấm đủ `unlockTaps` lần
    * vào biểu tượng bánh kem / trái tim ở cuối trang.
@@ -276,17 +275,7 @@ export const BIRTHDAY_CONFIG = {
     paragraphs: [
       "Nếu em đọc được tới dòng này nghĩa là em đã kiên nhẫn đi hết góc nhỏ anh làm rồi đó.",
       "Cảm ơn em đã dành chút thời gian mở quà, coi hình và đọc hết mấy dòng lủng củng này nha.",
-      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày — sinh nhật thật vui nhen!",
+      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày - sinh nhật thật vui nhen!",
     ],
-  },
-
-  /**
-   * -------------------------------------------------------------------
-   * 10. THÔNG TIN KHI BẤM CHIA SẺ TRANG
-   * -------------------------------------------------------------------
-   */
-  share: {
-    title: "Chúc Mừng Sinh Nhật Em Thơ ♡",
-    text: "Một góc nhỏ lưu giữ lời chúc và vài tấm hình dễ thương gửi tặng ngày sinh nhật em.",
   },
 } as const;

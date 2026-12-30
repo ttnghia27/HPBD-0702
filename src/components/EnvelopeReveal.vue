@@ -1,35 +1,35 @@
 <script setup lang="ts">
 import { Heart, MailOpen, Sparkles } from '@lucide/vue'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useAppPreferences } from '@/composables/useAppPreferences'
 import { BIRTHDAY_CONFIG } from '@/config/birthday'
 
 const emit = defineEmits<{
   (event: 'opened'): void
 }>()
 
+const { canAnimate } = useAppPreferences()
+
 const isFlapOpen = ref(false)
-let openTimer: number | undefined
 let doneTimer: number | undefined
 
-function finishNow() {
-  window.clearTimeout(openTimer)
-  window.clearTimeout(doneTimer)
-  emit('opened')
-}
+function openEnvelope() {
+  if (isFlapOpen.value) return
+  isFlapOpen.value = true
 
-onMounted(() => {
-  openTimer = window.setTimeout(() => {
-    isFlapOpen.value = true
-  }, 160)
+  if (!canAnimate.value) {
+    emit('opened')
+    return
+  }
+
   doneTimer = window.setTimeout(() => {
     emit('opened')
-  }, 1850)
-})
+  }, 750)
+}
 
 onBeforeUnmount(() => {
-  window.clearTimeout(openTimer)
   window.clearTimeout(doneTimer)
 })
 </script>
@@ -52,7 +52,8 @@ onBeforeUnmount(() => {
       type="button"
       class="group relative h-[190px] w-[280px] cursor-pointer touch-manipulation focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none sm:h-[220px] sm:w-[330px]"
       :aria-label="BIRTHDAY_CONFIG.envelope.openLabel"
-      @click="finishNow"
+      :disabled="isFlapOpen"
+      @click="openEnvelope"
     >
       <!-- Tờ thư bên trong nhô lên -->
       <div
@@ -102,15 +103,13 @@ onBeforeUnmount(() => {
       <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
         {{ BIRTHDAY_CONFIG.envelope.title }}
       </h2>
-      <p class="text-cocoa-700 mx-auto max-w-[34ch] text-xs leading-relaxed sm:text-sm">
-        {{ BIRTHDAY_CONFIG.envelope.subtitle }}
-      </p>
     </div>
 
     <Button
       type="button"
       class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
-      @click="finishNow"
+      :disabled="isFlapOpen"
+      @click="openEnvelope"
     >
       <MailOpen class="size-4" />
       {{ BIRTHDAY_CONFIG.envelope.openLabel }}

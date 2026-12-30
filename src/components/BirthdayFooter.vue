@@ -55,16 +55,13 @@ function scrollToTop() {
 <template>
   <footer class="flex flex-col items-center gap-4 pt-2 text-center">
     <!-- Biểu tượng bánh kem / trái tim ẩn Easter Egg -->
-    <button
-      type="button"
+    <button type="button"
       class="bg-cream-50 border-border hover:bg-blush-50 active:bg-blush-100 relative flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border shadow-xs transition-transform duration-150 active:scale-90 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none"
       :aria-label="
         isUnlocked
           ? 'Tái bút bí mật đã mở'
           : `Chạm để mở bí mật (${tapCount}/${cfg.unlockTaps})`
-      "
-      @click="handleSecretTap"
-    >
+        " @click="handleSecretTap">
       <Heart v-if="isUnlocked" class="fill-primary text-primary size-5" />
       <Cake v-else class="text-primary size-5" />
     </button>
@@ -78,17 +75,12 @@ function scrollToTop() {
 
     <!-- Đoạn Tái bút (P.S.) bí mật -->
     <Transition name="scene-switch">
-      <Card
-        v-if="isUnlocked"
-        class="bg-cream-50 border-blush-300/70 mx-auto w-full max-w-xl gap-3 rounded-[2rem] border px-5 py-6 text-center shadow-sm sm:px-8"
-        role="region"
-        aria-label="Tái bút bí mật"
-      >
+      <Card v-if="isUnlocked"
+        class="bg-cream-50 border-blush-300/70 mx-auto flex min-h-[340px] w-full max-w-2xl flex-col items-center justify-center gap-3 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
+        role="region" aria-label="Tái bút bí mật">
         <div class="flex flex-col items-center gap-2">
-          <Badge
-            variant="secondary"
-            class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium"
-          >
+          <Badge variant="secondary"
+            class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium">
             <LockKeyholeOpen class="text-primary size-3.5" />
             {{ cfg.badge }}
           </Badge>
@@ -99,11 +91,8 @@ function scrollToTop() {
         </div>
 
         <div class="space-y-3">
-          <p
-            v-for="(paragraph, idx) in cfg.paragraphs"
-            :key="idx"
-            class="font-serif text-cocoa-900 text-lg leading-relaxed"
-          >
+          <p v-for="(paragraph, idx) in cfg.paragraphs" :key="idx"
+            class="font-serif text-cocoa-900 text-lg leading-relaxed">
             {{ paragraph }}
           </p>
         </div>
@@ -118,12 +107,9 @@ function scrollToTop() {
       {{ BIRTHDAY_CONFIG.specialDate }}
     </p>
 
-    <Button
-      type="button"
-      variant="outline"
+    <Button type="button" variant="outline"
       class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
-      @click="scrollToTop"
-    >
+      @click="scrollToTop">
       <ArrowUp class="text-primary size-4" />
       Trở lại đầu trang
     </Button>
