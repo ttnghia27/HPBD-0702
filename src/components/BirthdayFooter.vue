@@ -1,49 +1,9 @@
 <script setup lang="ts">
-import { ArrowUp, Cake, Heart, LockKeyholeOpen, Sparkles } from '@lucide/vue'
-import { computed, ref, watch } from 'vue'
-import { toast } from 'vue-sonner'
-import { Badge } from '@/components/ui/badge'
+import { ArrowUp } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import { useAppPreferences } from '@/composables/useAppPreferences'
-import { useCanvasFx } from '@/composables/useCanvasFx'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
-
-const props = defineProps<{
-  wishCompleted: boolean
-}>()
 
 const { prefersReducedMotion } = useAppPreferences()
-const canvasFx = useCanvasFx()
-const cfg = BIRTHDAY_CONFIG.secretPostscript
-
-const tapCount = ref(0)
-let hasNotified = false
-
-const isUnlocked = computed(
-  () => props.wishCompleted || tapCount.value >= cfg.unlockTaps,
-)
-
-function notifySecretUnlocked() {
-  if (hasNotified) return
-  hasNotified = true
-  canvasFx.burstConfetti(0.5, 0.72)
-  toast.success('Đã mở khóa Tái bút bí mật ♡', {
-    description: 'Cuộn xuống một chút để đọc đoạn P.S. nhé!',
-    duration: 3200,
-  })
-}
-
-watch(isUnlocked, (unlocked) => {
-  if (unlocked) notifySecretUnlocked()
-})
-
-function handleSecretTap(event: MouseEvent) {
-  canvasFx.sparkleAt(event.clientX, event.clientY)
-  if (!isUnlocked.value) {
-    tapCount.value += 1
-  }
-}
 
 function scrollToTop() {
   window.scrollTo({
@@ -55,54 +15,12 @@ function scrollToTop() {
 
 <template>
   <footer class="flex flex-col items-center gap-4 text-center">
-    <!-- Biểu tượng bánh kem / trái tim ẩn Easter Egg -->
-    <button type="button"
-      class="bg-cream-50 border-border hover:bg-blush-50 active:bg-blush-100 relative flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border shadow-xs transition-transform duration-150 active:scale-90 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none"
-      :aria-label="
-        isUnlocked
-          ? 'Tái bút bí mật đã mở'
-          : `Chạm để mở bí mật (${tapCount}/${cfg.unlockTaps})`
-        " @click="handleSecretTap">
-      <Heart v-if="isUnlocked" class="fill-primary text-primary size-5" />
-      <Cake v-else class="text-primary size-5" />
-    </button>
-
-    <p v-if="!isUnlocked" class="text-cocoa-700/85 max-w-[36ch] text-xs leading-relaxed">
-      {{ cfg.triggerHint }}
-      <span v-if="tapCount > 0" class="text-primary font-semibold tabular-nums">
-        ({{ tapCount }}/{{ cfg.unlockTaps }})
-      </span>
-    </p>
-
-    <!-- Đoạn Tái bút (P.S.) bí mật -->
-    <Transition name="scene-switch">
-      <Card v-if="isUnlocked"
-        class="bg-cream-50 border-border mx-auto flex min-h-[340px] w-full max-w-2xl flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
-        role="region" aria-label="Tái bút bí mật">
-        <Badge variant="secondary"
-          class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
-          <LockKeyholeOpen class="text-primary size-3.5" />
-          {{ cfg.badge }}
-        </Badge>
-
-        <h3 class="font-display text-cocoa-900 flex items-center gap-1.5 text-3xl leading-tight font-bold sm:text-4xl">
-          <Sparkles class="text-cream-400 size-4" />
-          {{ cfg.title }}
-        </h3>
-
-        <div class="mx-auto max-w-[42ch] space-y-2.5">
-          <p v-for="(paragraph, idx) in cfg.paragraphs" :key="idx"
-            class="font-serif text-cocoa-900 text-lg leading-relaxed">
-            {{ paragraph }}
-          </p>
-        </div>
-      </Card>
-    </Transition>
-
-
-    <Button type="button" variant="outline"
-      class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
-      @click="scrollToTop">
+    <Button
+      type="button"
+      variant="outline"
+      class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-6 py-2.5 active:scale-95"
+      @click="scrollToTop"
+    >
       <ArrowUp class="text-primary size-4" />
       Trở lại đầu trang
     </Button>

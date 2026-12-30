@@ -41,15 +41,9 @@ The content is organized as follows:
 
 <directory_structure>
 public/
-  favicon.svg
   HPBD.ico
   HPBD.webp
-  icons.svg
 src/
-  assets/
-    hero.png
-    vite.svg
-    vue.svg
   components/
     ui/
       badge/
@@ -111,7 +105,6 @@ src/
     FeaturedMemories.vue
     FloatingDecor.vue
     FloatingMusicPlayer.vue
-    HelloWorld.vue
     NetflixMarqueeBg.vue
     PasswordGate.vue
     ScrollingWish.vue
@@ -140,45 +133,6 @@ vite.config.ts
 
 <files>
 This section contains the contents of the repository's files.
-
-<file path="public/favicon.svg">
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
-</file>
-
-<file path="public/icons.svg">
-<svg xmlns="http://www.w3.org/2000/svg">
-  <symbol id="bluesky-icon" viewBox="0 0 16 17">
-    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
-    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
-  </symbol>
-  <symbol id="discord-icon" viewBox="0 0 20 19">
-    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
-  </symbol>
-  <symbol id="documentation-icon" viewBox="0 0 21 20">
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
-  </symbol>
-  <symbol id="github-icon" viewBox="0 0 19 19">
-    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
-  </symbol>
-  <symbol id="social-icon" viewBox="0 0 20 20">
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
-    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
-  </symbol>
-  <symbol id="x-icon" viewBox="0 0 19 19">
-    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
-  </symbol>
-</svg>
-</file>
-
-<file path="src/assets/vite.svg">
-<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
-</file>
-
-<file path="src/assets/vue.svg">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="37.07" height="36" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 198"><path fill="#41B883" d="M204.8 0H256L128 220.8L0 0h97.92L128 51.2L157.44 0h47.36Z"></path><path fill="#41B883" d="m0 0l128 220.8L256 0h-51.2L128 132.48L50.56 0H0Z"></path><path fill="#35495E" d="M50.56 0L128 133.12L204.8 0h-47.36L128 51.2L97.92 0H50.56Z"></path></svg>
-</file>
 
 <file path="src/components/ui/badge/Badge.vue">
 <script setup lang="ts">
@@ -296,10 +250,10 @@ export const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        "default": "h-9 px-4 py-2 has-[>svg]:px-3",
-        "xs": "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
-        "sm": "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
-        "lg": "h-10 rounded-md px-6 has-[>svg]:px-4",
+        "default": "h-9 px-4 py-2",
+        "xs": "h-6 gap-1 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
+        "sm": "h-8 rounded-md gap-1.5 px-3",
+        "lg": "h-10 rounded-md px-6",
         "icon": "size-9",
         "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8",
@@ -1344,104 +1298,6 @@ const props = defineProps<TooltipTriggerProps>()
 </template>
 </file>
 
-<file path="src/components/EffectsCanvas.vue">
-<script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef } from 'vue'
-import { useCanvasFx } from '@/composables/useCanvasFx'
-
-const canvasRef = shallowRef<HTMLCanvasElement | null>(null)
-const fx = useCanvasFx()
-
-onMounted(() => {
-  fx.attachCanvas(canvasRef.value)
-  window.addEventListener('resize', fx.resizeCanvas, { passive: true })
-  document.addEventListener('visibilitychange', fx.handleVisibilityChange)
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('resize', fx.resizeCanvas)
-  document.removeEventListener('visibilitychange', fx.handleVisibilityChange)
-  fx.attachCanvas(null)
-})
-</script>
-
-<template>
-  <canvas
-    ref="canvasRef"
-    class="pointer-events-none fixed inset-0 z-50 h-dvh w-full"
-    aria-hidden="true"
-  />
-</template>
-</file>
-
-<file path="src/composables/useScrollReveal.ts">
-import type { Ref } from 'vue'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { useAppPreferences } from './useAppPreferences'
-
-export interface ScrollRevealOptions {
-  threshold?: number
-  rootMargin?: string
-}
-
-/**
- * Reveal 1 lần khi phần tử đi vào vùng nhìn thấy, tự gọi unobserve()
- * ngay sau khi hiện để không giữ listener/observer dư thừa.
- */
-export function useScrollReveal(
-  targetRef: Ref<HTMLElement | null>,
-  options: ScrollRevealOptions = {},
-) {
-  const { effectsEnabled, prefersReducedMotion } = useAppPreferences()
-  const isVisible = ref(false)
-  let observer: IntersectionObserver | null = null
-
-  function revealAndCleanup() {
-    isVisible.value = true
-    observer?.disconnect()
-    observer = null
-  }
-
-  onMounted(() => {
-    const el = targetRef.value
-    if (
-      !el ||
-      !effectsEnabled.value ||
-      prefersReducedMotion.value ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
-      isVisible.value = true
-      return
-    }
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            revealAndCleanup()
-            break
-          }
-        }
-      },
-      {
-        threshold: options.threshold ?? 0.12,
-        rootMargin: options.rootMargin ?? '0px 0px -32px 0px',
-      },
-    )
-    observer.observe(el)
-  })
-
-  onBeforeUnmount(() => {
-    observer?.disconnect()
-    observer = null
-  })
-
-  return {
-    isVisible,
-  }
-}
-</file>
-
 <file path="src/lib/utils.ts">
 export { cn } from "cn"
 </file>
@@ -1651,6 +1507,219 @@ const slot = computed(() => context?.value.slots[props.index])
 </template>
 </file>
 
+<file path="src/components/EffectsCanvas.vue">
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, shallowRef, watch } from 'vue'
+import { useAppPreferences } from '@/composables/useAppPreferences'
+import { useCanvasFx } from '@/composables/useCanvasFx'
+
+const canvasRef = shallowRef<HTMLCanvasElement | null>(null)
+const fx = useCanvasFx()
+const { canAnimate, effectsEnabled, prefersReducedMotion } = useAppPreferences()
+
+watch(canAnimate, (active) => {
+  if (active) {
+    fx.resumeLoop()
+  } else {
+    fx.stopLoop()
+    if (!effectsEnabled.value || prefersReducedMotion.value) {
+      fx.clearAllParticles()
+    }
+  }
+})
+
+onMounted(() => {
+  fx.attachCanvas(canvasRef.value)
+  window.addEventListener('resize', fx.resizeCanvas, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', fx.resizeCanvas)
+  fx.attachCanvas(null)
+})
+</script>
+
+<template>
+  <canvas
+    ref="canvasRef"
+    class="pointer-events-none fixed inset-0 z-50 h-dvh w-full"
+    aria-hidden="true"
+  />
+</template>
+</file>
+
+<file path="src/composables/useScrollReveal.ts">
+import type { Ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useAppPreferences } from './useAppPreferences'
+
+export interface ScrollRevealOptions {
+  threshold?: number
+  rootMargin?: string
+}
+
+/**
+ * Reveal 1 lần khi phần tử đi vào vùng nhìn thấy, tự gọi unobserve()
+ * ngay sau khi hiện để không giữ listener/observer dư thừa.
+ */
+export function useScrollReveal(
+  targetRef: Ref<HTMLElement | null>,
+  options: ScrollRevealOptions = {},
+) {
+  const { effectsEnabled, prefersReducedMotion } = useAppPreferences()
+  const isVisible = ref(false)
+  let observer: IntersectionObserver | null = null
+
+  function revealAndCleanup() {
+    isVisible.value = true
+    observer?.disconnect()
+    observer = null
+  }
+
+  watch([effectsEnabled, prefersReducedMotion], ([enabled, reduced]) => {
+    if ((!enabled || reduced) && !isVisible.value) {
+      revealAndCleanup()
+    }
+  })
+
+  onMounted(() => {
+    const el = targetRef.value
+    if (
+      !el ||
+      !effectsEnabled.value ||
+      prefersReducedMotion.value ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      isVisible.value = true
+      return
+    }
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            revealAndCleanup()
+            break
+          }
+        }
+      },
+      {
+        threshold: options.threshold ?? 0.12,
+        rootMargin: options.rootMargin ?? '0px 0px -32px 0px',
+      },
+    )
+    observer.observe(el)
+  })
+
+  onBeforeUnmount(() => {
+    observer?.disconnect()
+    observer = null
+  })
+
+  return {
+    isVisible,
+  }
+}
+</file>
+
+<file path="AIAgent.md">
+Bạn là Senior Frontend Developer và UI/UX Designer giàu kinh nghiệm. Hãy đọc toàn bộ mã nguồn được đóng gói trong file `repomix-output.xml` của dự án trước khi thực hiện thay đổi.
+
+Đây là trang web chúc mừng sinh nhật bằng Vue 3, Composition API, `<script setup lang="ts">`, Vite, TypeScript, Tailwind CSS và các component shadcn-vue/Reka UI. Hãy giữ nguyên công nghệ, phong cách lãng mạn/pastel và cấu trúc dự án hiện tại.
+
+## Mục tiêu
+
+1. Tối ưu hiệu năng để trang web mượt trên điện thoại yếu, laptop và PC.
+2. Giảm lag, giật, mức sử dụng RAM/GPU và thời gian tải trang.
+3. Thêm các chức năng, tương tác cảm xúc và hiệu ứng phù hợp với chủ đề sinh nhật mà không làm trang trở nên nặng hay rối mắt.
+4. Giữ nguyên toàn bộ chức năng hiện tại: màn hình nhập mật khẩu, 15 ảnh nền marquee, 5 ảnh kỷ niệm, lightbox, lời chúc chạy, điều khiển nhạc và giao diện responsive.
+
+## Yêu cầu tối ưu hiệu năng & kỹ thuật
+
+- Ưu tiên CSS `transform` và `opacity`; tránh animation liên tục trên `top`, `left`, `width`, `height`, `filter`, `blur`, `box-shadow` hoặc `background-position`.
+- Tối ưu ảnh: dùng `loading="lazy"`, `decoding="async"`, kích thước phù hợp, `content-visibility` khi hợp lý, tránh tải nhiều ảnh lớn cùng lúc và đặt rõ `aspect-ratio` hoặc kích thước khung để tránh nhảy bố cục (CLS).
+- Giảm số lượng DOM node, animation và particle đang hoạt động đồng thời.
+- Nếu dùng `<canvas>` cho confetti hoặc hạt bay, chỉ dùng duy nhất 1 lớp canvas `pointer-events: none`, giới hạn `devicePixelRatio` tối đa `1.5` trên mobile và giới hạn số hạt tối đa (khoảng 25–40 hạt trên mobile, 60–80 hạt trên desktop).
+- Dùng `requestAnimationFrame` có giới hạn frame rate phù hợp, tự động tạm dừng animation khi tab không visible (`visibilitychange`).
+- Dùng `IntersectionObserver` để chỉ chạy animation hoặc tải tài nguyên khi phần tử xuất hiện; với hiệu ứng reveal chạy 1 lần, gọi `unobserve()` ngay sau khi kích hoạt.
+- Dừng các marquee, hiệu ứng bay, confetti hoặc animation không cần thiết khi người dùng bật `prefers-reduced-motion: reduce`.
+- Hạn chế import toàn bộ thư viện nặng; ưu tiên dynamic import cho chức năng ít dùng và không thêm thư viện animation nặng nếu CSS hoặc API trình duyệt có thể đáp ứng.
+- Chỉ giữ audio preload cần thiết và không tự phát âm thanh nếu trình duyệt không cho phép.
+- Kiểm tra lại việc dùng `backdrop-filter`, glow, blur, `box-shadow` và gradient có thể gây lag trên điện thoại.
+- Dùng `100dvh` thay vì `100vh` cho các màn hình full-height (màn hình mật khẩu, lightbox) và áp dụng `env(safe-area-inset-bottom)` cho các nút nổi để không bị thanh điều hướng của Safari/Chrome che khuất.
+- Dọn dẹp tài nguyên nghiêm ngặt: hủy toàn bộ `IntersectionObserver`, `ResizeObserver`, `requestAnimationFrame`, timer và event listener trong `onUnmounted` hoặc `onScopeDispose` để tránh memory leak.
+- Đảm bảo thao tác vuốt, cuộn, click và mở ảnh đáp ứng nhanh.
+- Tối ưu dựa trên nguyên nhân thực tế trong mã nguồn thay vì tối ưu theo suy đoán.
+- Không thay đổi mật khẩu, cấu hình ảnh, nhạc hoặc nội dung sinh nhật sẵn có trừ khi cần sửa lỗi.
+
+## Các chức năng & hiệu ứng bổ sung
+
+### 1. Điểm nhấn cảm xúc & Tương tác sinh nhật (nhẹ, không cần thư viện ngoài)
+- **Mở thư / mở quà khi mở khóa:** Hiệu ứng mở thư hoặc mở quà nhẹ nhàng sau khi nhập đúng mật khẩu.
+- **Nâng cấp màn hình mật khẩu:** Thêm nút gợi ý mật khẩu tinh tế (ẩn mặc định), hiệu ứng rung nhẹ bằng CSS `transform: translateX` kèm lời nhắn dễ thương khi nhập sai, và ghi nhớ trạng thái đã mở khóa trong `sessionStorage` (kèm nút "Khóa lại để xem từ đầu").
+- **Tương tác thổi nến ước nguyện:** Thêm một khu vực nhỏ với bánh sinh nhật SVG/CSS tối giản và vài ngọn nến đang cháy nhẹ. Khi người dùng chạm vào nến (hoặc bấm nút "Ước một điều & thổi nến"), nến tắt kèm hiệu ứng khói mờ nhẹ, bắn một đợt pháo giấy pastel ngắn trên Canvas 2D và hiện ra một lời chúc đặc biệt.
+- **Lọ điều ước / Nút "Rút một lời chúc nhỏ":** Cho phép bấm để mở ngẫu nhiên các mẩu nhắn ngắn dễ thương, tạo lý do để người nhận tương tác nhiều lần.
+- **Countdown:** Đếm ngược đến ngày sinh nhật hoặc đếm ngày đến/từ một mốc kỷ niệm.
+- **Bất ngờ ẩn (Easter Egg):** Khi người dùng đọc hết lời chúc hoặc nhấn đủ số lần vào biểu tượng bánh kem/trái tim ở cuối trang, mở ra một đoạn "Tái bút (P.S.)" bí mật nhẹ nhàng.
+- **Phần cuối trang:** Có nút trở lại đầu trang, lời chúc nhỏ và hiệu ứng chạm thả tim/lấp lánh nhẹ (tap-to-sparkle) với cơ chế giới hạn số hạt tối đa (object pooling) để tuyệt đối không tụt FPS.
+
+### 2. Nâng cấp trải nghiệm xem ảnh, đọc lời chúc & nghe nhạc
+- **Chuyện đằng sau 5 ảnh kỷ niệm:** Hỗ trợ hiển thị caption ngắn và ngày kỷ niệm tinh tế (kiểu khung Polaroid hoặc trong Lightbox) để bộ ảnh mang cảm giác kể chuyện.
+- **Cải thiện Carousel & Lightbox:** Cảm giác vuốt tự nhiên trên điện thoại; Lightbox hỗ trợ vuốt trái/phải, xem ảnh trước/kế tiếp, nút đóng lớn dễ bấm và khóa cuộn nền.
+- **Điều khiển lời chúc:** Thêm nút "Đọc lại", "Tạm dừng", "Cuộn nhanh" và nút sao chép lời chúc hoặc chia sẻ trang.
+- **Trải nghiệm nhạc tinh tế:** Thông báo nhạc nhẹ nhàng, không gây phiền; hiển thị tên bài hát đang phát; biểu tượng đĩa nhạc xoay mượt bằng CSS `transform: rotate` (dùng `animation-play-state: paused` khi dừng để tiết kiệm CPU) và hiệu ứng tăng âm lượng dần (fade-in) khi bắt đầu phát.
+
+### 3. Tiện ích giao diện, chế độ hiển thị & Storytelling
+- **Chế độ "Ánh nến" (Candlelight / Soft Night Theme):** Chuyển nhanh giữa tông pastel sáng ban ngày và tông pastel trầm ấm dịu mắt (phù hợp khi mở web lúc nửa đêm), lưu lựa chọn vào `localStorage`.
+- **Kiểm soát hiệu năng cho người dùng:** Nút "Bật/tắt hiệu ứng" để giảm tải thiết bị và chế độ "Tiết kiệm pin" tự động giảm particle/marquee trên điện thoại cấu hình thấp.
+- **Nhịp điệu hiển thị:** Thanh tiến trình đọc siêu mảnh ở mép trên cùng cập nhật bằng `transform: scaleX(...)` (không gây reflow) và hiệu ứng Scroll Reveal nhẹ bằng `opacity` + `translateY`.
+- **Hỗ trợ truy cập (Accessibility):** Hỗ trợ bàn phím (Escape, mũi tên trái/phải...), focus rõ ràng, `aria-label`, độ tương phản tốt và vùng chạm thân thiện trên màn hình cảm ứng.
+
+### Nguyên tắc tích hợp tính năng
+- Chỉ chọn và tích hợp hài hòa những tính năng thực sự phù hợp với bố cục sẵn có trong `repomix-output.xml`; không nhồi nhét làm rối giao diện, giữ đúng tinh thần tinh tế, lãng mạn và gọn gàng.
+- Gom toàn bộ nội dung mẫu mới thêm vào (câu chúc ngẫu nhiên, lời nhắn bí mật, gợi ý mật khẩu, caption kỷ niệm, mốc countdown) vào một file config/data riêng (hoặc nối tiếp file config sẵn có), có ghi chú rõ để chủ web tự thay nội dung cá nhân.
+
+## Quy trình làm việc
+
+1. Phân tích toàn bộ cấu trúc và các file quan trọng trong `repomix-output.xml`.
+2. Liệt kê ngắn gọn các vấn đề hiệu năng hiện tại và các điểm sẽ cải thiện.
+3. Áp dụng thay đổi trực tiếp vào mã nguồn hiện tại (ưu tiên xử lý dứt điểm tối ưu hiệu năng trước, sau đó tích hợp các tính năng mới trên nền đã tối ưu).
+4. Giữ code TypeScript, Vue và Tailwind nhất quán với project.
+5. Tách hoặc tái sử dụng component/composable khi cần để code gọn, sạch và dễ bảo trì.
+6. Không tạo file prompt hoặc tài liệu thừa.
+7. Không xóa hoặc thay đổi nội dung cá nhân ngoài yêu cầu.
+8. Kiểm tra build bằng `npm run build`.
+9. Nếu có lỗi TypeScript hoặc runtime, sửa cho đến khi build thành công hoàn toàn.
+10. Tóm tắt rõ các file đã thay đổi và lý do thay đổi.
+
+## Yêu cầu kiểm thử
+
+- Kiểm tra giao diện trên điện thoại 360px–430px, tablet và desktop.
+- Kiểm tra hoạt động khi bật `prefers-reduced-motion: reduce`, chế độ Ánh nến và chế độ Tiết kiệm pin.
+- Kiểm tra khi ẩn tab rồi quay lại (animation và tài nguyên phải dừng/khôi phục đúng).
+- Kiểm tra đầy đủ: mật khẩu (đúng/sai/gợi ý/khóa lại), mở thư, carousel, lightbox, nhạc, cuộn lời chúc, thổi nến và lọ điều ước.
+- Đảm bảo không bị tràn ngang, không nhảy bố cục và không bị treo khi đổi kích thước màn hình.
+- Đảm bảo không có lỗi TypeScript, console error hoặc memory leak rõ ràng.
+
+Ưu tiên hàng đầu: trang phải đẹp và giàu cảm xúc, nhưng quan trọng nhất là **mượt, nhẹ, ổn định** và dùng tốt trên cả điện thoại yếu lẫn laptop/PC.
+</file>
+
+<file path="vite.config.ts">
+import path from 'node:path'
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [vue(), tailwindcss()],
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
+  },
+})
+</file>
+
 <file path="src/components/EnvelopeReveal.vue">
 <script setup lang="ts">
 import { Heart, MailOpen, Sparkles } from '@lucide/vue'
@@ -1753,15 +1822,13 @@ onBeforeUnmount(() => {
       </span>
     </button>
 
-    <div class="space-y-1.5">
-      <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
-        {{ BIRTHDAY_CONFIG.envelope.title }}
-      </h2>
-    </div>
+    <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
+      {{ BIRTHDAY_CONFIG.envelope.title }}
+    </h2>
 
     <Button
       type="button"
-      class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
+      class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 py-2.5 shadow-sm active:scale-95"
       :disabled="isFlapOpen"
       @click="openEnvelope"
     >
@@ -1770,6 +1837,101 @@ onBeforeUnmount(() => {
     </Button>
   </section>
 </template>
+</file>
+
+<file path="src/composables/useAppPreferences.ts">
+import { computed, ref } from 'vue'
+
+const STORAGE_KEYS = {
+  effects: 'birthday:effects',
+} as const
+
+function readStoredBoolean(key: string): boolean | null {
+  try {
+    const raw = window.localStorage.getItem(key)
+    if (raw === '1') return true
+    if (raw === '0') return false
+    return null
+  } catch {
+    return null
+  }
+}
+
+function writeStoredBoolean(key: string, value: boolean) {
+  try {
+    window.localStorage.setItem(key, value ? '1' : '0')
+  } catch {
+    // Bỏ qua lỗi quota / chế độ riêng tư
+  }
+}
+
+// Singleton reactive state dùng chung giữa toàn bộ component
+const effectsEnabled = ref(true)
+const prefersReducedMotion = ref(false)
+const isPageVisible = ref(true)
+
+const canAnimate = computed(
+  () => effectsEnabled.value && !prefersReducedMotion.value && isPageVisible.value,
+)
+
+let initialized = false
+let mountCount = 0
+let motionQuery: MediaQueryList | null = null
+
+function handleMotionChange(event: MediaQueryListEvent) {
+  prefersReducedMotion.value = event.matches
+}
+
+function handleVisibilityChange() {
+  isPageVisible.value = document.visibilityState === 'visible'
+}
+
+export function initAppPreferences() {
+  mountCount += 1
+  if (initialized || typeof window === 'undefined') {
+    return cleanupAppPreferences
+  }
+  initialized = true
+
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  prefersReducedMotion.value = motionQuery.matches
+  isPageVisible.value = document.visibilityState === 'visible'
+
+  const storedEffects = readStoredBoolean(STORAGE_KEYS.effects)
+  effectsEnabled.value = storedEffects ?? !prefersReducedMotion.value
+
+  motionQuery.addEventListener('change', handleMotionChange)
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+
+  return cleanupAppPreferences
+}
+
+export function cleanupAppPreferences() {
+  mountCount = Math.max(0, mountCount - 1)
+  if (mountCount > 0 || !initialized) return
+
+  motionQuery?.removeEventListener('change', handleMotionChange)
+  motionQuery = null
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
+  initialized = false
+}
+
+function toggleEffects() {
+  effectsEnabled.value = !effectsEnabled.value
+  writeStoredBoolean(STORAGE_KEYS.effects, effectsEnabled.value)
+}
+
+export function useAppPreferences() {
+  return {
+    effectsEnabled,
+    prefersReducedMotion,
+    isPageVisible,
+    canAnimate,
+    toggleEffects,
+    initAppPreferences,
+    cleanupAppPreferences,
+  }
+}
 </file>
 
 <file path="src/composables/useCanvasFx.ts">
@@ -1892,8 +2054,8 @@ function drawStar(c: CanvasRenderingContext2D, r: number) {
 }
 
 function tick(now: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible } = useAppPreferences()
-  if (!ctx || !effectsEnabled.value || prefersReducedMotion.value || !isPageVisible.value) {
+  const { canAnimate, effectsEnabled, prefersReducedMotion } = useAppPreferences()
+  if (!ctx || !canAnimate.value) {
     stopLoop()
     if (!effectsEnabled.value || prefersReducedMotion.value) clearAllParticles()
     return
@@ -1998,23 +2160,9 @@ function attachCanvas(el: HTMLCanvasElement | null) {
   resizeCanvas()
 }
 
-function handleVisibilityChange() {
-  if (document.visibilityState === 'visible') {
-    ensureLoop()
-  } else {
-    stopLoop()
-  }
-}
-
 function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible } =
-    useAppPreferences()
-  if (
-    !ctx ||
-    !effectsEnabled.value ||
-    prefersReducedMotion.value ||
-    !isPageVisible.value
-  ) {
+  const { canAnimate } = useAppPreferences()
+  if (!ctx || !canAnimate.value) {
     return
   }
 
@@ -2048,14 +2196,8 @@ function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?:
 }
 
 function sparkleAt(clientX: number, clientY: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible } =
-    useAppPreferences()
-  if (
-    !ctx ||
-    !effectsEnabled.value ||
-    prefersReducedMotion.value ||
-    !isPageVisible.value
-  ) {
+  const { canAnimate } = useAppPreferences()
+  if (!ctx || !canAnimate.value) {
     return
   }
 
@@ -2092,7 +2234,7 @@ export function useCanvasFx() {
   return {
     attachCanvas,
     resizeCanvas,
-    handleVisibilityChange,
+    resumeLoop: ensureLoop,
     clearAllParticles,
     stopLoop,
     burstConfetti,
@@ -2101,107 +2243,36 @@ export function useCanvasFx() {
 }
 </file>
 
-<file path="AIAgent.md">
-Bạn là Senior Frontend Developer và UI/UX Designer giàu kinh nghiệm. Hãy đọc toàn bộ mã nguồn được đóng gói trong file `repomix-output.xml` của dự án trước khi thực hiện thay đổi.
+<file path="index.html">
+<!doctype html>
+<html lang="vi">
 
-Đây là trang web chúc mừng sinh nhật bằng Vue 3, Composition API, `<script setup lang="ts">`, Vite, TypeScript, Tailwind CSS và các component shadcn-vue/Reka UI. Hãy giữ nguyên công nghệ, phong cách lãng mạn/pastel và cấu trúc dự án hiện tại.
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/webp" href="/HPBD.webp" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D1519" />
+  <title>Chúc Mừng Sinh Nhật Em Thơ</title>
 
-## Mục tiêu
+  <!-- Google Fonts hỗ trợ đầy đủ dấu tiếng Việt (subset=vietnamese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap&subset=vietnamese"
+    rel="stylesheet" />
+</head>
 
-1. Tối ưu hiệu năng để trang web mượt trên điện thoại yếu, laptop và PC.
-2. Giảm lag, giật, mức sử dụng RAM/GPU và thời gian tải trang.
-3. Thêm các chức năng, tương tác cảm xúc và hiệu ứng phù hợp với chủ đề sinh nhật mà không làm trang trở nên nặng hay rối mắt.
-4. Giữ nguyên toàn bộ chức năng hiện tại: màn hình nhập mật khẩu, 15 ảnh nền marquee, 5 ảnh kỷ niệm, lightbox, lời chúc chạy, điều khiển nhạc và giao diện responsive.
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
 
-## Yêu cầu tối ưu hiệu năng & kỹ thuật
-
-- Ưu tiên CSS `transform` và `opacity`; tránh animation liên tục trên `top`, `left`, `width`, `height`, `filter`, `blur`, `box-shadow` hoặc `background-position`.
-- Tối ưu ảnh: dùng `loading="lazy"`, `decoding="async"`, kích thước phù hợp, `content-visibility` khi hợp lý, tránh tải nhiều ảnh lớn cùng lúc và đặt rõ `aspect-ratio` hoặc kích thước khung để tránh nhảy bố cục (CLS).
-- Giảm số lượng DOM node, animation và particle đang hoạt động đồng thời.
-- Nếu dùng `<canvas>` cho confetti hoặc hạt bay, chỉ dùng duy nhất 1 lớp canvas `pointer-events: none`, giới hạn `devicePixelRatio` tối đa `1.5` trên mobile và giới hạn số hạt tối đa (khoảng 25–40 hạt trên mobile, 60–80 hạt trên desktop).
-- Dùng `requestAnimationFrame` có giới hạn frame rate phù hợp, tự động tạm dừng animation khi tab không visible (`visibilitychange`).
-- Dùng `IntersectionObserver` để chỉ chạy animation hoặc tải tài nguyên khi phần tử xuất hiện; với hiệu ứng reveal chạy 1 lần, gọi `unobserve()` ngay sau khi kích hoạt.
-- Dừng các marquee, hiệu ứng bay, confetti hoặc animation không cần thiết khi người dùng bật `prefers-reduced-motion: reduce`.
-- Hạn chế import toàn bộ thư viện nặng; ưu tiên dynamic import cho chức năng ít dùng và không thêm thư viện animation nặng nếu CSS hoặc API trình duyệt có thể đáp ứng.
-- Chỉ giữ audio preload cần thiết và không tự phát âm thanh nếu trình duyệt không cho phép.
-- Kiểm tra lại việc dùng `backdrop-filter`, glow, blur, `box-shadow` và gradient có thể gây lag trên điện thoại.
-- Dùng `100dvh` thay vì `100vh` cho các màn hình full-height (màn hình mật khẩu, lightbox) và áp dụng `env(safe-area-inset-bottom)` cho các nút nổi để không bị thanh điều hướng của Safari/Chrome che khuất.
-- Dọn dẹp tài nguyên nghiêm ngặt: hủy toàn bộ `IntersectionObserver`, `ResizeObserver`, `requestAnimationFrame`, timer và event listener trong `onUnmounted` hoặc `onScopeDispose` để tránh memory leak.
-- Đảm bảo thao tác vuốt, cuộn, click và mở ảnh đáp ứng nhanh.
-- Tối ưu dựa trên nguyên nhân thực tế trong mã nguồn thay vì tối ưu theo suy đoán.
-- Không thay đổi mật khẩu, cấu hình ảnh, nhạc hoặc nội dung sinh nhật sẵn có trừ khi cần sửa lỗi.
-
-## Các chức năng & hiệu ứng bổ sung
-
-### 1. Điểm nhấn cảm xúc & Tương tác sinh nhật (nhẹ, không cần thư viện ngoài)
-- **Mở thư / mở quà khi mở khóa:** Hiệu ứng mở thư hoặc mở quà nhẹ nhàng sau khi nhập đúng mật khẩu.
-- **Nâng cấp màn hình mật khẩu:** Thêm nút gợi ý mật khẩu tinh tế (ẩn mặc định), hiệu ứng rung nhẹ bằng CSS `transform: translateX` kèm lời nhắn dễ thương khi nhập sai, và ghi nhớ trạng thái đã mở khóa trong `sessionStorage` (kèm nút "Khóa lại để xem từ đầu").
-- **Tương tác thổi nến ước nguyện:** Thêm một khu vực nhỏ với bánh sinh nhật SVG/CSS tối giản và vài ngọn nến đang cháy nhẹ. Khi người dùng chạm vào nến (hoặc bấm nút "Ước một điều & thổi nến"), nến tắt kèm hiệu ứng khói mờ nhẹ, bắn một đợt pháo giấy pastel ngắn trên Canvas 2D và hiện ra một lời chúc đặc biệt.
-- **Lọ điều ước / Nút "Rút một lời chúc nhỏ":** Cho phép bấm để mở ngẫu nhiên các mẩu nhắn ngắn dễ thương, tạo lý do để người nhận tương tác nhiều lần.
-- **Countdown:** Đếm ngược đến ngày sinh nhật hoặc đếm ngày đến/từ một mốc kỷ niệm.
-- **Bất ngờ ẩn (Easter Egg):** Khi người dùng đọc hết lời chúc hoặc nhấn đủ số lần vào biểu tượng bánh kem/trái tim ở cuối trang, mở ra một đoạn "Tái bút (P.S.)" bí mật nhẹ nhàng.
-- **Phần cuối trang:** Có nút trở lại đầu trang, lời chúc nhỏ và hiệu ứng chạm thả tim/lấp lánh nhẹ (tap-to-sparkle) với cơ chế giới hạn số hạt tối đa (object pooling) để tuyệt đối không tụt FPS.
-
-### 2. Nâng cấp trải nghiệm xem ảnh, đọc lời chúc & nghe nhạc
-- **Chuyện đằng sau 5 ảnh kỷ niệm:** Hỗ trợ hiển thị caption ngắn và ngày kỷ niệm tinh tế (kiểu khung Polaroid hoặc trong Lightbox) để bộ ảnh mang cảm giác kể chuyện.
-- **Cải thiện Carousel & Lightbox:** Cảm giác vuốt tự nhiên trên điện thoại; Lightbox hỗ trợ vuốt trái/phải, xem ảnh trước/kế tiếp, nút đóng lớn dễ bấm và khóa cuộn nền.
-- **Điều khiển lời chúc:** Thêm nút "Đọc lại", "Tạm dừng", "Cuộn nhanh" và nút sao chép lời chúc hoặc chia sẻ trang.
-- **Trải nghiệm nhạc tinh tế:** Thông báo nhạc nhẹ nhàng, không gây phiền; hiển thị tên bài hát đang phát; biểu tượng đĩa nhạc xoay mượt bằng CSS `transform: rotate` (dùng `animation-play-state: paused` khi dừng để tiết kiệm CPU) và hiệu ứng tăng âm lượng dần (fade-in) khi bắt đầu phát.
-
-### 3. Tiện ích giao diện, chế độ hiển thị & Storytelling
-- **Chế độ "Ánh nến" (Candlelight / Soft Night Theme):** Chuyển nhanh giữa tông pastel sáng ban ngày và tông pastel trầm ấm dịu mắt (phù hợp khi mở web lúc nửa đêm), lưu lựa chọn vào `localStorage`.
-- **Kiểm soát hiệu năng cho người dùng:** Nút "Bật/tắt hiệu ứng" để giảm tải thiết bị và chế độ "Tiết kiệm pin" tự động giảm particle/marquee trên điện thoại cấu hình thấp.
-- **Nhịp điệu hiển thị:** Thanh tiến trình đọc siêu mảnh ở mép trên cùng cập nhật bằng `transform: scaleX(...)` (không gây reflow) và hiệu ứng Scroll Reveal nhẹ bằng `opacity` + `translateY`.
-- **Hỗ trợ truy cập (Accessibility):** Hỗ trợ bàn phím (Escape, mũi tên trái/phải...), focus rõ ràng, `aria-label`, độ tương phản tốt và vùng chạm thân thiện trên màn hình cảm ứng.
-
-### Nguyên tắc tích hợp tính năng
-- Chỉ chọn và tích hợp hài hòa những tính năng thực sự phù hợp với bố cục sẵn có trong `repomix-output.xml`; không nhồi nhét làm rối giao diện, giữ đúng tinh thần tinh tế, lãng mạn và gọn gàng.
-- Gom toàn bộ nội dung mẫu mới thêm vào (câu chúc ngẫu nhiên, lời nhắn bí mật, gợi ý mật khẩu, caption kỷ niệm, mốc countdown) vào một file config/data riêng (hoặc nối tiếp file config sẵn có), có ghi chú rõ để chủ web tự thay nội dung cá nhân.
-
-## Quy trình làm việc
-
-1. Phân tích toàn bộ cấu trúc và các file quan trọng trong `repomix-output.xml`.
-2. Liệt kê ngắn gọn các vấn đề hiệu năng hiện tại và các điểm sẽ cải thiện.
-3. Áp dụng thay đổi trực tiếp vào mã nguồn hiện tại (ưu tiên xử lý dứt điểm tối ưu hiệu năng trước, sau đó tích hợp các tính năng mới trên nền đã tối ưu).
-4. Giữ code TypeScript, Vue và Tailwind nhất quán với project.
-5. Tách hoặc tái sử dụng component/composable khi cần để code gọn, sạch và dễ bảo trì.
-6. Không tạo file prompt hoặc tài liệu thừa.
-7. Không xóa hoặc thay đổi nội dung cá nhân ngoài yêu cầu.
-8. Kiểm tra build bằng `npm run build`.
-9. Nếu có lỗi TypeScript hoặc runtime, sửa cho đến khi build thành công hoàn toàn.
-10. Tóm tắt rõ các file đã thay đổi và lý do thay đổi.
-
-## Yêu cầu kiểm thử
-
-- Kiểm tra giao diện trên điện thoại 360px–430px, tablet và desktop.
-- Kiểm tra hoạt động khi bật `prefers-reduced-motion: reduce`, chế độ Ánh nến và chế độ Tiết kiệm pin.
-- Kiểm tra khi ẩn tab rồi quay lại (animation và tài nguyên phải dừng/khôi phục đúng).
-- Kiểm tra đầy đủ: mật khẩu (đúng/sai/gợi ý/khóa lại), mở thư, carousel, lightbox, nhạc, cuộn lời chúc, thổi nến và lọ điều ước.
-- Đảm bảo không bị tràn ngang, không nhảy bố cục và không bị treo khi đổi kích thước màn hình.
-- Đảm bảo không có lỗi TypeScript, console error hoặc memory leak rõ ràng.
-
-Ưu tiên hàng đầu: trang phải đẹp và giàu cảm xúc, nhưng quan trọng nhất là **mượt, nhẹ, ổn định** và dùng tốt trên cả điện thoại yếu lẫn laptop/PC.
-</file>
-
-<file path="vite.config.ts">
-import path from 'node:path'
-import tailwindcss from '@tailwindcss/vite'
-import vue from '@vitejs/plugin-vue'
-import { defineConfig } from 'vite'
-
-export default defineConfig({
-  plugins: [vue(), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': path.resolve(import.meta.dirname, './src'),
-    },
-  },
-})
+</html>
 </file>
 
 <file path="src/components/BirthdayCountdown.vue">
 <script setup lang="ts">
-import { CalendarHeart, Sparkles } from '@lucide/vue'
+import { CalendarHeart } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -2303,7 +2374,7 @@ onBeforeUnmount(() => {
   <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-2xl"
     :class="{ 'is-visible': isVisible }" aria-label="Đếm ngược sinh nhật">
     <Card
-      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[270px] sm:px-8 sm:py-8">
+      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-5 rounded-[2rem] border px-6 py-8 text-center shadow-sm sm:min-h-[360px] sm:px-10 sm:py-9">
       <Badge variant="secondary"
         class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
         <CalendarHeart class="text-primary size-3.5" />
@@ -2322,14 +2393,14 @@ onBeforeUnmount(() => {
       </template>
 
       <template v-else>
-        <div class="grid w-full max-w-md grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off">
+        <div class="grid w-full max-w-md grid-cols-4 gap-2.5 sm:gap-3" role="timer" aria-live="off">
           <div v-for="unit in [
             { label: 'Ngày', value: stats.days },
             { label: 'Giờ', value: stats.hours },
             { label: 'Phút', value: stats.minutes },
             { label: 'Giây', value: stats.seconds },
           ]" :key="unit.label"
-            class="bg-blush-50 border-border flex flex-col items-center justify-center rounded-2xl border py-3">
+            class="bg-blush-50 border-border flex flex-col items-center justify-center rounded-2xl border px-2 py-3.5 sm:px-3 sm:py-4">
             <span class="font-sans text-cocoa-900 text-xl font-bold tabular-nums sm:text-2xl">
               {{ unit.value }}
             </span>
@@ -2348,230 +2419,9 @@ onBeforeUnmount(() => {
 </template>
 </file>
 
-<file path="src/components/HelloWorld.vue">
-<script setup lang="ts">
-import { ref } from "vue";
-import heroImg from "../assets/hero.png";
-import viteLogo from "../assets/vite.svg";
-import vueLogo from "../assets/vue.svg";
-
-const count = ref(0);
-
-const DOCS_LINKS = [
-  {
-    href: "https://vite.dev/",
-    src: viteLogo,
-    iconClass: "logo",
-    label: "Explore Vite",
-  },
-  {
-    href: "https://vuejs.org/",
-    src: vueLogo,
-    iconClass: "button-icon",
-    label: "Learn more",
-  },
-] as const;
-
-const SOCIAL_LINKS = [
-  {
-    href: "https://github.com/vitejs/vite",
-    icon: "#github-icon",
-    label: "GitHub",
-  },
-  { href: "https://chat.vite.dev/", icon: "#discord-icon", label: "Discord" },
-  { href: "https://x.com/vite_js", icon: "#x-icon", label: "X.com" },
-  {
-    href: "https://bsky.app/profile/vite.dev",
-    icon: "#bluesky-icon",
-    label: "Bluesky",
-  },
-] as const;
-</script>
-
-<template>
-  <section id="center">
-    <div class="hero">
-      <img :src="heroImg" class="base" width="170" height="179" alt="" />
-      <img :src="vueLogo" class="framework" alt="Vue logo" />
-      <img :src="viteLogo" class="vite" alt="Vite logo" />
-    </div>
-    <div>
-      <h1>Get started</h1>
-      <p>Edit <code>src/App.vue</code> and save to test <code>HMR</code></p>
-    </div>
-    <button type="button" class="counter" @click="count++">
-      Count is {{ count }}
-    </button>
-  </section>
-
-  <div class="ticks" />
-
-  <section id="next-steps">
-    <div id="docs">
-      <svg class="icon" aria-hidden="true">
-        <use href="/icons.svg#documentation-icon" />
-      </svg>
-      <h2>Documentation</h2>
-      <p>Your questions, answered</p>
-      <ul>
-        <li v-for="link in DOCS_LINKS" :key="link.href">
-          <a :href="link.href" target="_blank" rel="noopener noreferrer">
-            <img :class="link.iconClass" :src="link.src" alt="" />
-            {{ link.label }}
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <div id="social">
-      <svg class="icon" aria-hidden="true">
-        <use href="/icons.svg#social-icon" />
-      </svg>
-      <h2>Connect with us</h2>
-      <p>Join the Vite community</p>
-      <ul>
-        <li v-for="link in SOCIAL_LINKS" :key="link.href">
-          <a :href="link.href" target="_blank" rel="noopener noreferrer">
-            <svg class="button-icon" aria-hidden="true">
-              <use :href="`/icons.svg${link.icon}`" />
-            </svg>
-            {{ link.label }}
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="ticks" />
-  <section id="spacer" />
-</template>
-</file>
-
-<file path="src/composables/useAppPreferences.ts">
-import { computed, ref } from 'vue'
-
-const STORAGE_KEYS = {
-  effects: 'birthday:effects',
-} as const
-
-function readStoredBoolean(key: string): boolean | null {
-  try {
-    const raw = window.localStorage.getItem(key)
-    if (raw === '1') return true
-    if (raw === '0') return false
-    return null
-  } catch {
-    return null
-  }
-}
-
-function writeStoredBoolean(key: string, value: boolean) {
-  try {
-    window.localStorage.setItem(key, value ? '1' : '0')
-  } catch {
-    // Bỏ qua lỗi quota / chế độ riêng tư
-  }
-}
-
-// Singleton reactive state dùng chung giữa toàn bộ component
-const effectsEnabled = ref(true)
-const prefersReducedMotion = ref(false)
-const isPageVisible = ref(true)
-
-const canAnimate = computed(
-  () => effectsEnabled.value && !prefersReducedMotion.value && isPageVisible.value,
-)
-
-let initialized = false
-let mountCount = 0
-let motionQuery: MediaQueryList | null = null
-
-function handleMotionChange(event: MediaQueryListEvent) {
-  prefersReducedMotion.value = event.matches
-}
-
-function handleVisibilityChange() {
-  isPageVisible.value = document.visibilityState === 'visible'
-}
-
-export function initAppPreferences() {
-  mountCount += 1
-  if (initialized || typeof window === 'undefined') {
-    return cleanupAppPreferences
-  }
-  initialized = true
-
-  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-  prefersReducedMotion.value = motionQuery.matches
-  isPageVisible.value = document.visibilityState === 'visible'
-
-  const storedEffects = readStoredBoolean(STORAGE_KEYS.effects)
-  effectsEnabled.value = storedEffects ?? !prefersReducedMotion.value
-
-  motionQuery.addEventListener('change', handleMotionChange)
-  document.addEventListener('visibilitychange', handleVisibilityChange)
-
-  return cleanupAppPreferences
-}
-
-export function cleanupAppPreferences() {
-  mountCount = Math.max(0, mountCount - 1)
-  if (mountCount > 0 || !initialized) return
-
-  motionQuery?.removeEventListener('change', handleMotionChange)
-  motionQuery = null
-  document.removeEventListener('visibilitychange', handleVisibilityChange)
-  initialized = false
-}
-
-function toggleEffects() {
-  effectsEnabled.value = !effectsEnabled.value
-  writeStoredBoolean(STORAGE_KEYS.effects, effectsEnabled.value)
-}
-
-export function useAppPreferences() {
-  return {
-    effectsEnabled,
-    prefersReducedMotion,
-    isPageVisible,
-    canAnimate,
-    toggleEffects,
-    initAppPreferences,
-    cleanupAppPreferences,
-  }
-}
-</file>
-
-<file path="index.html">
-<!doctype html>
-<html lang="vi">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/webp" href="/HPBD.webp" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1D1519" />
-  <title>Chúc Mừng Sinh Nhật Em Thơ</title>
-
-  <!-- Google Fonts hỗ trợ đầy đủ dấu tiếng Việt (subset=vietnamese) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap&subset=vietnamese"
-    rel="stylesheet" />
-</head>
-
-<body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.ts"></script>
-</body>
-
-</html>
-</file>
-
 <file path="src/components/BirthdayCake.vue">
 <script setup lang="ts">
-import { Cake, Flame, RotateCcw, Sparkles } from '@lucide/vue'
+import { Cake, Flame, RotateCcw } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { toast } from 'vue-sonner'
 import { Badge } from '@/components/ui/badge'
@@ -2608,7 +2458,7 @@ function onAllBlown() {
   }, 1300)
   canvasFx.burstConfetti(0.5, 0.52)
   toast.success(cfg.wishUnlockedTitle, {
-    description: 'Mọi điều tốt đẹp nhất sẽ đến với em nha ♡',
+    description: 'Mọi điều tốt đẹp nhất sẽ đến với em nha',
     duration: 3200,
   })
 }
@@ -2660,14 +2510,14 @@ onBeforeUnmount(() => {
   <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-2xl"
     :class="{ 'is-visible': isVisible }" aria-label="Thổi nến ước nguyện sinh nhật">
     <Card
-      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-3.5 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8">
+      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-5 rounded-[2rem] border px-6 py-8 text-center shadow-sm sm:min-h-[360px] sm:px-10 sm:py-9">
       <Badge variant="secondary"
         class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
         <Cake class="text-primary size-3.5" />
         {{ cfg.badge }}
       </Badge>
 
-      <div class="space-y-1">
+      <div class="space-y-1.5">
         <h2 class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl">
           {{ cfg.title }}
         </h2>
@@ -2677,7 +2527,7 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Bánh sinh nhật tối giản + nến cắm trực tiếp lên lớp kem -->
-      <div class="relative flex flex-col items-center pt-2 pb-0.5 select-none">
+      <div class="relative flex flex-col items-center py-2 select-none">
         <!-- Hàng 5 ngọn nến -->
         <div class="relative z-10 -mb-3.5 flex items-end justify-center gap-1.5 sm:-mb-4 sm:gap-2.5">
           <button v-for="(lit, idx) in candlesLit" :key="idx" type="button"
@@ -2726,7 +2576,7 @@ onBeforeUnmount(() => {
       <!-- Lời chúc đặc biệt hiện ra khi tắt hết nến -->
       <Transition name="scene-switch">
         <div v-if="allExtinguished"
-          class="bg-blush-50 border-border max-w-[44ch] space-y-1.5 rounded-2xl border px-4 py-3.5" role="status">
+          class="bg-blush-50 border-border max-w-[44ch] space-y-1.5 rounded-2xl border px-5 py-4" role="status">
           <p class="text-cocoa-900 flex items-center justify-center gap-1.5 text-sm font-semibold">
             {{ cfg.wishUnlockedTitle }}
           </p>
@@ -2736,9 +2586,9 @@ onBeforeUnmount(() => {
         </div>
       </Transition>
 
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
         <Button v-if="!allExtinguished" type="button"
-          class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
+          class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 py-2.5 shadow-sm active:scale-95"
           @click="blowAllCandles">
           <Flame class="size-4" />
           {{ cfg.blowButtonLabel }}
@@ -2746,7 +2596,7 @@ onBeforeUnmount(() => {
         </Button>
 
         <Button v-else type="button" variant="outline"
-          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
+          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 py-2.5 active:scale-95"
           @click="relightCandles">
           <RotateCcw class="text-primary size-4" />
           {{ cfg.relightButtonLabel }}
@@ -2759,116 +2609,28 @@ onBeforeUnmount(() => {
 
 <file path="src/components/BirthdayFooter.vue">
 <script setup lang="ts">
-import { ArrowUp, Cake, Heart, LockKeyholeOpen, Sparkles } from '@lucide/vue'
-import { computed, ref, watch } from 'vue'
-import { toast } from 'vue-sonner'
-import { Badge } from '@/components/ui/badge'
+import { ArrowUp } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { useCanvasFx } from '@/composables/useCanvasFx'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
+import { useAppPreferences } from '@/composables/useAppPreferences'
 
-const props = defineProps<{
-  wishCompleted: boolean
-}>()
-
-const canvasFx = useCanvasFx()
-const cfg = BIRTHDAY_CONFIG.secretPostscript
-
-const tapCount = ref(0)
-const hasNotified = ref(false)
-
-const isUnlocked = computed(
-  () => props.wishCompleted || tapCount.value >= cfg.unlockTaps,
-)
-
-function notifySecretUnlocked() {
-  if (hasNotified.value) return
-  hasNotified.value = true
-  canvasFx.burstConfetti(0.5, 0.72)
-  toast.success('Đã mở khóa Tái bút bí mật ♡', {
-    description: 'Cuộn xuống một chút để đọc đoạn P.S. nhé!',
-    duration: 3200,
-  })
-}
-
-watch(isUnlocked, (unlocked) => {
-  if (unlocked) notifySecretUnlocked()
-})
-
-function handleSecretTap(event: MouseEvent) {
-  canvasFx.sparkleAt(event.clientX, event.clientY)
-  if (!isUnlocked.value) {
-    tapCount.value += 1
-  }
-}
+const { prefersReducedMotion } = useAppPreferences()
 
 function scrollToTop() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   window.scrollTo({
     top: 0,
-    behavior: reduced ? 'auto' : 'smooth',
+    behavior: prefersReducedMotion.value ? 'auto' : 'smooth',
   })
 }
 </script>
 
 <template>
   <footer class="flex flex-col items-center gap-4 text-center">
-    <!-- Biểu tượng bánh kem / trái tim ẩn Easter Egg -->
-    <button type="button"
-      class="bg-cream-50 border-border hover:bg-blush-50 active:bg-blush-100 relative flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border shadow-xs transition-transform duration-150 active:scale-90 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none"
-      :aria-label="
-        isUnlocked
-          ? 'Tái bút bí mật đã mở'
-          : `Chạm để mở bí mật (${tapCount}/${cfg.unlockTaps})`
-        " @click="handleSecretTap">
-      <Heart v-if="isUnlocked" class="fill-primary text-primary size-5" />
-      <Cake v-else class="text-primary size-5" />
-    </button>
-
-    <p v-if="!isUnlocked" class="text-cocoa-700/85 max-w-[36ch] text-xs leading-relaxed">
-      {{ cfg.triggerHint }}
-      <span v-if="tapCount > 0" class="text-primary font-semibold tabular-nums">
-        ({{ tapCount }}/{{ cfg.unlockTaps }})
-      </span>
-    </p>
-
-    <!-- Đoạn Tái bút (P.S.) bí mật -->
-    <Transition name="scene-switch">
-      <Card v-if="isUnlocked"
-        class="bg-cream-50 border-border mx-auto flex min-h-[340px] w-full max-w-2xl flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
-        role="region" aria-label="Tái bút bí mật">
-        <Badge variant="secondary"
-          class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
-          <LockKeyholeOpen class="text-primary size-3.5" />
-          {{ cfg.badge }}
-        </Badge>
-
-        <h3 class="font-display text-cocoa-900 flex items-center gap-1.5 text-3xl leading-tight font-bold sm:text-4xl">
-          <Sparkles class="text-cream-400 size-4" />
-          {{ cfg.title }}
-        </h3>
-
-        <div class="mx-auto max-w-[42ch] space-y-2.5">
-          <p v-for="(paragraph, idx) in cfg.paragraphs" :key="idx"
-            class="font-serif text-cocoa-900 text-lg leading-relaxed">
-            {{ paragraph }}
-          </p>
-        </div>
-      </Card>
-    </Transition>
-
-    <div class="text-cocoa-700/85 flex items-center gap-2 pt-2 text-xs">
-      <span>Làm bằng cả tấm lòng dành riêng cho {{ BIRTHDAY_CONFIG.recipientName }}</span>
-    </div>
-
-    <p class="font-display text-cocoa-900/80 text-xl">
-      {{ BIRTHDAY_CONFIG.specialDate }}
-    </p>
-
-    <Button type="button" variant="outline"
-      class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
-      @click="scrollToTop">
+    <Button
+      type="button"
+      variant="outline"
+      class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-6 py-2.5 active:scale-95"
+      @click="scrollToTop"
+    >
       <ArrowUp class="text-primary size-4" />
       Trở lại đầu trang
     </Button>
@@ -2917,11 +2679,19 @@ function clearFadeTimer() {
   }
 }
 
+function handleAudioStopped() {
+  clearFadeTimer()
+  isPlaying.value = false
+}
+
 function startFadeIn(audio: HTMLAudioElement) {
   clearFadeTimer()
-  audio.volume = 0.05
   const step = 0.05
   fadeTimer = window.setInterval(() => {
+    if (audio.paused) {
+      clearFadeTimer()
+      return
+    }
     const next = Math.min(TARGET_VOLUME, audio.volume + step)
     audio.volume = next
     if (next >= TARGET_VOLUME) {
@@ -2941,6 +2711,11 @@ function showTrackBriefly() {
 async function tryPlay(options?: { showBlockedToast?: boolean }) {
   const audio = audioRef.value
   if (!audio) return false
+
+  if (!audio.paused) {
+    isPlaying.value = true
+    return true
+  }
 
   try {
     audio.volume = 0.05
@@ -3024,8 +2799,8 @@ defineExpose({
     loop
     preload="none"
     @play="isPlaying = true"
-    @pause="isPlaying = false"
-    @error="isPlaying = false"
+    @pause="handleAudioStopped"
+    @error="handleAudioStopped"
   />
 
   <div
@@ -3291,7 +3066,7 @@ onBeforeUnmount(() => {
         v-for="(memory, index) in memories"
         :key="memory.id"
         type="button"
-        class="group bg-cream-50 border-border relative flex w-[138px] cursor-pointer touch-manipulation flex-col rounded-xl border p-2 pb-4 text-left shadow-sm transition-transform duration-150 ease-out rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[172px] lg:p-2.5 lg:pb-5 xl:w-[198px]"
+        class="group bg-cream-50 border-border relative flex w-[138px] cursor-pointer touch-manipulation flex-col rounded-xl border p-2.5 pb-4 text-left shadow-sm transition-transform duration-150 ease-out rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[172px] lg:p-3 lg:pb-5 xl:w-[198px]"
         :style="{
           marginTop: `${memory.arcOffset}px`,
           '--polaroid-tilt': `${memory.tilt}deg`,
@@ -3353,7 +3128,7 @@ onBeforeUnmount(() => {
         class="w-full"
         @init-api="setCarouselApi"
       >
-        <CarouselContent class="-ml-3">
+        <CarouselContent class="-ml-3 pt-3 pb-1">
           <CarouselItem
             v-for="(memory, index) in memories"
             :key="memory.id"
@@ -3361,7 +3136,7 @@ onBeforeUnmount(() => {
           >
             <button
               type="button"
-              class="bg-cream-50 border-border relative flex h-full w-full touch-manipulation flex-col justify-between rounded-2xl border p-3 pb-4 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
+              class="bg-cream-50 border-border relative flex h-full w-full touch-manipulation flex-col justify-between rounded-2xl border p-3.5 pb-5 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
               :aria-label="`Phóng to ảnh ${memory.title}`"
               @click="selectedIndex = index"
             >
@@ -3441,7 +3216,7 @@ onBeforeUnmount(() => {
       <DialogContent
         v-if="activeMemory"
         :show-close-button="false"
-        class="bg-cream-50 border-border max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[440px] gap-3 overflow-y-auto overscroll-contain rounded-[1.75rem] p-3.5 shadow-md sm:max-w-[520px] sm:gap-4 sm:p-5"
+        class="bg-cream-50 border-border max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[440px] gap-4 overflow-y-auto overscroll-contain rounded-[1.75rem] p-4 shadow-md sm:max-w-[520px] sm:gap-5 sm:p-6"
       >
         <DialogClose
           class="bg-surface-elevated border-border text-cocoa-900 hover:bg-blush-50 absolute top-3 right-3 z-20 flex size-11 touch-manipulation items-center justify-center rounded-full border shadow-sm active:scale-92"
@@ -3488,11 +3263,11 @@ onBeforeUnmount(() => {
           </DialogDescription>
         </DialogHeader>
 
-        <div class="flex items-center justify-between pt-1">
+        <div class="flex items-center justify-between pt-2">
           <Button
             type="button"
             variant="outline"
-            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-4 active:scale-95"
+            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-5 py-2 active:scale-95"
             @click="stepMemory(-1)"
           >
             <ChevronLeft class="size-4" />
@@ -3505,7 +3280,7 @@ onBeforeUnmount(() => {
           <Button
             type="button"
             variant="outline"
-            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-4 active:scale-95"
+            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-5 py-2 active:scale-95"
             @click="stepMemory(1)"
           >
             Sau
@@ -4107,7 +3882,7 @@ const OTP_GROUPS = [
 ] as const
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 const DIGIT_BTN_CLASS =
-  'border-blush-200 hover:border-blush-400 hover:bg-blush-50 active:bg-blush-100 text-cocoa-900 bg-surface-elevated size-13 touch-manipulation rounded-full border text-lg font-semibold shadow-xs transition-transform duration-150 active:scale-92 sm:size-14 sm:text-xl'
+  'border-blush-200 hover:border-blush-400 hover:bg-blush-50 active:bg-blush-100 text-cocoa-900 bg-surface-elevated size-13 touch-manipulation rounded-full border p-0 text-lg font-semibold shadow-xs transition-transform duration-150 active:scale-92 sm:size-14 sm:text-xl'
 
 const code = ref('')
 const isMasked = ref(true)
@@ -4215,14 +3990,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="relative z-10 flex min-h-dvh w-full items-center justify-center px-3 py-5 sm:px-6 sm:py-10">
+  <section class="relative z-10 flex min-h-dvh w-full items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
     <Card
-      class="bg-cream-50 border-border relative w-full max-w-[351px] gap-4 rounded-[2rem] border px-3.5 py-5 shadow-md transition-transform duration-300 [contain:layout_style] sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
+      class="bg-cream-50 border-border relative w-full max-w-[351px] gap-5 rounded-[2rem] border px-4 py-6 shadow-md transition-transform duration-300 [contain:layout_style] sm:max-w-[430px] sm:gap-5 sm:px-8 sm:py-8"
       :class="{
         'animate-shake-gate ring-destructive/45 ring-3': isError,
         'scale-[1.03]': isUnlocking,
       }">
-      <CardHeader v-once class="items-center space-y-2.5 p-0 text-center">
+      <CardHeader v-once class="flex flex-col items-center gap-3 p-0 text-center">
         <Badge variant="secondary"
           class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium tracking-wide">
           <Sparkles class="text-cream-400 size-3.5" />
@@ -4248,7 +4023,7 @@ onBeforeUnmount(() => {
         </CardDescription>
       </CardHeader>
 
-      <CardContent class="flex flex-col items-center gap-3.5 p-0">
+      <CardContent class="flex flex-col items-center gap-4 p-0">
         <div class="flex w-full flex-col items-center gap-1">
           <InputOTP :model-value="code" :maxlength="PASSCODE_LENGTH" inputmode="numeric" autocomplete="one-time-code"
             aria-label="Nhập mật mã 8 số" class="max-w-full justify-center gap-0.5 sm:gap-1.5"
@@ -4264,12 +4039,12 @@ onBeforeUnmount(() => {
             </template>
           </InputOTP>
 
-          <div class="flex w-full items-center justify-between px-1">
+          <div class="mt-1 flex w-full items-center justify-between px-1">
             <span class="text-cocoa-700 text-xs font-medium">
               Đã nhập {{ code.length }}/{{ PASSCODE_LENGTH }} số
             </span>
             <Button type="button" variant="ghost" size="sm"
-              class="text-cocoa-700 hover:bg-blush-100 active:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3 text-xs active:scale-95"
+              class="text-cocoa-700 hover:bg-blush-100 active:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 py-2 text-xs active:scale-95"
               @click="isMasked = !isMasked">
               <Eye v-if="isMasked" class="size-3.5" />
               <EyeOff v-else class="size-3.5" />
@@ -4286,7 +4061,7 @@ onBeforeUnmount(() => {
           </Button>
 
           <Button type="button" variant="ghost" :disabled="isBusy || !code.length" aria-label="Xóa toàn bộ"
-            class="border-cream-300 bg-cream-100 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
+            class="border-cream-300 bg-cream-100 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border p-0 transition-transform duration-150 active:scale-92 sm:size-14"
             @click="clearDigits">
             <RotateCcw class="size-5" />
           </Button>
@@ -4296,7 +4071,7 @@ onBeforeUnmount(() => {
           </Button>
 
           <Button type="button" variant="ghost" :disabled="isBusy || !code.length" aria-label="Xóa một số"
-            class="border-blush-200 bg-blush-50 text-cocoa-700 hover:bg-blush-200 active:bg-blush-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
+            class="border-blush-200 bg-blush-50 text-cocoa-700 hover:bg-blush-200 active:bg-blush-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border p-0 transition-transform duration-150 active:scale-92 sm:size-14"
             @click="removeLastDigit">
             <Delete class="size-5" />
           </Button>
@@ -4305,7 +4080,7 @@ onBeforeUnmount(() => {
         <!-- Nút gợi ý mật khẩu (ẩn mặc định) -->
         <div class="flex w-full flex-col items-center gap-1.5 pt-0.5">
           <Button type="button" variant="ghost" size="sm"
-            class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs"
+            class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs"
             :aria-expanded="showHint" @click="showHint = !showHint">
             <HelpCircle class="text-primary size-3.5" />
             {{ showHint ? 'Ẩn gợi ý' : 'Cần gợi ý?' }}
@@ -4313,7 +4088,7 @@ onBeforeUnmount(() => {
 
           <Transition name="scene-switch">
             <p v-if="showHint"
-              class="bg-cream-100 border-border text-cocoa-700 rounded-2xl border px-3.5 py-2 text-center text-xs leading-relaxed"
+              class="bg-cream-100 border-border text-cocoa-700 rounded-2xl border px-4 py-2.5 text-center text-xs leading-relaxed"
               role="note">
               {{ BIRTHDAY_CONFIG.gate.hint }}
             </p>
@@ -4334,7 +4109,7 @@ import {
   Sparkles,
   Star,
 } from '@lucide/vue'
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import EffectsCanvas from '@/components/EffectsCanvas.vue'
 import FloatingDecor from '@/components/FloatingDecor.vue'
 import FloatingMusicPlayer from '@/components/FloatingMusicPlayer.vue'
@@ -4397,7 +4172,6 @@ function writeSessionUnlocked(value: boolean) {
 
 const isUnlocked = ref(false)
 const showEnvelope = ref(false)
-const wishCompleted = ref(false)
 const scrollProgress = ref(0)
 
 const musicPlayerRef = ref<InstanceType<typeof FloatingMusicPlayer> | null>(null)
@@ -4443,10 +4217,10 @@ function handleEnvelopeOpened() {
 
 function handleRelock() {
   window.clearTimeout(unlockAudioTimer)
+  unlockAudioTimer = undefined
   musicPlayerRef.value?.pauseMusic(true)
   writeSessionUnlocked(false)
   showEnvelope.value = false
-  wishCompleted.value = false
   scrollProgress.value = 0
   isUnlocked.value = false
   window.scrollTo({ top: 0 })
@@ -4463,9 +4237,9 @@ function handleMainPointerDown(event: PointerEvent) {
   canvasFx.sparkleAt(event.clientX, event.clientY)
 }
 
-watch(isUnlocked, (unlocked) => {
-  if (unlocked) {
-    updateScrollProgress()
+watch([isUnlocked, showEnvelope], ([unlocked, envelope]) => {
+  if (unlocked && !envelope) {
+    void nextTick(updateScrollProgress)
   } else {
     scrollProgress.value = 0
   }
@@ -4552,7 +4326,7 @@ onBeforeUnmount(() => {
           >
             <!-- Thanh tiện ích gọn gàng: Hiệu ứng / Khóa lại -->
             <nav
-              class="flex flex-wrap items-center justify-center gap-2"
+              class="flex flex-wrap items-center justify-center gap-2.5"
               aria-label="Tiện ích giao diện"
             >
               <Button
@@ -4560,7 +4334,7 @@ onBeforeUnmount(() => {
                 variant="outline"
                 size="sm"
                 :aria-pressed="effectsEnabled"
-                class="border-border text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-3.5 text-xs shadow-xs active:scale-95"
+                class="border-border text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs shadow-xs active:scale-95"
                 :class="effectsEnabled ? 'bg-cream-50' : 'bg-blush-100'"
                 @click="toggleEffects"
               >
@@ -4572,7 +4346,7 @@ onBeforeUnmount(() => {
                 type="button"
                 variant="ghost"
                 size="sm"
-                class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs active:scale-95"
+                class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs active:scale-95"
                 @click="handleRelock"
               >
                 <Lock class="size-4" />
@@ -4624,11 +4398,10 @@ onBeforeUnmount(() => {
             <ScrollingWish
               :header="BIRTHDAY_CONFIG.wishHeader"
               :paragraphs="BIRTHDAY_CONFIG.wishParagraphs"
-              @finished-reading="wishCompleted = true"
             />
 
-            <!-- Phần cuối trang + Tái bút bí mật + Lên đầu trang -->
-            <BirthdayFooter :wish-completed="wishCompleted" />
+            <!-- Phần cuối trang + Lên đầu trang -->
+            <BirthdayFooter />
           </div>
         </main>
       </Transition>
@@ -4668,10 +4441,6 @@ defineProps<{
   paragraphs: readonly WishParagraph[]
 }>()
 
-const emit = defineEmits<{
-  (event: 'finished-reading'): void
-}>()
-
 const { canAnimate } = useAppPreferences()
 
 const sectionRef = shallowRef<HTMLElement | null>(null)
@@ -4683,11 +4452,10 @@ const FAST_SPEED = 54
 
 const isPaused = ref(false)
 const isFast = ref(false)
-const isHovering = ref(false)
 
+let isHovering = false
 let isTouching = false
 let isInViewport = false
-let hasEmittedFinish = false
 let rafId = 0
 let lastTime = 0
 let lastFrameTime = 0
@@ -4697,14 +4465,6 @@ let resumeTimer: number | undefined
 let resizeObserver: ResizeObserver | null = null
 let visibilityObserver: IntersectionObserver | null = null
 let cachedMaxScroll = 0
-
-function checkFinish(position: number) {
-  if (hasEmittedFinish || cachedMaxScroll <= 4) return
-  if (position >= cachedMaxScroll * 0.92) {
-    hasEmittedFinish = true
-    emit('finished-reading')
-  }
-}
 
 function stop() {
   if (rafId) {
@@ -4722,7 +4482,7 @@ function tick(now: number) {
     !canAnimate.value ||
     !isInViewport ||
     isPaused.value ||
-    isHovering.value ||
+    isHovering ||
     isTouching
   ) {
     stop()
@@ -4741,7 +4501,6 @@ function tick(now: number) {
     if (cachedMaxScroll > 4) {
       const speed = isFast.value ? FAST_SPEED : BASE_SPEED
       scrollPos += speed * dt
-      checkFinish(scrollPos)
       if (scrollPos >= cachedMaxScroll) scrollPos = 0
 
       const next = Math.floor(scrollPos)
@@ -4764,7 +4523,7 @@ function start() {
     !canAnimate.value ||
     !isInViewport ||
     isPaused.value ||
-    isHovering.value ||
+    isHovering ||
     isTouching
   ) {
     return
@@ -4779,7 +4538,6 @@ function start() {
 function handleInteract() {
   isTouching = true
   stop()
-  if (scrollRef.value) checkFinish(scrollRef.value.scrollTop)
   window.clearTimeout(resumeTimer)
   resumeTimer = window.setTimeout(() => {
     isTouching = false
@@ -4787,8 +4545,14 @@ function handleInteract() {
   }, 1800)
 }
 
-function handleScroll() {
-  if (scrollRef.value) checkFinish(scrollRef.value.scrollTop)
+function handleMouseEnter() {
+  isHovering = true
+  stop()
+}
+
+function handleMouseLeave() {
+  isHovering = false
+  start()
 }
 
 function togglePause() {
@@ -4799,9 +4563,7 @@ function togglePause() {
 
 function toggleSpeed() {
   isFast.value = !isFast.value
-  if (isPaused.value) {
-    isPaused.value = false
-  }
+  isPaused.value = false
   start()
 }
 
@@ -4870,7 +4632,7 @@ onBeforeUnmount(() => {
       <div class="border-blush-200 pointer-events-none absolute inset-2.5 rounded-[1.5rem] border sm:inset-3.5" />
 
       <div
-        class="border-blush-200 flex flex-col items-center gap-2 border-b px-4 pt-6 pb-4 text-center sm:px-8 sm:pt-7">
+        class="border-blush-200 flex flex-col items-center gap-2 border-b px-6 pt-7 pb-5 text-center sm:px-10 sm:pt-8 sm:pb-6">
         <Badge variant="secondary"
           class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium">
           <Sparkles class="text-cream-400 size-3" />
@@ -4890,14 +4652,9 @@ onBeforeUnmount(() => {
         <div
           class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20" />
 
-        <div ref="scrollRef" class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
-          tabindex="0" aria-live="off" @scroll.passive="handleScroll" @mouseenter="
-            isHovering = true;
-          stop();
-          " @mouseleave="
-            isHovering = false;
-          start();
-          " @wheel.passive="handleInteract" @touchstart.passive="handleInteract" @pointerdown="handleInteract">
+        <div ref="scrollRef" class="h-[340px] overflow-y-auto overscroll-contain px-6 sm:h-[400px] sm:px-12 md:px-16"
+          tabindex="0" aria-live="off" @mouseenter="handleMouseEnter"
+          @mouseleave="handleMouseLeave" @wheel.passive="handleInteract" @touchstart.passive="handleInteract" @pointerdown="handleInteract">
           <div
             class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]">
             <Heart class="fill-blush-200 text-primary size-5" />
@@ -4931,9 +4688,9 @@ onBeforeUnmount(() => {
       </CardContent>
 
       <div
-        class="border-blush-200 flex flex-wrap items-center justify-center gap-2 border-t px-3 py-7 sm:gap-2.5 sm:px-5">
+        class="border-blush-200 flex flex-wrap items-center justify-center gap-2.5 border-t px-6 py-5 sm:gap-3 sm:px-10 sm:py-6">
         <Button type="button" variant="outline"
-          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-5 sm:text-sm active:scale-95"
+          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs sm:px-5 sm:text-sm active:scale-95"
           @click="togglePause">
           <Play v-if="isPaused" class="text-primary size-4" />
           <Pause v-else class="text-primary size-4" />
@@ -4941,14 +4698,14 @@ onBeforeUnmount(() => {
         </Button>
 
         <Button type="button" variant="outline" :aria-pressed="isFast"
-          class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
+          class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs sm:px-5 sm:text-sm active:scale-95"
           :class="isFast ? 'bg-blush-100' : 'bg-surface-elevated'" @click="toggleSpeed">
           <FastForward class="text-primary size-4" />
           {{ isFast ? 'Nhanh (2×)' : 'Cuộn nhanh' }}
         </Button>
 
         <Button type="button" variant="secondary"
-          class="border-cream-300 bg-cream-100 text-cocoa-900 hover:bg-cream-200 active:bg-cream-200 min-h-11 touch-manipulation rounded-full border px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
+          class="border-cream-300 bg-cream-100 text-cocoa-900 hover:bg-cream-200 active:bg-cream-200 min-h-11 touch-manipulation rounded-full border px-4 py-2 text-xs sm:px-5 sm:text-sm active:scale-95"
           @click="restart">
           <RotateCcw class="text-cocoa-700 size-4" />
           Đọc lại
@@ -4967,7 +4724,7 @@ onBeforeUnmount(() => {
  * Bạn chỉ cần chỉnh sửa file này để thay đổi:
  *  - Mật khẩu mở quà
  *  - Tên người yêu / tiêu đề / thông báo
- *  - 15 tấm ảnh nền cuộn ngang kiểu Netflix
+ *  - 3 dải ảnh nền cuộn ngang kiểu Netflix
  *  - 5 tấm ảnh kỷ niệm chính (kèm ngày chụp, chú thích & lời nhắn riêng)
  *  - Toàn bộ đoạn thư chúc mừng sinh nhật chạy từ dưới lên
  *  - Đường dẫn nhạc nền MP3
@@ -5031,8 +4788,6 @@ export const BIRTHDAY_CONFIG = {
 
   /** Ngày đặc biệt hiển thị trên huy hiệu (badge) */
   specialDate: "07 · 02 · 2006",
-
-  /** Gợi ý nhẹ nhàng dưới khung nhập mật mã */
 
   /** Nội dung chữ trên màn hình khóa */
   gate: {
@@ -5173,7 +4928,10 @@ export const BIRTHDAY_CONFIG = {
       text: "Đừng có ôm hết chuyện vô đầu rồi tự rầu một mình nhen. Bữa nào thấy oải quá thì cứ gác qua một bên, ngủ một giấc cho đã hoặc đi ăn món gì ngon ngon. Có chuyện gì bực mình cứ kể anh nghe, anh ngồi nghe em sấy thoải mái luôn.",
     },
     {
-      text: "Hôm nay sinh nhật mà, cho phép bản thân được thong thả chút nha. Ăn miếng bánh kem, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước.",
+      text: "Hôm nay sinh nhật của em, cho phép bản thân em được thong thả một chút nha. Ăn miếng bánh kem và uống miếng nước, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước nha.",
+    },
+    {
+      text: "Sinh nhật thật nhiều miền vui nha!",
     },
   ] satisfies WishParagraph[],
 
@@ -5199,7 +4957,7 @@ export const BIRTHDAY_CONFIG = {
     birthDay: 7,
     birthYear: 2006,
     todayTitle: "Hôm Nay Là Sinh Nhật Em Đó!",
-    todaySubtitle: "Chúc em một ngày thiệt vui, thiệt trọn vẹn và ngập tràn niềm cười nhen ♡",
+    todaySubtitle: "Chúc em một ngày thiệt vui, thiệt trọn vẹn và ngập tràn niềm cười nhen",
     upcomingLabel: "Đếm ngược tới sinh nhật tiếp theo (07/02)",
     milestoneLabel: "Em đã mang niềm vui tới thế giới này được",
   },
@@ -5216,29 +4974,9 @@ export const BIRTHDAY_CONFIG = {
     blowButtonLabel: "Ước một điều & thổi nến",
     relightButtonLabel: "Thắp lại nến",
     candleCount: 5,
-    wishUnlockedTitle: "Điều ước đã được gửi lên mây rồi ✨",
+    wishUnlockedTitle: "Điều ước đã được gửi lên mây rồi",
     wishUnlockedText:
-      "Chúc điều em vừa ước sớm thành sự thật. Mong cả năm mới của em nhẹ nhàng, bình yên và gặp toàn chuyện dễ thương nha!",
-  },
-
-  /**
-   * -------------------------------------------------------------------
-   * 9. BẤT NGỜ ẨN - TÁI BÚT (P.S.)
-   * -------------------------------------------------------------------
-   * Mở ra khi em đọc hết khung lời chúc HOẶC bấm đủ `unlockTaps` lần
-   * vào biểu tượng bánh kem / trái tim ở cuối trang.
-   */
-  secretPostscript: {
-    triggerHint: "Bấm đủ 5 lần vào biểu tượng nhỏ ở trên (hoặc đọc hết thư) để mở bí mật nha",
-    unlockTaps: 5,
-    badge: "Bí mật nhỏ vừa mở",
-    title: "Tái bút (P.S.)",
-    paragraphs: [
-      "Nếu em đọc được tới dòng này nghĩa là em đã kiên nhẫn đi hết góc nhỏ anh làm rồi đó.",
-      "Cảm ơn em đã dành chút thời gian mở quà, coi hình và đọc hết mấy dòng lủng củng này nha.",
-      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày",
-      "Sinh nhật thật vui nhen!",
-    ],
+      "Chúc điều em vừa ước sớm thành sự thật, dù lớn hay nhỏ. Mong cả năm của em trôi qua nhẹ nhàng, ít áp lực hơn, bình yên ở những ngày thường và gặp toàn chuyện dễ thương nha!",
   },
 } as const;
 </file>
@@ -5255,8 +4993,6 @@ const props = defineProps<{
 }>()
 
 const { canAnimate } = useAppPreferences()
-
-const shouldScroll = computed(() => canAnimate.value)
 
 const ROW_DURATIONS = ['42s', '48s', '54s'] as const
 
@@ -5280,11 +5016,11 @@ const rows = computed(() =>
       v-for="row in rows"
       :key="row.id"
       class="marquee-strip flex w-max"
-      :class="shouldScroll ? 'will-change-transform' : ''"
+      :class="canAnimate ? 'will-change-transform' : ''"
       :style="{
         animationDuration: row.duration,
         animationDirection: row.reverse ? 'reverse' : 'normal',
-        animationPlayState: shouldScroll ? 'running' : 'paused',
+        animationPlayState: canAnimate ? 'running' : 'paused',
       }"
     >
       <img

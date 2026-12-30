@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
 
     <Button
       type="button"
-      class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
+      class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 py-2.5 shadow-sm active:scale-95"
       :disabled="isFlapOpen"
       @click="openEnvelope"
     >

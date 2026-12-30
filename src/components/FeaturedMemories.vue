@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
         v-for="(memory, index) in memories"
         :key="memory.id"
         type="button"
-        class="group bg-cream-50 border-border relative flex w-[138px] cursor-pointer touch-manipulation flex-col rounded-xl border p-2 pb-4 text-left shadow-sm transition-transform duration-150 ease-out rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[172px] lg:p-2.5 lg:pb-5 xl:w-[198px]"
+        class="group bg-cream-50 border-border relative flex w-[138px] cursor-pointer touch-manipulation flex-col rounded-xl border p-2.5 pb-4 text-left shadow-sm transition-transform duration-150 ease-out rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[172px] lg:p-3 lg:pb-5 xl:w-[198px]"
         :style="{
           marginTop: `${memory.arcOffset}px`,
           '--polaroid-tilt': `${memory.tilt}deg`,
@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
         class="w-full"
         @init-api="setCarouselApi"
       >
-        <CarouselContent class="-ml-3">
+        <CarouselContent class="-ml-3 pt-3 pb-1">
           <CarouselItem
             v-for="(memory, index) in memories"
             :key="memory.id"
@@ -227,7 +227,7 @@ onBeforeUnmount(() => {
           >
             <button
               type="button"
-              class="bg-cream-50 border-border relative flex h-full w-full touch-manipulation flex-col justify-between rounded-2xl border p-3 pb-4 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
+              class="bg-cream-50 border-border relative flex h-full w-full touch-manipulation flex-col justify-between rounded-2xl border p-3.5 pb-5 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
               :aria-label="`Phóng to ảnh ${memory.title}`"
               @click="selectedIndex = index"
             >
@@ -307,7 +307,7 @@ onBeforeUnmount(() => {
       <DialogContent
         v-if="activeMemory"
         :show-close-button="false"
-        class="bg-cream-50 border-border max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[440px] gap-3 overflow-y-auto overscroll-contain rounded-[1.75rem] p-3.5 shadow-md sm:max-w-[520px] sm:gap-4 sm:p-5"
+        class="bg-cream-50 border-border max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[440px] gap-4 overflow-y-auto overscroll-contain rounded-[1.75rem] p-4 shadow-md sm:max-w-[520px] sm:gap-5 sm:p-6"
       >
         <DialogClose
           class="bg-surface-elevated border-border text-cocoa-900 hover:bg-blush-50 absolute top-3 right-3 z-20 flex size-11 touch-manipulation items-center justify-center rounded-full border shadow-sm active:scale-92"
@@ -354,11 +354,11 @@ onBeforeUnmount(() => {
           </DialogDescription>
         </DialogHeader>
 
-        <div class="flex items-center justify-between pt-1">
+        <div class="flex items-center justify-between pt-2">
           <Button
             type="button"
             variant="outline"
-            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-4 active:scale-95"
+            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-5 py-2 active:scale-95"
             @click="stepMemory(-1)"
           >
             <ChevronLeft class="size-4" />
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
           <Button
             type="button"
             variant="outline"
-            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-4 active:scale-95"
+            class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 min-w-24 touch-manipulation rounded-full px-5 py-2 active:scale-95"
             @click="stepMemory(1)"
           >
             Sau

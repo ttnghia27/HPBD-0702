@@ -18,13 +18,24 @@ watch(canAnimate, (active) => {
   }
 })
 
+let resizeRafId = 0
+
+function handleResize() {
+  if (resizeRafId) return
+  resizeRafId = window.requestAnimationFrame(() => {
+    resizeRafId = 0
+    fx.resizeCanvas()
+  })
+}
+
 onMounted(() => {
   fx.attachCanvas(canvasRef.value)
-  window.addEventListener('resize', fx.resizeCanvas, { passive: true })
+  window.addEventListener('resize', handleResize, { passive: true })
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', fx.resizeCanvas)
+  if (resizeRafId) window.cancelAnimationFrame(resizeRafId)
+  window.removeEventListener('resize', handleResize)
   fx.attachCanvas(null)
 })
 </script>

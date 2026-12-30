@@ -49,10 +49,13 @@ const pool: PoolParticle[] = Array.from({ length: POOL_CAPACITY }, () => ({
   color: '#FFD6E0',
 }))
 
+const { canAnimate, effectsEnabled, prefersReducedMotion } = useAppPreferences()
+
 let canvasEl: HTMLCanvasElement | null = null
 let ctx: CanvasRenderingContext2D | null = null
 let width = 0
 let height = 0
+let currentDpr = 1
 let rafId = 0
 let lastTick = 0
 let lastRender = 0
@@ -71,14 +74,22 @@ function resizeCanvas() {
   if (!canvasEl) return
   const mobile = isMobileViewport()
   const maxDpr = mobile ? 1.5 : 2
-  const dpr = Math.min(window.devicePixelRatio || 1, maxDpr)
-  width = window.innerWidth
-  height = window.innerHeight
-  canvasEl.width = Math.max(1, Math.floor(width * dpr))
-  canvasEl.height = Math.max(1, Math.floor(height * dpr))
-  ctx = canvasEl.getContext('2d')
+  const nextDpr = Math.min(window.devicePixelRatio || 1, maxDpr)
+  const nextWidth = window.innerWidth
+  const nextHeight = window.innerHeight
+  if (ctx && nextWidth === width && nextHeight === height && nextDpr === currentDpr) {
+    return
+  }
+  width = nextWidth
+  height = nextHeight
+  currentDpr = nextDpr
+  canvasEl.width = Math.max(1, Math.floor(width * currentDpr))
+  canvasEl.height = Math.max(1, Math.floor(height * currentDpr))
+  ctx =
+    canvasEl.getContext('2d', { alpha: true, desynchronized: true }) ??
+    canvasEl.getContext('2d')
   if (ctx) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0)
   }
 }
 
@@ -117,7 +128,6 @@ function drawStar(c: CanvasRenderingContext2D, r: number) {
 }
 
 function tick(now: number) {
-  const { canAnimate, effectsEnabled, prefersReducedMotion } = useAppPreferences()
   if (!ctx || !canAnimate.value) {
     stopLoop()
     if (!effectsEnabled.value || prefersReducedMotion.value) clearAllParticles()
@@ -158,9 +168,9 @@ function tick(now: number) {
     ctx.globalAlpha = Math.max(0, Math.min(1, alpha))
     ctx.fillStyle = p.color
 
-    ctx.save()
-    ctx.translate(p.x, p.y)
-    ctx.rotate(p.angle)
+    const cos = Math.cos(p.angle) * currentDpr
+    const sin = Math.sin(p.angle) * currentDpr
+    ctx.setTransform(cos, sin, -sin, cos, p.x * currentDpr, p.y * currentDpr)
 
     if (p.shape === 'rect') {
       ctx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6)
@@ -172,10 +182,10 @@ function tick(now: number) {
       drawStar(ctx, p.size * 0.65)
     }
 
-    ctx.restore()
     alive += 1
   }
 
+  ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0)
   ctx.globalAlpha = 1
   activeCount = alive
 
@@ -224,7 +234,6 @@ function attachCanvas(el: HTMLCanvasElement | null) {
 }
 
 function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?: number) {
-  const { canAnimate } = useAppPreferences()
   if (!ctx || !canAnimate.value) {
     return
   }
@@ -259,7 +268,6 @@ function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?:
 }
 
 function sparkleAt(clientX: number, clientY: number) {
-  const { canAnimate } = useAppPreferences()
   if (!ctx || !canAnimate.value) {
     return
   }

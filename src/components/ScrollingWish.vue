@@ -20,10 +20,6 @@ defineProps<{
   paragraphs: readonly WishParagraph[]
 }>()
 
-const emit = defineEmits<{
-  (event: 'finished-reading'): void
-}>()
-
 const { canAnimate } = useAppPreferences()
 
 const sectionRef = shallowRef<HTMLElement | null>(null)
@@ -39,10 +35,8 @@ const isFast = ref(false)
 let isHovering = false
 let isTouching = false
 let isInViewport = false
-let hasEmittedFinish = false
 let rafId = 0
 let lastTime = 0
-let lastFrameTime = 0
 let scrollPos = 0
 let lastInt = -1
 let resumeTimer: number | undefined
@@ -50,21 +44,12 @@ let resizeObserver: ResizeObserver | null = null
 let visibilityObserver: IntersectionObserver | null = null
 let cachedMaxScroll = 0
 
-function checkFinish(position: number) {
-  if (hasEmittedFinish || cachedMaxScroll <= 4) return
-  if (position >= cachedMaxScroll * 0.92) {
-    hasEmittedFinish = true
-    emit('finished-reading')
-  }
-}
-
 function stop() {
   if (rafId) {
     window.cancelAnimationFrame(rafId)
     rafId = 0
   }
   lastTime = 0
-  lastFrameTime = 0
 }
 
 function tick(now: number) {
@@ -81,19 +66,11 @@ function tick(now: number) {
     return
   }
 
-  const frameGap = isFast.value ? 30 : 48
-  if (lastFrameTime && now - lastFrameTime < frameGap) {
-    rafId = window.requestAnimationFrame(tick)
-    return
-  }
-  lastFrameTime = now
-
   if (lastTime) {
     const dt = Math.min((now - lastTime) / 1000, 0.08)
     if (cachedMaxScroll > 4) {
       const speed = isFast.value ? FAST_SPEED : BASE_SPEED
       scrollPos += speed * dt
-      checkFinish(scrollPos)
       if (scrollPos >= cachedMaxScroll) scrollPos = 0
 
       const next = Math.floor(scrollPos)
@@ -124,23 +101,17 @@ function start() {
   scrollPos = el.scrollTop
   lastInt = Math.floor(scrollPos)
   lastTime = 0
-  lastFrameTime = 0
   rafId = window.requestAnimationFrame(tick)
 }
 
 function handleInteract() {
   isTouching = true
   stop()
-  if (scrollRef.value) checkFinish(scrollRef.value.scrollTop)
   window.clearTimeout(resumeTimer)
   resumeTimer = window.setTimeout(() => {
     isTouching = false
     start()
   }, 1800)
-}
-
-function handleScroll() {
-  if (scrollRef.value) checkFinish(scrollRef.value.scrollTop)
 }
 
 function handleMouseEnter() {
@@ -230,7 +201,7 @@ onBeforeUnmount(() => {
       <div class="border-blush-200 pointer-events-none absolute inset-2.5 rounded-[1.5rem] border sm:inset-3.5" />
 
       <div
-        class="border-blush-200 flex flex-col items-center gap-2 border-b px-4 pt-6 pb-4 text-center sm:px-8 sm:pt-7">
+        class="border-blush-200 flex flex-col items-center gap-2 border-b px-6 pt-7 pb-5 text-center sm:px-10 sm:pt-8 sm:pb-6">
         <Badge variant="secondary"
           class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium">
           <Sparkles class="text-cream-400 size-3" />
@@ -250,8 +221,8 @@ onBeforeUnmount(() => {
         <div
           class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20" />
 
-        <div ref="scrollRef" class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
-          tabindex="0" aria-live="off" @scroll.passive="handleScroll" @mouseenter="handleMouseEnter"
+        <div ref="scrollRef" class="h-[340px] overflow-y-auto overscroll-contain [contain:layout_paint] px-6 sm:h-[400px] sm:px-12 md:px-16"
+          tabindex="0" aria-live="off" @mouseenter="handleMouseEnter"
           @mouseleave="handleMouseLeave" @wheel.passive="handleInteract" @touchstart.passive="handleInteract" @pointerdown="handleInteract">
           <div
             class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]">
@@ -286,9 +257,9 @@ onBeforeUnmount(() => {
       </CardContent>
 
       <div
-        class="border-blush-200 flex flex-wrap items-center justify-center gap-2 border-t px-3 py-7 sm:gap-2.5 sm:px-5">
+        class="border-blush-200 flex flex-wrap items-center justify-center gap-2.5 border-t px-6 py-5 sm:gap-3 sm:px-10 sm:py-6">
         <Button type="button" variant="outline"
-          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-5 sm:text-sm active:scale-95"
+          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs sm:px-5 sm:text-sm active:scale-95"
           @click="togglePause">
           <Play v-if="isPaused" class="text-primary size-4" />
           <Pause v-else class="text-primary size-4" />
@@ -296,14 +267,14 @@ onBeforeUnmount(() => {
         </Button>
 
         <Button type="button" variant="outline" :aria-pressed="isFast"
-          class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
+          class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs sm:px-5 sm:text-sm active:scale-95"
           :class="isFast ? 'bg-blush-100' : 'bg-surface-elevated'" @click="toggleSpeed">
           <FastForward class="text-primary size-4" />
           {{ isFast ? 'Nhanh (2×)' : 'Cuộn nhanh' }}
         </Button>
 
         <Button type="button" variant="secondary"
-          class="border-cream-300 bg-cream-100 text-cocoa-900 hover:bg-cream-200 active:bg-cream-200 min-h-11 touch-manipulation rounded-full border px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
+          class="border-cream-300 bg-cream-100 text-cocoa-900 hover:bg-cream-200 active:bg-cream-200 min-h-11 touch-manipulation rounded-full border px-4 py-2 text-xs sm:px-5 sm:text-sm active:scale-95"
           @click="restart">
           <RotateCcw class="text-cocoa-700 size-4" />
           Đọc lại

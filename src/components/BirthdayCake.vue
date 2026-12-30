@@ -36,7 +36,7 @@ function onAllBlown() {
   }, 1300)
   canvasFx.burstConfetti(0.5, 0.52)
   toast.success(cfg.wishUnlockedTitle, {
-    description: 'Mọi điều tốt đẹp nhất sẽ đến với em nha ♡',
+    description: 'Mọi điều tốt đẹp nhất sẽ đến với em nha',
     duration: 3200,
   })
 }
@@ -88,14 +88,14 @@ onBeforeUnmount(() => {
   <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-2xl"
     :class="{ 'is-visible': isVisible }" aria-label="Thổi nến ước nguyện sinh nhật">
     <Card
-      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-3.5 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8">
+      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-5 rounded-[2rem] border px-6 py-8 text-center shadow-sm sm:min-h-[360px] sm:px-10 sm:py-9">
       <Badge variant="secondary"
         class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
         <Cake class="text-primary size-3.5" />
         {{ cfg.badge }}
       </Badge>
 
-      <div class="space-y-1">
+      <div class="space-y-1.5">
         <h2 class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl">
           {{ cfg.title }}
         </h2>
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Bánh sinh nhật tối giản + nến cắm trực tiếp lên lớp kem -->
-      <div class="relative flex flex-col items-center pt-2 pb-0.5 select-none">
+      <div class="relative flex flex-col items-center py-2 select-none">
         <!-- Hàng 5 ngọn nến -->
         <div class="relative z-10 -mb-3.5 flex items-end justify-center gap-1.5 sm:-mb-4 sm:gap-2.5">
           <button v-for="(lit, idx) in candlesLit" :key="idx" type="button"
@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
       <!-- Lời chúc đặc biệt hiện ra khi tắt hết nến -->
       <Transition name="scene-switch">
         <div v-if="allExtinguished"
-          class="bg-blush-50 border-border max-w-[44ch] space-y-1.5 rounded-2xl border px-4 py-3.5" role="status">
+          class="bg-blush-50 border-border max-w-[44ch] space-y-1.5 rounded-2xl border px-5 py-4" role="status">
           <p class="text-cocoa-900 flex items-center justify-center gap-1.5 text-sm font-semibold">
             {{ cfg.wishUnlockedTitle }}
           </p>
@@ -164,9 +164,9 @@ onBeforeUnmount(() => {
         </div>
       </Transition>
 
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
         <Button v-if="!allExtinguished" type="button"
-          class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
+          class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 py-2.5 shadow-sm active:scale-95"
           @click="blowAllCandles">
           <Flame class="size-4" />
           {{ cfg.blowButtonLabel }}
@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
         </Button>
 
         <Button v-else type="button" variant="outline"
-          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
+          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 py-2.5 active:scale-95"
           @click="relightCandles">
           <RotateCcw class="text-primary size-4" />
           {{ cfg.relightButtonLabel }}

@@ -133,14 +133,14 @@ const TWINKLES = [
 <template>
   <div
     v-if="shouldRender"
-    class="decor-layer pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+    class="decor-layer pointer-events-none fixed inset-0 z-0 overflow-hidden select-none [contain:strict]"
     aria-hidden="true"
   >
     <span
       v-for="dot in TWINKLES"
       :key="`t-${dot.id}`"
       class="motion-safe-anim absolute rounded-full"
-      :class="dot.desktopOnly ? 'hidden sm:block' : ''"
+      :class="[dot.desktopOnly ? 'hidden sm:block' : '', playState === 'running' ? 'will-change-transform' : '']"
       :style="{
         left: dot.left,
         top: dot.top,
@@ -156,7 +156,7 @@ const TWINKLES = [
       <span
         v-if="!p.richOnly || density === 'rich'"
         class="motion-safe-anim absolute bottom-0"
-        :class="p.desktopOnly ? 'hidden sm:block' : ''"
+        :class="[p.desktopOnly ? 'hidden sm:block' : '', playState === 'running' ? 'will-change-transform' : '']"
         :style="{
           left: p.left,
           '--decor-sway': p.sway,
@@ -184,6 +184,10 @@ const TWINKLES = [
 </template>
 
 <style scoped>
+.motion-safe-anim {
+  backface-visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .decor-layer {
     display: none;

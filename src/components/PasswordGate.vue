@@ -34,7 +34,7 @@ const OTP_GROUPS = [
 ] as const
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const
 const DIGIT_BTN_CLASS =
-  'border-blush-200 hover:border-blush-400 hover:bg-blush-50 active:bg-blush-100 text-cocoa-900 bg-surface-elevated size-13 touch-manipulation rounded-full border text-lg font-semibold shadow-xs transition-transform duration-150 active:scale-92 sm:size-14 sm:text-xl'
+  'border-blush-200 hover:border-blush-400 hover:bg-blush-50 active:bg-blush-100 text-cocoa-900 bg-surface-elevated size-13 touch-manipulation rounded-full border p-0 text-lg font-semibold shadow-xs transition-transform duration-150 active:scale-92 sm:size-14 sm:text-xl'
 
 const code = ref('')
 const isMasked = ref(true)
@@ -142,14 +142,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="relative z-10 flex min-h-dvh w-full items-center justify-center px-3 py-5 sm:px-6 sm:py-10">
+  <section class="relative z-10 flex min-h-dvh w-full items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
     <Card
-      class="bg-cream-50 border-border relative w-full max-w-[351px] gap-4 rounded-[2rem] border px-3.5 py-5 shadow-md transition-transform duration-300 [contain:layout_style] sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
+      class="bg-cream-50 border-border relative w-full max-w-[351px] gap-5 rounded-[2rem] border px-4 py-6 shadow-md transition-transform duration-300 [contain:layout_style] sm:max-w-[430px] sm:gap-5 sm:px-8 sm:py-8"
       :class="{
         'animate-shake-gate ring-destructive/45 ring-3': isError,
         'scale-[1.03]': isUnlocking,
       }">
-      <CardHeader v-once class="items-center space-y-2.5 p-0 text-center">
+      <CardHeader v-once class="flex flex-col items-center gap-3 p-0 text-center">
         <Badge variant="secondary"
           class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium tracking-wide">
           <Sparkles class="text-cream-400 size-3.5" />
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
         </CardDescription>
       </CardHeader>
 
-      <CardContent class="flex flex-col items-center gap-3.5 p-0">
+      <CardContent class="flex flex-col items-center gap-4 p-0">
         <div class="flex w-full flex-col items-center gap-1">
           <InputOTP :model-value="code" :maxlength="PASSCODE_LENGTH" inputmode="numeric" autocomplete="one-time-code"
             aria-label="Nhập mật mã 8 số" class="max-w-full justify-center gap-0.5 sm:gap-1.5"
@@ -191,12 +191,12 @@ onBeforeUnmount(() => {
             </template>
           </InputOTP>
 
-          <div class="flex w-full items-center justify-between px-1">
+          <div class="mt-1 flex w-full items-center justify-between px-1">
             <span class="text-cocoa-700 text-xs font-medium">
               Đã nhập {{ code.length }}/{{ PASSCODE_LENGTH }} số
             </span>
             <Button type="button" variant="ghost" size="sm"
-              class="text-cocoa-700 hover:bg-blush-100 active:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3 text-xs active:scale-95"
+              class="text-cocoa-700 hover:bg-blush-100 active:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 py-2 text-xs active:scale-95"
               @click="isMasked = !isMasked">
               <Eye v-if="isMasked" class="size-3.5" />
               <EyeOff v-else class="size-3.5" />
@@ -213,7 +213,7 @@ onBeforeUnmount(() => {
           </Button>
 
           <Button type="button" variant="ghost" :disabled="isBusy || !code.length" aria-label="Xóa toàn bộ"
-            class="border-cream-300 bg-cream-100 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
+            class="border-cream-300 bg-cream-100 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border p-0 transition-transform duration-150 active:scale-92 sm:size-14"
             @click="clearDigits">
             <RotateCcw class="size-5" />
           </Button>
@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
           </Button>
 
           <Button type="button" variant="ghost" :disabled="isBusy || !code.length" aria-label="Xóa một số"
-            class="border-blush-200 bg-blush-50 text-cocoa-700 hover:bg-blush-200 active:bg-blush-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
+            class="border-blush-200 bg-blush-50 text-cocoa-700 hover:bg-blush-200 active:bg-blush-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border p-0 transition-transform duration-150 active:scale-92 sm:size-14"
             @click="removeLastDigit">
             <Delete class="size-5" />
           </Button>
@@ -232,7 +232,7 @@ onBeforeUnmount(() => {
         <!-- Nút gợi ý mật khẩu (ẩn mặc định) -->
         <div class="flex w-full flex-col items-center gap-1.5 pt-0.5">
           <Button type="button" variant="ghost" size="sm"
-            class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs"
+            class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-4 py-2 text-xs"
             :aria-expanded="showHint" @click="showHint = !showHint">
             <HelpCircle class="text-primary size-3.5" />
             {{ showHint ? 'Ẩn gợi ý' : 'Cần gợi ý?' }}
@@ -240,7 +240,7 @@ onBeforeUnmount(() => {
 
           <Transition name="scene-switch">
             <p v-if="showHint"
-              class="bg-cream-100 border-border text-cocoa-700 rounded-2xl border px-3.5 py-2 text-center text-xs leading-relaxed"
+              class="bg-cream-100 border-border text-cocoa-700 rounded-2xl border px-4 py-2.5 text-center text-xs leading-relaxed"
               role="note">
               {{ BIRTHDAY_CONFIG.gate.hint }}
             </p>

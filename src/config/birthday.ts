@@ -88,8 +88,6 @@ export const BIRTHDAY_CONFIG = {
   hero: {
     badge: "Sinh nhật vui vẻ nhaaaa 07/02",
     title: "Chúc Mừng Sinh Nhật Em Thơ 12 Tuổi",
-    subtitle:
-      "Gom mấy tấm hình dễ thương của em kèm theo vài dòng anh viết cho em.",
   },
 
   /**
@@ -209,7 +207,10 @@ export const BIRTHDAY_CONFIG = {
       text: "Đừng có ôm hết chuyện vô đầu rồi tự rầu một mình nhen. Bữa nào thấy oải quá thì cứ gác qua một bên, ngủ một giấc cho đã hoặc đi ăn món gì ngon ngon. Có chuyện gì bực mình cứ kể anh nghe, anh ngồi nghe em sấy thoải mái luôn.",
     },
     {
-      text: "Hôm nay sinh nhật mà, cho phép bản thân được thong thả chút nha. Ăn miếng bánh kem, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước.",
+      text: "Hôm nay sinh nhật của em, cho phép bản thân em được thong thả một chút nha. Ăn miếng bánh kem và uống miếng nước, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước nha.",
+    },
+    {
+      text: "Sinh nhật thật nhiều miền vui nha!",
     },
   ] satisfies WishParagraph[],
 
@@ -235,7 +236,7 @@ export const BIRTHDAY_CONFIG = {
     birthDay: 7,
     birthYear: 2006,
     todayTitle: "Hôm Nay Là Sinh Nhật Em Đó!",
-    todaySubtitle: "Chúc em một ngày thiệt vui, thiệt trọn vẹn và ngập tràn niềm cười nhen ♡",
+    todaySubtitle: "Chúc em một ngày thiệt vui, thiệt trọn vẹn và ngập tràn niềm cười nhen",
     upcomingLabel: "Đếm ngược tới sinh nhật tiếp theo (07/02)",
     milestoneLabel: "Em đã mang niềm vui tới thế giới này được",
   },
@@ -252,28 +253,8 @@ export const BIRTHDAY_CONFIG = {
     blowButtonLabel: "Ước một điều & thổi nến",
     relightButtonLabel: "Thắp lại nến",
     candleCount: 5,
-    wishUnlockedTitle: "Điều ước đã được gửi lên mây rồi ✨",
+    wishUnlockedTitle: "Điều ước đã được gửi lên mây rồi",
     wishUnlockedText:
-      "Chúc điều em vừa ước sớm thành sự thật. Mong cả năm mới của em nhẹ nhàng, bình yên và gặp toàn chuyện dễ thương nha!",
-  },
-
-  /**
-   * -------------------------------------------------------------------
-   * 9. BẤT NGỜ ẨN - TÁI BÚT (P.S.)
-   * -------------------------------------------------------------------
-   * Mở ra khi em đọc hết khung lời chúc HOẶC bấm đủ `unlockTaps` lần
-   * vào biểu tượng bánh kem / trái tim ở cuối trang.
-   */
-  secretPostscript: {
-    triggerHint: "Bấm đủ 5 lần vào biểu tượng nhỏ ở trên (hoặc đọc hết thư) để mở bí mật nha",
-    unlockTaps: 5,
-    badge: "Bí mật nhỏ vừa mở",
-    title: "Tái bút (P.S.)",
-    paragraphs: [
-      "Nếu em đọc được tới dòng này nghĩa là em đã kiên nhẫn đi hết góc nhỏ anh làm rồi đó.",
-      "Cảm ơn em đã dành chút thời gian mở quà, coi hình và đọc hết mấy dòng lủng củng này nha.",
-      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày",
-      "Sinh nhật thật vui nhen!",
-    ],
+      "Chúc điều em vừa ước sớm thành sự thật, dù lớn hay nhỏ. Mong cả năm của em trôi qua nhẹ nhàng, ít áp lực hơn, bình yên ở những ngày thường và gặp toàn chuyện dễ thương nha!",
   },
 } as const;
