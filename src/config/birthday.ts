@@ -77,7 +77,7 @@ export const BIRTHDAY_CONFIG = {
     badge: "Chút đôi lời gửi cho em",
     subtitle: "Nhập đúng ngày đặc biệt của em để vào xem nha",
     /** Gợi ý ẩn mặc định — chỉ hiện khi bấm nút "Cần gợi ý?" */
-    hint: "Gợi ý nhỏ: Ngày sinh của em theo dạng DDMMYYYY (8 chữ số) ♡",
+    hint: "Gợi ý nhỏ: Ngày sinh của em theo dạng DD/MM/YYYY",
     wrongToastTitle: "Sai rồi đó thấy chưa liuliu",
     wrongToastDescription:
       "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì",
@@ -263,34 +263,7 @@ export const BIRTHDAY_CONFIG = {
 
   /**
    * -------------------------------------------------------------------
-   * 9. LỌ ĐIỀU ƯỚC — RÚT NGẪU NHIÊN MẨU NHẮN NHỎ
-   * -------------------------------------------------------------------
-   * Bạn có thể thêm, bớt hoặc sửa từng câu nhắn ngắn trong mảng `notes`.
-   */
-  wishJar: {
-    badge: "Lọ điều ước nhỏ",
-    title: "Rút Một Lời Chúc Nhỏ",
-    subtitle: "Mỗi lần bấm là một mẩu nhắn ngẫu nhiên khác nhau, thử rút coi hôm nay trúng câu gì nè!",
-    drawButtonLabel: "Rút một lời chúc nhỏ",
-    notes: [
-      "Hôm nay em nhớ uống đủ nước và ăn đúng bữa nghe chưa!",
-      "Mỗi khi thấy mệt, nghỉ 10 phút hít thở sâu rồi tính tiếp nha.",
-      "Cười một cái coi nào — cười lên là nhìn sáng bừng liền á.",
-      "Chúc em đi học, đi làm suôn sẻ, deadline né em xa thiệt xa.",
-      "Mong em luôn gặp người thật lòng, tử tế và dịu dàng với em.",
-      "Tối nay nhớ ngủ sớm chút nha, đừng có thức khuya bấm điện thoại hoài.",
-      "Chúc em luôn giữ được sự tự tin và niềm vui từ những điều nhỏ xíu.",
-      "Bữa nào thèm món gì ngon thì tự thưởng cho mình một bữa liền đi!",
-      "Em giỏi hơn em nghĩ nhiều lắm á, cứ vững bụng mà bước tiếp nhen.",
-      "Có chuyện gì khó chịu thì kể anh nghe, không cần giữ trong lòng một mình.",
-      "Chúc túi tiền của em lúc nào cũng rủng rỉnh, mua gì cũng vừa ý.",
-      "Mong năm mới của em có thật nhiều nắng đẹp và những ngày nhẹ đầu.",
-    ],
-  },
-
-  /**
-   * -------------------------------------------------------------------
-   * 10. BẤT NGỜ ẨN — TÁI BÚT (P.S.)
+   * 9. BẤT NGỜ ẨN — TÁI BÚT (P.S.)
    * -------------------------------------------------------------------
    * Mở ra khi em đọc hết khung lời chúc HOẶC bấm đủ `unlockTaps` lần
    * vào biểu tượng bánh kem / trái tim ở cuối trang.
@@ -309,7 +282,7 @@ export const BIRTHDAY_CONFIG = {
 
   /**
    * -------------------------------------------------------------------
-   * 11. THÔNG TIN KHI BẤM CHIA SẺ TRANG
+   * 10. THÔNG TIN KHI BẤM CHIA SẺ TRANG
    * -------------------------------------------------------------------
    */
   share: {

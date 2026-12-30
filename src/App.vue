@@ -3,10 +3,8 @@ import {
   Gift,
   Heart,
   Lock,
-  Moon,
   Sparkles,
   Star,
-  Sun,
 } from '@lucide/vue'
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import EffectsCanvas from '@/components/EffectsCanvas.vue'
@@ -39,18 +37,13 @@ const BirthdayCountdown = defineAsyncComponent(
 const BirthdayCake = defineAsyncComponent(
   () => import('@/components/BirthdayCake.vue'),
 )
-const WishJar = defineAsyncComponent(
-  () => import('@/components/WishJar.vue'),
-)
 const BirthdayFooter = defineAsyncComponent(
   () => import('@/components/BirthdayFooter.vue'),
 )
 
 const {
-  isCandlelight,
   effectsEnabled,
   canAnimate,
-  toggleCandlelight,
   toggleEffects,
   initAppPreferences,
   cleanupAppPreferences,
@@ -184,7 +177,7 @@ onBeforeUnmount(() => {
         aria-hidden="true"
       />
 
-      <!-- Thông báo Sonner đồng bộ cả chế độ sáng & Ánh nến -->
+      <!-- Thông báo Sonner đồng bộ giao diện tối ấm -->
       <Toaster
         position="top-center"
         :rich-colors="false"
@@ -229,24 +222,11 @@ onBeforeUnmount(() => {
           <div
             class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pt-6 sm:gap-16 sm:px-6 sm:pt-10 lg:px-10 lg:pt-12"
           >
-            <!-- Thanh tiện ích gọn gàng: Ánh nến / Hiệu ứng / Khóa lại -->
+            <!-- Thanh tiện ích gọn gàng: Hiệu ứng / Khóa lại -->
             <nav
               class="flex flex-wrap items-center justify-center gap-2"
               aria-label="Tiện ích giao diện"
             >
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                :aria-pressed="isCandlelight"
-                class="bg-cream-50 border-border text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-3.5 text-xs shadow-xs active:scale-95"
-                @click="toggleCandlelight"
-              >
-                <Sun v-if="isCandlelight" class="text-cream-400 size-4" />
-                <Moon v-else class="text-cocoa-700 size-4" />
-                {{ isCandlelight ? 'Sáng dịu' : 'Ánh nến' }}
-              </Button>
-
               <Button
                 type="button"
                 variant="outline"
@@ -318,9 +298,6 @@ onBeforeUnmount(() => {
               :paragraphs="BIRTHDAY_CONFIG.wishParagraphs"
               @finished-reading="wishCompleted = true"
             />
-
-            <!-- Lọ điều ước nhỏ -->
-            <WishJar />
 
             <!-- Phần cuối trang + Tái bút bí mật + Lên đầu trang -->
             <BirthdayFooter :wish-completed="wishCompleted" />

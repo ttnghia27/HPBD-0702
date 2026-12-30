@@ -1,7 +1,6 @@
 import { computed, ref } from 'vue'
 
 const STORAGE_KEYS = {
-  candlelight: 'birthday:candlelight',
   effects: 'birthday:effects',
 } as const
 
@@ -25,7 +24,6 @@ function writeStoredBoolean(key: string, value: boolean) {
 }
 
 // Singleton reactive state dùng chung giữa toàn bộ component
-const isCandlelight = ref(false)
 const effectsEnabled = ref(true)
 const prefersReducedMotion = ref(false)
 const isPageVisible = ref(true)
@@ -38,16 +36,6 @@ let initialized = false
 let mountCount = 0
 let motionQuery: MediaQueryList | null = null
 
-function syncThemeDom() {
-  if (typeof document === 'undefined') return
-  const root = document.documentElement
-  root.classList.toggle('candlelight', isCandlelight.value)
-  const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) {
-    meta.setAttribute('content', isCandlelight.value ? '#1E161A' : '#FFE5EC')
-  }
-}
-
 function handleMotionChange(event: MediaQueryListEvent) {
   prefersReducedMotion.value = event.matches
 }
@@ -59,7 +47,6 @@ function handleVisibilityChange() {
 export function initAppPreferences() {
   mountCount += 1
   if (initialized || typeof window === 'undefined') {
-    syncThemeDom()
     return cleanupAppPreferences
   }
   initialized = true
@@ -68,13 +55,9 @@ export function initAppPreferences() {
   prefersReducedMotion.value = motionQuery.matches
   isPageVisible.value = document.visibilityState === 'visible'
 
-  const storedCandle = readStoredBoolean(STORAGE_KEYS.candlelight)
   const storedEffects = readStoredBoolean(STORAGE_KEYS.effects)
-
-  isCandlelight.value = storedCandle ?? false
   effectsEnabled.value = storedEffects ?? !prefersReducedMotion.value
 
-  syncThemeDom()
   motionQuery.addEventListener('change', handleMotionChange)
   document.addEventListener('visibilitychange', handleVisibilityChange)
 
@@ -91,12 +74,6 @@ export function cleanupAppPreferences() {
   initialized = false
 }
 
-function toggleCandlelight() {
-  isCandlelight.value = !isCandlelight.value
-  writeStoredBoolean(STORAGE_KEYS.candlelight, isCandlelight.value)
-  syncThemeDom()
-}
-
 function toggleEffects() {
   effectsEnabled.value = !effectsEnabled.value
   writeStoredBoolean(STORAGE_KEYS.effects, effectsEnabled.value)
@@ -104,12 +81,10 @@ function toggleEffects() {
 
 export function useAppPreferences() {
   return {
-    isCandlelight,
     effectsEnabled,
     prefersReducedMotion,
     isPageVisible,
     canAnimate,
-    toggleCandlelight,
     toggleEffects,
     initAppPreferences,
     cleanupAppPreferences,

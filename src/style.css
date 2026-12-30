@@ -12,7 +12,7 @@
   --font-sans: "Mali", system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-display);
 
-  /* Pastel romantic palette — ánh xạ qua biến CSS để hỗ trợ chế độ Ánh nến */
+  /* Bảng màu Ánh nến (Soft Night Pastel) dùng cố định toàn trang */
   --color-blush-50: var(--palette-blush-50);
   --color-blush-100: var(--palette-blush-100);
   --color-blush-200: var(--palette-blush-200);
@@ -58,48 +58,10 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Chế độ sáng pastel mặc định */
+/* Giao diện tối ấm (Ánh nến) mặc định duy nhất */
 :root {
   --radius: 1.125rem;
 
-  --palette-blush-50: #FFF5F8;
-  --palette-blush-100: #FFE5EC;
-  --palette-blush-200: #FFD6E0;
-  --palette-blush-300: #F9B5C4;
-  --palette-blush-400: #F28BA3;
-  --palette-cream-50: #FFFDF5;
-  --palette-cream-100: #FFF9E6;
-  --palette-cream-200: #FFF6CC;
-  --palette-cream-300: #FDE4A6;
-  --palette-cream-400: #E5B454;
-  --palette-cocoa-700: #7A4E57;
-  --palette-cocoa-800: #6B424A;
-  --palette-cocoa-900: #5C3A41;
-  --surface-elevated: #FFFFFF;
-
-  --background: #FFF9E6;
-  --foreground: #5C3A41;
-  --card: #FFFDF5;
-  --card-foreground: #5C3A41;
-  --popover: #FFF8F3;
-  --popover-foreground: #5C3A41;
-  --primary: #D96584;
-  --primary-foreground: #FFFDF9;
-  --secondary: #FFF6CC;
-  --secondary-foreground: #5C3A41;
-  --muted: #FFE5EC;
-  --muted-foreground: #7A4E57;
-  --accent: #FDE4A6;
-  --accent-foreground: #5C3A41;
-  --destructive: #C94668;
-  --destructive-foreground: #FFFDF9;
-  --border: rgba(249, 181, 196, 0.55);
-  --input: rgba(249, 181, 196, 0.65);
-  --ring: #E87A96;
-}
-
-/* Chế độ Ánh nến (Candlelight / Soft Night Theme) */
-:root.candlelight {
   --palette-blush-50: #322329;
   --palette-blush-100: #3D2B32;
   --palette-blush-200: #563B45;
@@ -143,12 +105,9 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
     font-family: var(--font-sans);
     color: var(--foreground);
-    background-color: #FFEFF3;
-  }
-
-  html.candlelight {
     background-color: #1D1519;
   }
 
@@ -157,18 +116,11 @@
     min-height: 100dvh;
     overflow-x: hidden;
     background:
-      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 246, 204, 0.85) 0%, transparent 65%),
-      linear-gradient(160deg, #FFE5EC 0%, #FFF9E6 52%, #FFD6E0 100%);
+      radial-gradient(ellipse 85% 50% at 50% 0%, rgba(244, 201, 126, 0.14) 0%, transparent 62%),
+      linear-gradient(165deg, #1B1317 0%, #261A20 52%, #1D1518 100%);
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.35s ease, color 0.35s ease;
-  }
-
-  html.candlelight body {
-    background:
-      radial-gradient(ellipse 85% 50% at 50% 0%, rgba(244, 201, 126, 0.14) 0%, transparent 62%),
-      linear-gradient(165deg, #1B1317 0%, #261A20 52%, #1D1518 100%);
   }
 
   ::-webkit-scrollbar {

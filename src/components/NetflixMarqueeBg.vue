@@ -8,7 +8,7 @@ const props = defineProps<{
   photos: readonly BackgroundPhoto[]
 }>()
 
-const { canAnimate, isCandlelight } = useAppPreferences()
+const { canAnimate } = useAppPreferences()
 
 const shouldScroll = computed(() => canAnimate.value)
 
@@ -55,8 +55,7 @@ const rows = computed(() =>
 
     <!-- Lớp phủ tĩnh bán trong suốt thay cho opacity trên container động (nhẹ GPU hơn nhiều) -->
     <div
-      class="pointer-events-none absolute inset-0"
-      :class="isCandlelight ? 'bg-background/78' : 'bg-cream-100/62'"
+      class="bg-background/78 pointer-events-none absolute inset-0"
     />
   </div>
 </template>

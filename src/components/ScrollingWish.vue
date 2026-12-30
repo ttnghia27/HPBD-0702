@@ -280,32 +280,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
-    ref="sectionRef"
-    class="content-auto reveal-section mx-auto w-full max-w-3xl"
-    :class="{ 'is-visible': isVisible }"
-    aria-label="Lời chúc mừng sinh nhật"
-  >
-    <Card
-      class="bg-cream-50 border-border relative gap-0 overflow-hidden rounded-[2rem] border p-0 shadow-md"
-    >
-      <div
-        class="border-blush-200 pointer-events-none absolute inset-2.5 rounded-[1.5rem] border sm:inset-3.5"
-      />
+  <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-3xl"
+    :class="{ 'is-visible': isVisible }" aria-label="Lời chúc mừng sinh nhật">
+    <Card class="bg-cream-50 border-border relative gap-0 overflow-hidden rounded-[2rem] border p-0 shadow-md">
+      <div class="border-blush-200 pointer-events-none absolute inset-2.5 rounded-[1.5rem] border sm:inset-3.5" />
 
       <div
-        class="border-blush-200 flex flex-col items-center gap-2 border-b px-4 pt-6 pb-4 text-center sm:px-8 sm:pt-7"
-      >
-        <Badge
-          variant="secondary"
-          class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium"
-        >
+        class="border-blush-200 flex flex-col items-center gap-2 border-b px-4 pt-6 pb-4 text-center sm:px-8 sm:pt-7">
+        <Badge variant="secondary"
+          class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium">
           <Sparkles class="text-cream-400 size-3" />
           Hôm Nay Là Ngày Của Em
         </Badge>
-        <h2
-          class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl"
-        >
+        <h2 class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl">
           {{ header }}
         </h2>
         <p class="text-cocoa-700 text-xs leading-relaxed">
@@ -315,54 +302,35 @@ onBeforeUnmount(() => {
 
       <CardContent class="relative p-0">
         <div
-          class="from-cream-50 pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b to-transparent sm:h-16"
-        />
+          class="from-cream-50 pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b to-transparent sm:h-16" />
         <div
-          class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20"
-        />
+          class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20" />
 
-        <div
-          ref="scrollRef"
-          class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
-          tabindex="0"
-          aria-live="off"
-          @scroll.passive="handleScroll"
-          @mouseenter="
+        <div ref="scrollRef" class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
+          tabindex="0" aria-live="off" @scroll.passive="handleScroll" @mouseenter="
             isHovering = true;
-            stop();
-          "
-          @mouseleave="
+          stop();
+          " @mouseleave="
             isHovering = false;
-            start();
-          "
-          @wheel.passive="handleInteract"
-          @touchstart.passive="handleInteract"
-          @pointerdown="handleInteract"
-        >
+          start();
+          " @wheel.passive="handleInteract" @touchstart.passive="handleInteract" @pointerdown="handleInteract">
           <div
-            class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]"
-          >
+            class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]">
             <Heart class="fill-blush-200 text-primary size-5" />
 
             <template v-for="(item, index) in paragraphs" :key="index">
-              <p
-                v-if="item.heading"
-                class="font-display text-cocoa-900 pt-2 text-[1.75rem] leading-snug font-bold tracking-wide sm:text-[2.1rem]"
-              >
+              <p v-if="item.heading"
+                class="font-display text-cocoa-900 pt-2 text-[1.75rem] leading-snug font-bold tracking-wide sm:text-[2.1rem]">
                 {{ item.text }}
               </p>
 
-              <p
-                v-else-if="item.signature"
-                class="font-display text-primary pt-3 whitespace-pre-line text-2xl leading-relaxed font-bold sm:text-3xl"
-              >
+              <p v-else-if="item.signature"
+                class="font-display text-primary pt-3 whitespace-pre-line text-2xl leading-relaxed font-bold sm:text-3xl">
                 {{ item.text }}
               </p>
 
-              <p
-                v-else
-                class="font-serif text-cocoa-900 text-[1.2rem] leading-[1.88] font-medium sm:text-[1.35rem] sm:leading-[1.92]"
-              >
+              <p v-else
+                class="font-serif text-cocoa-900 text-[1.2rem] leading-[1.88] font-medium sm:text-[1.35rem] sm:leading-[1.92]">
                 {{ item.text }}
               </p>
             </template>
@@ -379,59 +347,39 @@ onBeforeUnmount(() => {
       </CardContent>
 
       <div
-        class="border-blush-200 flex flex-wrap items-center justify-center gap-2 border-t px-3 py-4 sm:gap-2.5 sm:px-5"
-      >
-        <Button
-          type="button"
-          variant="outline"
+        class="border-blush-200 flex flex-wrap items-center justify-center gap-2 border-t px-3 py-7 sm:gap-2.5 sm:px-5">
+        <Button type="button" variant="outline"
           class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-5 sm:text-sm active:scale-95"
-          @click="togglePause"
-        >
+          @click="togglePause">
           <Play v-if="isPaused" class="text-primary size-4" />
           <Pause v-else class="text-primary size-4" />
           {{ isPaused ? 'Tiếp tục' : 'Tạm dừng' }}
         </Button>
 
-        <Button
-          type="button"
-          variant="outline"
-          :aria-pressed="isFast"
+        <Button type="button" variant="outline" :aria-pressed="isFast"
           class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
-          :class="isFast ? 'bg-blush-100' : 'bg-surface-elevated'"
-          @click="toggleSpeed"
-        >
+          :class="isFast ? 'bg-blush-100' : 'bg-surface-elevated'" @click="toggleSpeed">
           <FastForward class="text-primary size-4" />
           {{ isFast ? 'Nhanh (2×)' : 'Cuộn nhanh' }}
         </Button>
 
-        <Button
-          type="button"
-          variant="secondary"
+        <Button type="button" variant="secondary"
           class="border-cream-300 bg-cream-100 text-cocoa-900 hover:bg-cream-200 active:bg-cream-200 min-h-11 touch-manipulation rounded-full border px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
-          @click="restart"
-        >
+          @click="restart">
           <RotateCcw class="text-cocoa-700 size-4" />
           Đọc lại
         </Button>
 
-        <Button
-          type="button"
-          variant="ghost"
-          aria-label="Sao chép lời chúc"
+        <Button type="button" variant="ghost" aria-label="Sao chép lời chúc"
           class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs sm:text-sm active:scale-95"
-          @click="handleCopyWish"
-        >
+          @click="handleCopyWish">
           <Copy class="size-4" />
           Sao chép
         </Button>
 
-        <Button
-          type="button"
-          variant="ghost"
-          aria-label="Chia sẻ trang"
+        <Button type="button" variant="ghost" aria-label="Chia sẻ trang"
           class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs sm:text-sm active:scale-95"
-          @click="handleSharePage"
-        >
+          @click="handleSharePage">
           <Share2 class="size-4" />
           Chia sẻ
         </Button>
