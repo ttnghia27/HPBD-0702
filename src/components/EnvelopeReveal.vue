@@ -99,11 +99,9 @@ onBeforeUnmount(() => {
       </span>
     </button>
 
-    <div class="space-y-1.5">
-      <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
-        {{ BIRTHDAY_CONFIG.envelope.title }}
-      </h2>
-    </div>
+    <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
+      {{ BIRTHDAY_CONFIG.envelope.title }}
+    </h2>
 
     <Button
       type="button"

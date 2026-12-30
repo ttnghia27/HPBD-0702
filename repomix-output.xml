@@ -115,7 +115,6 @@ src/
     NetflixMarqueeBg.vue
     PasswordGate.vue
     ScrollingWish.vue
-    WishJar.vue
   composables/
     useAppPreferences.ts
     useCanvasFx.ts
@@ -1345,172 +1344,6 @@ const props = defineProps<TooltipTriggerProps>()
 </template>
 </file>
 
-<file path="src/components/BirthdayCountdown.vue">
-<script setup lang="ts">
-import { CalendarHeart, Sparkles } from '@lucide/vue'
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import { Badge } from '@/components/ui/badge'
-import { Card } from '@/components/ui/card'
-import { useAppPreferences } from '@/composables/useAppPreferences'
-import { useScrollReveal } from '@/composables/useScrollReveal'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
-
-const { isPageVisible } = useAppPreferences()
-
-const sectionRef = shallowRef<HTMLElement | null>(null)
-const { isVisible } = useScrollReveal(sectionRef)
-
-const nowMs = ref(Date.now())
-let intervalId: number | undefined
-let visibilityObserver: IntersectionObserver | null = null
-let isInViewport = false
-
-const cfg = BIRTHDAY_CONFIG.countdown
-
-const stats = computed(() => {
-  const now = new Date(nowMs.value)
-  const isToday =
-    now.getMonth() + 1 === cfg.birthMonth && now.getDate() === cfg.birthDay
-
-  let nextYear = now.getFullYear()
-  let nextBirthday = new Date(nextYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0)
-  if (nextBirthday.getTime() <= now.getTime() && !isToday) {
-    nextYear += 1
-    nextBirthday = new Date(nextYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0)
-  }
-
-  const diffMs = Math.max(0, nextBirthday.getTime() - now.getTime())
-  const totalSec = Math.floor(diffMs / 1000)
-  const days = Math.floor(totalSec / 86400)
-  const hours = Math.floor((totalSec % 86400) / 3600)
-  const minutes = Math.floor((totalSec % 3600) / 60)
-  const seconds = totalSec % 60
-
-  const birthDate = new Date(cfg.birthYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0)
-  const daysAlive = Math.max(0, Math.floor((now.getTime() - birthDate.getTime()) / 86400000))
-
-  return {
-    isToday,
-    days,
-    hours: String(hours).padStart(2, '0'),
-    minutes: String(minutes).padStart(2, '0'),
-    seconds: String(seconds).padStart(2, '0'),
-    daysAlive: daysAlive.toLocaleString('vi-VN'),
-  }
-})
-
-function stopTimer() {
-  if (intervalId !== undefined) {
-    window.clearInterval(intervalId)
-    intervalId = undefined
-  }
-}
-
-function startTimer() {
-  if (intervalId !== undefined || !isPageVisible.value || !isInViewport || stats.value.isToday) {
-    return
-  }
-  nowMs.value = Date.now()
-  intervalId = window.setInterval(() => {
-    nowMs.value = Date.now()
-  }, 1000)
-}
-
-watch(isPageVisible, (visible) => {
-  if (visible) startTimer()
-  else stopTimer()
-})
-
-onMounted(() => {
-  if (sectionRef.value && typeof IntersectionObserver !== 'undefined') {
-    visibilityObserver = new IntersectionObserver(
-      (entries) => {
-        isInViewport = entries.some((entry) => entry.isIntersecting)
-        if (isInViewport) startTimer()
-        else stopTimer()
-      },
-      { threshold: 0.05 },
-    )
-    visibilityObserver.observe(sectionRef.value)
-  } else {
-    isInViewport = true
-    startTimer()
-  }
-})
-
-onBeforeUnmount(() => {
-  stopTimer()
-  visibilityObserver?.disconnect()
-  visibilityObserver = null
-})
-</script>
-
-<template>
-  <section
-    ref="sectionRef"
-    class="content-auto reveal-section mx-auto w-full max-w-2xl"
-    :class="{ 'is-visible': isVisible }"
-    aria-label="Đếm ngược sinh nhật"
-  >
-    <Card
-      class="bg-cream-50 border-border flex flex-col items-center gap-4 rounded-[2rem] border px-4 py-6 text-center shadow-sm sm:px-8 sm:py-7"
-    >
-      <Badge
-        variant="secondary"
-        class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium"
-      >
-        <CalendarHeart class="text-primary size-3.5" />
-        {{ stats.isToday ? 'Ngày đặc biệt nhất năm' : cfg.upcomingLabel }}
-      </Badge>
-
-      <template v-if="stats.isToday">
-        <div class="space-y-1.5">
-          <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
-            {{ cfg.todayTitle }}
-          </h2>
-          <p class="text-cocoa-700 mx-auto max-w-[40ch] text-sm leading-relaxed">
-            {{ cfg.todaySubtitle }}
-          </p>
-        </div>
-      </template>
-
-      <template v-else>
-        <div
-          class="grid w-full max-w-md grid-cols-4 gap-2 sm:gap-3"
-          role="timer"
-          aria-live="off"
-        >
-          <div
-            v-for="unit in [
-              { label: 'Ngày', value: stats.days },
-              { label: 'Giờ', value: stats.hours },
-              { label: 'Phút', value: stats.minutes },
-              { label: 'Giây', value: stats.seconds },
-            ]"
-            :key="unit.label"
-            class="bg-blush-50 border-border flex flex-col items-center justify-center rounded-2xl border py-3"
-          >
-            <span class="font-sans text-cocoa-900 text-xl font-bold tabular-nums sm:text-2xl">
-              {{ unit.value }}
-            </span>
-            <span class="text-cocoa-700 text-[11px] font-medium">
-              {{ unit.label }}
-            </span>
-          </div>
-        </div>
-      </template>
-
-      <p class="text-cocoa-700 flex flex-wrap items-center justify-center gap-1.5 text-xs">
-        <Sparkles class="text-cream-400 size-3.5" />
-        <span>{{ cfg.milestoneLabel }}</span>
-        <strong class="text-cocoa-900 font-semibold tabular-nums">{{ stats.daysAlive }} ngày</strong>
-        <span>♡</span>
-      </p>
-    </Card>
-  </section>
-</template>
-</file>
-
 <file path="src/components/EffectsCanvas.vue">
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, shallowRef } from 'vue'
@@ -1538,260 +1371,6 @@ onBeforeUnmount(() => {
     class="pointer-events-none fixed inset-0 z-50 h-dvh w-full"
     aria-hidden="true"
   />
-</template>
-</file>
-
-<file path="src/components/EnvelopeReveal.vue">
-<script setup lang="ts">
-import { Heart, MailOpen, Sparkles } from '@lucide/vue'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
-
-const emit = defineEmits<{
-  (event: 'opened'): void
-}>()
-
-const isFlapOpen = ref(false)
-let openTimer: number | undefined
-let doneTimer: number | undefined
-
-function finishNow() {
-  window.clearTimeout(openTimer)
-  window.clearTimeout(doneTimer)
-  emit('opened')
-}
-
-onMounted(() => {
-  openTimer = window.setTimeout(() => {
-    isFlapOpen.value = true
-  }, 160)
-  doneTimer = window.setTimeout(() => {
-    emit('opened')
-  }, 1850)
-})
-
-onBeforeUnmount(() => {
-  window.clearTimeout(openTimer)
-  window.clearTimeout(doneTimer)
-})
-</script>
-
-<template>
-  <section
-    class="relative z-10 flex min-h-dvh w-full flex-col items-center justify-center gap-6 px-4 py-10 text-center"
-    aria-label="Đang mở thư chúc mừng sinh nhật"
-  >
-    <Badge
-      variant="secondary"
-      class="bg-cream-50 border-border text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium"
-    >
-      <Sparkles class="text-cream-400 size-3.5" />
-      {{ BIRTHDAY_CONFIG.envelope.badge }}
-    </Badge>
-
-    <!-- Phong bì pastel SVG/CSS siêu nhẹ (chỉ transform + opacity) -->
-    <button
-      type="button"
-      class="group relative h-[190px] w-[280px] cursor-pointer touch-manipulation focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none sm:h-[220px] sm:w-[330px]"
-      :aria-label="BIRTHDAY_CONFIG.envelope.openLabel"
-      @click="finishNow"
-    >
-      <!-- Tờ thư bên trong nhô lên -->
-      <div
-        class="bg-cream-50 border-blush-200 absolute inset-x-4 top-4 bottom-6 flex flex-col items-center justify-center gap-1.5 rounded-2xl border px-4 shadow-sm"
-        :class="isFlapOpen ? 'envelope-letter-open' : 'translate-y-6 opacity-80'"
-      >
-        <Heart class="fill-primary text-primary size-5" />
-        <p class="font-display text-cocoa-900 text-2xl font-bold sm:text-3xl">
-          {{ BIRTHDAY_CONFIG.hero.title }}
-        </p>
-      </div>
-
-      <!-- Thân phong bì -->
-      <div
-        class="bg-blush-100 border-blush-300 absolute inset-x-0 bottom-0 h-[78%] overflow-hidden rounded-2xl border shadow-md"
-      >
-        <svg viewBox="0 0 320 170" class="h-full w-full" aria-hidden="true">
-          <polygon points="0,0 160,96 0,170" class="fill-blush-200/75" />
-          <polygon points="320,0 160,96 320,170" class="fill-blush-200/75" />
-          <polygon points="0,170 160,82 320,170" class="fill-blush-50" />
-        </svg>
-      </div>
-
-      <!-- Nắp phong bì mở lật theo trục X -->
-      <div
-        class="absolute inset-x-0 top-[22%] h-[50%] origin-top transition-transform duration-500 ease-out"
-        :style="{
-          transform: isFlapOpen ? 'perspective(650px) rotateX(165deg)' : 'perspective(650px) rotateX(0deg)',
-          zIndex: isFlapOpen ? 0 : 10,
-        }"
-      >
-        <svg viewBox="0 0 320 110" class="h-full w-full" aria-hidden="true">
-          <polygon points="0,0 320,0 160,104" class="fill-blush-200 stroke-blush-300" stroke-width="2" />
-        </svg>
-      </div>
-
-      <!-- Con dấu sáp trái tim -->
-      <span
-        class="bg-primary text-primary-foreground absolute top-[47%] left-1/2 z-20 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/80 shadow-sm transition-transform duration-300"
-        :class="isFlapOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'"
-      >
-        <Heart class="size-5 fill-current" />
-      </span>
-    </button>
-
-    <div class="space-y-1.5">
-      <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
-        {{ BIRTHDAY_CONFIG.envelope.title }}
-      </h2>
-      <p class="text-cocoa-700 mx-auto max-w-[34ch] text-xs leading-relaxed sm:text-sm">
-        {{ BIRTHDAY_CONFIG.envelope.subtitle }}
-      </p>
-    </div>
-
-    <Button
-      type="button"
-      class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
-      @click="finishNow"
-    >
-      <MailOpen class="size-4" />
-      {{ BIRTHDAY_CONFIG.envelope.openLabel }}
-    </Button>
-  </section>
-</template>
-</file>
-
-<file path="src/components/WishJar.vue">
-<script setup lang="ts">
-import { Heart, Shuffle, Sparkles } from '@lucide/vue'
-import { computed, ref, shallowRef } from 'vue'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { useScrollReveal } from '@/composables/useScrollReveal'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
-
-const sectionRef = shallowRef<HTMLElement | null>(null)
-const { isVisible } = useScrollReveal(sectionRef)
-
-const cfg = BIRTHDAY_CONFIG.wishJar
-const totalNotes = cfg.notes.length
-
-const currentNote = ref<string | null>(null)
-const drawKey = ref(0)
-const remainingIndices = ref<number[]>([])
-const seenCount = ref(0)
-
-const progressText = computed(() =>
-  seenCount.value > 0 ? `Đã mở ${seenCount.value}/${totalNotes} điều ước` : `${totalNotes} mẩu nhắn đang chờ em`,
-)
-
-function refillPool() {
-  remainingIndices.value = Array.from({ length: totalNotes }, (_, idx) => idx)
-}
-
-function drawWish() {
-  if (!totalNotes) return
-  if (remainingIndices.value.length === 0) {
-    refillPool()
-    seenCount.value = 0
-  }
-
-  const pickPos = Math.floor(Math.random() * remainingIndices.value.length)
-  const [noteIdx] = remainingIndices.value.splice(pickPos, 1)
-  if (noteIdx === undefined) return
-
-  currentNote.value = cfg.notes[noteIdx] ?? null
-  seenCount.value += 1
-  drawKey.value += 1
-}
-</script>
-
-<template>
-  <section
-    ref="sectionRef"
-    class="content-auto reveal-section mx-auto w-full max-w-2xl"
-    :class="{ 'is-visible': isVisible }"
-    aria-label="Lọ điều ước nhỏ"
-  >
-    <Card
-      class="bg-cream-50 border-border flex flex-col items-center gap-4 rounded-[2rem] border px-4 py-6 text-center shadow-sm sm:px-8 sm:py-8"
-    >
-      <Badge
-        variant="secondary"
-        class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium"
-      >
-        <Sparkles class="text-cream-400 size-3.5" />
-        {{ cfg.badge }}
-      </Badge>
-
-      <div class="space-y-1">
-        <h2 class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl">
-          {{ cfg.title }}
-        </h2>
-        <p class="text-cocoa-700 mx-auto max-w-[40ch] text-xs leading-relaxed sm:text-sm">
-          {{ cfg.subtitle }}
-        </p>
-      </div>
-
-      <!-- Minh họa lọ thủy tinh nhỏ chứa giấy gấp điều ước -->
-      <svg viewBox="0 0 120 116" class="h-[88px] w-[92px]" aria-hidden="true">
-        <!-- Nắp lọ -->
-        <rect x="38" y="8" width="44" height="14" rx="5" class="fill-cream-300 stroke-border" stroke-width="2" />
-        <rect x="44" y="22" width="32" height="8" rx="2" class="fill-blush-100 stroke-blush-300" stroke-width="1.5" />
-        <!-- Thân lọ -->
-        <path
-          d="M36 30 H84 Q96 34 96 50 V94 Q96 108 82 108 H38 Q24 108 24 94 V50 Q24 34 36 30 Z"
-          class="fill-blush-50 stroke-blush-300"
-          stroke-width="2"
-        />
-        <!-- Các cuộn giấy điều ước pastel bên trong -->
-        <rect x="36" y="74" width="22" height="12" rx="6" transform="rotate(-16 47 80)" class="fill-cream-200 stroke-cream-300" stroke-width="1.2" />
-        <rect x="60" y="78" width="22" height="12" rx="6" transform="rotate(14 71 84)" class="fill-blush-200 stroke-blush-300" stroke-width="1.2" />
-        <rect x="48" y="60" width="22" height="11" rx="5.5" transform="rotate(-8 59 65)" class="fill-blush-300/80 stroke-white/70" stroke-width="1" />
-        <circle cx="44" cy="48" r="3" class="fill-cream-400" />
-        <circle cx="76" cy="54" r="2.5" class="fill-primary/70" />
-      </svg>
-
-      <!-- Mẩu giấy vừa rút -->
-      <div class="min-h-[82px] w-full max-w-md">
-        <Transition name="scene-switch" mode="out-in">
-          <div
-            v-if="currentNote"
-            :key="drawKey"
-            class="bg-cream-100 border-border flex flex-col items-center gap-1.5 rounded-2xl border px-5 py-4 shadow-xs"
-            role="status"
-          >
-            <Heart class="fill-primary text-primary size-4" />
-            <p class="font-serif text-cocoa-900 text-lg leading-relaxed font-medium italic">
-              “{{ currentNote }}”
-            </p>
-          </div>
-          <div
-            v-else
-            key="empty"
-            class="bg-blush-50/70 border-border text-cocoa-700 flex min-h-[82px] items-center justify-center rounded-2xl border border-dashed px-4 py-3 text-xs"
-          >
-            Bấm nút bên dưới để mở mẩu lời chúc đầu tiên nha ♡
-          </div>
-        </Transition>
-      </div>
-
-      <div class="flex flex-col items-center gap-2">
-        <Button
-          type="button"
-          class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
-          @click="drawWish"
-        >
-          <Shuffle class="size-4" />
-          {{ currentNote ? 'Rút thêm lời chúc khác' : cfg.drawButtonLabel }}
-        </Button>
-        <span class="text-cocoa-700 text-xs tabular-nums">{{ progressText }}</span>
-      </div>
-    </Card>
-  </section>
 </template>
 </file>
 
@@ -2072,483 +1651,125 @@ const slot = computed(() => context?.value.slots[props.index])
 </template>
 </file>
 
-<file path="src/components/BirthdayCake.vue">
+<file path="src/components/EnvelopeReveal.vue">
 <script setup lang="ts">
-import { Cake, Flame, RotateCcw, Sparkles } from '@lucide/vue'
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { toast } from 'vue-sonner'
+import { Heart, MailOpen, Sparkles } from '@lucide/vue'
+import { onBeforeUnmount, ref } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import { useAppPreferences } from '@/composables/useAppPreferences'
-import { useCanvasFx } from '@/composables/useCanvasFx'
-import { useScrollReveal } from '@/composables/useScrollReveal'
 import { BIRTHDAY_CONFIG } from '@/config/birthday'
 
+const emit = defineEmits<{
+  (event: 'opened'): void
+}>()
+
 const { canAnimate } = useAppPreferences()
-const canvasFx = useCanvasFx()
 
-const sectionRef = shallowRef<HTMLElement | null>(null)
-const { isVisible } = useScrollReveal(sectionRef)
+const isFlapOpen = ref(false)
+let doneTimer: number | undefined
 
-const cfg = BIRTHDAY_CONFIG.cake
-const candlesLit = ref<boolean[]>(Array.from({ length: cfg.candleCount }, () => true))
-const showSmoke = ref(false)
-const isInViewport = ref(false)
+function openEnvelope() {
+  if (isFlapOpen.value) return
+  isFlapOpen.value = true
 
-let visibilityObserver: IntersectionObserver | null = null
-let smokeTimer: number | undefined
-
-const allExtinguished = computed(() => candlesLit.value.every((lit) => !lit))
-const litCount = computed(() => candlesLit.value.filter(Boolean).length)
-const shouldFlicker = computed(() => canAnimate.value && isInViewport.value)
-
-function onAllBlown() {
-  showSmoke.value = true
-  window.clearTimeout(smokeTimer)
-  smokeTimer = window.setTimeout(() => {
-    showSmoke.value = false
-  }, 1300)
-  canvasFx.burstConfetti(0.5, 0.52)
-  toast.success(cfg.wishUnlockedTitle, {
-    description: 'Mọi điều tốt đẹp nhất sẽ đến với em nha ♡',
-    duration: 3200,
-  })
-}
-
-function extinguishCandle(index: number) {
-  if (!candlesLit.value[index]) return
-  const next = [...candlesLit.value]
-  next[index] = false
-  candlesLit.value = next
-  if (next.every((lit) => !lit)) {
-    onAllBlown()
+  if (!canAnimate.value) {
+    emit('opened')
+    return
   }
-}
 
-function blowAllCandles() {
-  if (allExtinguished.value) return
-  candlesLit.value = candlesLit.value.map(() => false)
-  onAllBlown()
+  doneTimer = window.setTimeout(() => {
+    emit('opened')
+  }, 750)
 }
-
-function relightCandles() {
-  window.clearTimeout(smokeTimer)
-  showSmoke.value = false
-  candlesLit.value = candlesLit.value.map(() => true)
-}
-
-onMounted(() => {
-  if (sectionRef.value && typeof IntersectionObserver !== 'undefined') {
-    visibilityObserver = new IntersectionObserver(
-      (entries) => {
-        isInViewport.value = entries.some((entry) => entry.isIntersecting)
-      },
-      { threshold: 0.08 },
-    )
-    visibilityObserver.observe(sectionRef.value)
-  } else {
-    isInViewport.value = true
-  }
-})
 
 onBeforeUnmount(() => {
-  window.clearTimeout(smokeTimer)
-  visibilityObserver?.disconnect()
-  visibilityObserver = null
+  window.clearTimeout(doneTimer)
 })
 </script>
 
 <template>
   <section
-    ref="sectionRef"
-    class="content-auto reveal-section mx-auto w-full max-w-2xl"
-    :class="{ 'is-visible': isVisible }"
-    aria-label="Thổi nến ước nguyện sinh nhật"
+    class="relative z-10 flex min-h-dvh w-full flex-col items-center justify-center gap-6 px-4 py-10 text-center"
+    aria-label="Đang mở thư chúc mừng sinh nhật"
   >
-    <Card
-      class="bg-cream-50 border-border flex flex-col items-center gap-4 rounded-[2rem] border px-4 py-6 text-center shadow-sm sm:px-8 sm:py-8"
+    <Badge
+      variant="secondary"
+      class="bg-cream-50 border-border text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium"
     >
-      <Badge
-        variant="secondary"
-        class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium"
-      >
-        <Cake class="text-primary size-3.5" />
-        {{ cfg.badge }}
-      </Badge>
+      <Sparkles class="text-cream-400 size-3.5" />
+      {{ BIRTHDAY_CONFIG.envelope.badge }}
+    </Badge>
 
-      <div class="space-y-1">
-        <h2 class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl">
-          {{ cfg.title }}
-        </h2>
-        <p class="text-cocoa-700 mx-auto max-w-[38ch] text-xs leading-relaxed sm:text-sm">
-          {{ cfg.instruction }}
+    <!-- Phong bì pastel SVG/CSS siêu nhẹ (chỉ transform + opacity) -->
+    <button
+      type="button"
+      class="group relative h-[190px] w-[280px] cursor-pointer touch-manipulation focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none sm:h-[220px] sm:w-[330px]"
+      :aria-label="BIRTHDAY_CONFIG.envelope.openLabel"
+      :disabled="isFlapOpen"
+      @click="openEnvelope"
+    >
+      <!-- Tờ thư bên trong nhô lên -->
+      <div
+        class="bg-cream-50 border-blush-200 absolute inset-x-4 top-4 bottom-6 flex flex-col items-center justify-center gap-1.5 rounded-2xl border px-4 shadow-sm"
+        :class="isFlapOpen ? 'envelope-letter-open' : 'translate-y-6 opacity-80'"
+      >
+        <Heart class="fill-primary text-primary size-5" />
+        <p class="font-display text-cocoa-900 text-2xl font-bold sm:text-3xl">
+          {{ BIRTHDAY_CONFIG.hero.title }}
         </p>
       </div>
 
-      <!-- Bánh sinh nhật tối giản + nến cắm trực tiếp lên lớp kem -->
-      <div class="relative flex flex-col items-center pt-3 pb-1 select-none">
-        <!-- Hàng 5 ngọn nến -->
-        <div class="relative z-10 -mb-3.5 flex items-end justify-center gap-1.5 sm:-mb-4 sm:gap-2.5">
-          <button
-            v-for="(lit, idx) in candlesLit"
-            :key="idx"
-            type="button"
-            class="group relative flex min-h-11 w-8 cursor-pointer touch-manipulation flex-col items-center pt-7 pb-0 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none sm:w-9"
-            :aria-label="lit ? `Thổi tắt ngọn nến thứ ${idx + 1}` : `Ngọn nến thứ ${idx + 1} đã tắt`"
-            :disabled="!lit"
-            @click="extinguishCandle(idx)"
-          >
-            <!-- Ngọn lửa -->
-            <span
-              v-if="lit"
-              class="candle-flame absolute top-0 flex flex-col items-center"
-              :class="{ 'is-active': shouldFlicker }"
-              :style="{ animationDelay: `${idx * 0.17}s` }"
-            >
-              <span
-                class="block h-5 w-3.5 rounded-[50%_50%_50%_50%/68%_68%_32%_32%] bg-gradient-to-t from-amber-500 via-amber-300 to-yellow-100"
-              />
-            </span>
-
-            <!-- Làn khói mờ nhẹ sau khi tắt -->
-            <span
-              v-else-if="showSmoke"
-              class="candle-smoke bg-cocoa-700/35 pointer-events-none absolute top-2 h-3.5 w-2 rounded-full"
-              :style="{ '--smoke-x': idx % 2 === 0 ? '-6px' : '7px' }"
-            />
-
-            <!-- Bấc nến -->
-            <span class="bg-cocoa-900 block h-2 w-[2px] rounded-t-full" />
-
-            <!-- Thân nến (chân bo tròn cắm gọn lên mặt kem) -->
-            <span
-              class="border-white/70 block h-10 w-3 rounded-t-sm rounded-b-[4px] border-x border-b sm:h-11 sm:w-3.5"
-              :class="idx % 2 === 0 ? 'bg-blush-300' : 'bg-cream-300'"
-            />
-          </button>
-        </div>
-
-        <!-- Chiếc bánh kem pastel SVG gọn nhẹ (cắt khoảng trống phía trên để nến cắm sát kem) -->
-        <svg
-          viewBox="0 30 240 82"
-          class="h-[76px] w-[224px] sm:h-[88px] sm:w-[256px]"
-          aria-hidden="true"
-        >
-          <!-- Đĩa bánh -->
-          <ellipse cx="120" cy="99" rx="108" ry="10" class="fill-blush-100 stroke-blush-200" stroke-width="2" />
-          <!-- Tầng bánh dưới -->
-          <rect x="28" y="48" width="184" height="50" rx="14" class="fill-blush-200 stroke-white/80" stroke-width="2" />
-          <!-- Lớp kem chảy -->
-          <path
-            d="M28 54 Q46 72 62 56 Q80 74 98 56 Q120 76 142 56 Q160 74 178 56 Q194 72 212 54 L212 44 Q212 34 200 34 L40 34 Q28 34 28 44 Z"
-            class="fill-cream-100"
-          />
-          <!-- Điểm trang trí nhỏ trên thân bánh -->
-          <circle cx="64" cy="79" r="3.5" class="fill-cream-300" />
-          <circle cx="100" cy="83" r="3.5" class="fill-primary/70" />
-          <circle cx="140" cy="83" r="3.5" class="fill-cream-300" />
-          <circle cx="176" cy="79" r="3.5" class="fill-primary/70" />
+      <!-- Thân phong bì -->
+      <div
+        class="bg-blush-100 border-blush-300 absolute inset-x-0 bottom-0 h-[78%] overflow-hidden rounded-2xl border shadow-md"
+      >
+        <svg viewBox="0 0 320 170" class="h-full w-full" aria-hidden="true">
+          <polygon points="0,0 160,96 0,170" class="fill-blush-200/75" />
+          <polygon points="320,0 160,96 320,170" class="fill-blush-200/75" />
+          <polygon points="0,170 160,82 320,170" class="fill-blush-50" />
         </svg>
       </div>
 
-      <!-- Lời chúc đặc biệt hiện ra khi tắt hết nến -->
-      <Transition name="scene-switch">
-        <div
-          v-if="allExtinguished"
-          class="bg-blush-50 border-border max-w-[44ch] space-y-1.5 rounded-2xl border px-4 py-3.5"
-          role="status"
-        >
-          <p class="text-cocoa-900 flex items-center justify-center gap-1.5 text-sm font-semibold">
-            <Sparkles class="text-cream-400 size-4" />
-            {{ cfg.wishUnlockedTitle }}
-          </p>
-          <p class="text-cocoa-700 text-xs leading-relaxed sm:text-[13px]">
-            {{ cfg.wishUnlockedText }}
-          </p>
-        </div>
-      </Transition>
-
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
-        <Button
-          v-if="!allExtinguished"
-          type="button"
-          class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
-          @click="blowAllCandles"
-        >
-          <Flame class="size-4" />
-          {{ cfg.blowButtonLabel }}
-          <span class="opacity-85">({{ litCount }})</span>
-        </Button>
-
-        <Button
-          v-else
-          type="button"
-          variant="outline"
-          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
-          @click="relightCandles"
-        >
-          <RotateCcw class="text-primary size-4" />
-          {{ cfg.relightButtonLabel }}
-        </Button>
+      <!-- Nắp phong bì mở lật theo trục X -->
+      <div
+        class="absolute inset-x-0 top-[22%] h-[50%] origin-top transition-transform duration-500 ease-out"
+        :style="{
+          transform: isFlapOpen ? 'perspective(650px) rotateX(165deg)' : 'perspective(650px) rotateX(0deg)',
+          zIndex: isFlapOpen ? 0 : 10,
+        }"
+      >
+        <svg viewBox="0 0 320 110" class="h-full w-full" aria-hidden="true">
+          <polygon points="0,0 320,0 160,104" class="fill-blush-200 stroke-blush-300" stroke-width="2" />
+        </svg>
       </div>
-    </Card>
-  </section>
-</template>
-</file>
 
-<file path="src/components/BirthdayFooter.vue">
-<script setup lang="ts">
-import { ArrowUp, Cake, Heart, LockKeyholeOpen, Sparkles } from '@lucide/vue'
-import { computed, ref, watch } from 'vue'
-import { toast } from 'vue-sonner'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { useCanvasFx } from '@/composables/useCanvasFx'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
-
-const props = defineProps<{
-  wishCompleted: boolean
-}>()
-
-const canvasFx = useCanvasFx()
-const cfg = BIRTHDAY_CONFIG.secretPostscript
-
-const tapCount = ref(0)
-const hasNotified = ref(false)
-
-const isUnlocked = computed(
-  () => props.wishCompleted || tapCount.value >= cfg.unlockTaps,
-)
-
-function notifySecretUnlocked() {
-  if (hasNotified.value) return
-  hasNotified.value = true
-  canvasFx.burstConfetti(0.5, 0.72)
-  toast.success('Đã mở khóa Tái bút bí mật ♡', {
-    description: 'Cuộn xuống một chút để đọc đoạn P.S. nhé!',
-    duration: 3200,
-  })
-}
-
-watch(isUnlocked, (unlocked) => {
-  if (unlocked) notifySecretUnlocked()
-})
-
-function handleSecretTap(event: MouseEvent) {
-  canvasFx.sparkleAt(event.clientX, event.clientY)
-  if (!isUnlocked.value) {
-    tapCount.value += 1
-  }
-}
-
-function scrollToTop() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({
-    top: 0,
-    behavior: reduced ? 'auto' : 'smooth',
-  })
-}
-</script>
-
-<template>
-  <footer class="flex flex-col items-center gap-4 pt-2 text-center">
-    <!-- Biểu tượng bánh kem / trái tim ẩn Easter Egg -->
-    <button
-      type="button"
-      class="bg-cream-50 border-border hover:bg-blush-50 active:bg-blush-100 relative flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border shadow-xs transition-transform duration-150 active:scale-90 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none"
-      :aria-label="
-        isUnlocked
-          ? 'Tái bút bí mật đã mở'
-          : `Chạm để mở bí mật (${tapCount}/${cfg.unlockTaps})`
-      "
-      @click="handleSecretTap"
-    >
-      <Heart v-if="isUnlocked" class="fill-primary text-primary size-5" />
-      <Cake v-else class="text-primary size-5" />
+      <!-- Con dấu sáp trái tim -->
+      <span
+        class="bg-primary text-primary-foreground absolute top-[47%] left-1/2 z-20 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/80 shadow-sm transition-transform duration-300"
+        :class="isFlapOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'"
+      >
+        <Heart class="size-5 fill-current" />
+      </span>
     </button>
 
-    <p v-if="!isUnlocked" class="text-cocoa-700/85 max-w-[36ch] text-xs leading-relaxed">
-      {{ cfg.triggerHint }}
-      <span v-if="tapCount > 0" class="text-primary font-semibold tabular-nums">
-        ({{ tapCount }}/{{ cfg.unlockTaps }})
-      </span>
-    </p>
-
-    <!-- Đoạn Tái bút (P.S.) bí mật -->
-    <Transition name="scene-switch">
-      <Card
-        v-if="isUnlocked"
-        class="bg-cream-50 border-blush-300/70 mx-auto w-full max-w-xl gap-3 rounded-[2rem] border px-5 py-6 text-center shadow-sm sm:px-8"
-        role="region"
-        aria-label="Tái bút bí mật"
-      >
-        <div class="flex flex-col items-center gap-2">
-          <Badge
-            variant="secondary"
-            class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium"
-          >
-            <LockKeyholeOpen class="text-primary size-3.5" />
-            {{ cfg.badge }}
-          </Badge>
-          <h3 class="font-display text-cocoa-900 flex items-center gap-1.5 text-3xl font-bold">
-            <Sparkles class="text-cream-400 size-4" />
-            {{ cfg.title }}
-          </h3>
-        </div>
-
-        <div class="space-y-3">
-          <p
-            v-for="(paragraph, idx) in cfg.paragraphs"
-            :key="idx"
-            class="font-serif text-cocoa-900 text-lg leading-relaxed"
-          >
-            {{ paragraph }}
-          </p>
-        </div>
-      </Card>
-    </Transition>
-
-    <div class="text-cocoa-700/85 flex items-center gap-2 pt-2 text-xs">
-      <span>Làm bằng cả tấm lòng dành riêng cho {{ BIRTHDAY_CONFIG.recipientName }}</span>
+    <div class="space-y-1.5">
+      <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
+        {{ BIRTHDAY_CONFIG.envelope.title }}
+      </h2>
     </div>
-
-    <p class="font-display text-cocoa-900/80 text-xl">
-      {{ BIRTHDAY_CONFIG.specialDate }}
-    </p>
 
     <Button
       type="button"
-      variant="outline"
-      class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
-      @click="scrollToTop"
+      class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
+      :disabled="isFlapOpen"
+      @click="openEnvelope"
     >
-      <ArrowUp class="text-primary size-4" />
-      Trở lại đầu trang
+      <MailOpen class="size-4" />
+      {{ BIRTHDAY_CONFIG.envelope.openLabel }}
     </Button>
-  </footer>
+  </section>
 </template>
-</file>
-
-<file path="src/composables/useAppPreferences.ts">
-import { computed, ref } from 'vue'
-
-const STORAGE_KEYS = {
-  candlelight: 'birthday:candlelight',
-  effects: 'birthday:effects',
-} as const
-
-function readStoredBoolean(key: string): boolean | null {
-  try {
-    const raw = window.localStorage.getItem(key)
-    if (raw === '1') return true
-    if (raw === '0') return false
-    return null
-  } catch {
-    return null
-  }
-}
-
-function writeStoredBoolean(key: string, value: boolean) {
-  try {
-    window.localStorage.setItem(key, value ? '1' : '0')
-  } catch {
-    // Bỏ qua lỗi quota / chế độ riêng tư
-  }
-}
-
-// Singleton reactive state dùng chung giữa toàn bộ component
-const isCandlelight = ref(false)
-const effectsEnabled = ref(true)
-const prefersReducedMotion = ref(false)
-const isPageVisible = ref(true)
-
-const canAnimate = computed(
-  () => effectsEnabled.value && !prefersReducedMotion.value && isPageVisible.value,
-)
-
-let initialized = false
-let mountCount = 0
-let motionQuery: MediaQueryList | null = null
-
-function syncThemeDom() {
-  if (typeof document === 'undefined') return
-  const root = document.documentElement
-  root.classList.toggle('candlelight', isCandlelight.value)
-  const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) {
-    meta.setAttribute('content', isCandlelight.value ? '#1E161A' : '#FFE5EC')
-  }
-}
-
-function handleMotionChange(event: MediaQueryListEvent) {
-  prefersReducedMotion.value = event.matches
-}
-
-function handleVisibilityChange() {
-  isPageVisible.value = document.visibilityState === 'visible'
-}
-
-export function initAppPreferences() {
-  mountCount += 1
-  if (initialized || typeof window === 'undefined') {
-    syncThemeDom()
-    return cleanupAppPreferences
-  }
-  initialized = true
-
-  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-  prefersReducedMotion.value = motionQuery.matches
-  isPageVisible.value = document.visibilityState === 'visible'
-
-  const storedCandle = readStoredBoolean(STORAGE_KEYS.candlelight)
-  const storedEffects = readStoredBoolean(STORAGE_KEYS.effects)
-
-  isCandlelight.value = storedCandle ?? false
-  effectsEnabled.value = storedEffects ?? !prefersReducedMotion.value
-
-  syncThemeDom()
-  motionQuery.addEventListener('change', handleMotionChange)
-  document.addEventListener('visibilitychange', handleVisibilityChange)
-
-  return cleanupAppPreferences
-}
-
-export function cleanupAppPreferences() {
-  mountCount = Math.max(0, mountCount - 1)
-  if (mountCount > 0 || !initialized) return
-
-  motionQuery?.removeEventListener('change', handleMotionChange)
-  motionQuery = null
-  document.removeEventListener('visibilitychange', handleVisibilityChange)
-  initialized = false
-}
-
-function toggleCandlelight() {
-  isCandlelight.value = !isCandlelight.value
-  writeStoredBoolean(STORAGE_KEYS.candlelight, isCandlelight.value)
-  syncThemeDom()
-}
-
-function toggleEffects() {
-  effectsEnabled.value = !effectsEnabled.value
-  writeStoredBoolean(STORAGE_KEYS.effects, effectsEnabled.value)
-}
-
-export function useAppPreferences() {
-  return {
-    isCandlelight,
-    effectsEnabled,
-    prefersReducedMotion,
-    isPageVisible,
-    canAnimate,
-    toggleCandlelight,
-    toggleEffects,
-    initAppPreferences,
-    cleanupAppPreferences,
-  }
-}
 </file>
 
 <file path="src/composables/useCanvasFx.ts">
@@ -2962,33 +2183,6 @@ Bạn là Senior Frontend Developer và UI/UX Designer giàu kinh nghiệm. Hãy
 Ưu tiên hàng đầu: trang phải đẹp và giàu cảm xúc, nhưng quan trọng nhất là **mượt, nhẹ, ổn định** và dùng tốt trên cả điện thoại yếu lẫn laptop/PC.
 </file>
 
-<file path="index.html">
-<!doctype html>
-<html lang="vi">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/webp" href="/HPBD.webp" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFE5EC" />
-  <title>Chúc Mừng Sinh Nhật Em Thơ</title>
-
-  <!-- Google Fonts hỗ trợ đầy đủ dấu tiếng Việt (subset=vietnamese) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap&subset=vietnamese"
-    rel="stylesheet" />
-</head>
-
-<body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.ts"></script>
-</body>
-
-</html>
-</file>
-
 <file path="vite.config.ts">
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
@@ -3003,6 +2197,155 @@ export default defineConfig({
     },
   },
 })
+</file>
+
+<file path="src/components/BirthdayCountdown.vue">
+<script setup lang="ts">
+import { CalendarHeart, Sparkles } from '@lucide/vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
+import { useAppPreferences } from '@/composables/useAppPreferences'
+import { useScrollReveal } from '@/composables/useScrollReveal'
+import { BIRTHDAY_CONFIG } from '@/config/birthday'
+
+const { isPageVisible } = useAppPreferences()
+
+const sectionRef = shallowRef<HTMLElement | null>(null)
+const { isVisible } = useScrollReveal(sectionRef)
+
+const nowMs = ref(Date.now())
+let intervalId: number | undefined
+let visibilityObserver: IntersectionObserver | null = null
+let isInViewport = false
+
+const cfg = BIRTHDAY_CONFIG.countdown
+
+const stats = computed(() => {
+  const now = new Date(nowMs.value)
+  const isToday =
+    now.getMonth() + 1 === cfg.birthMonth && now.getDate() === cfg.birthDay
+
+  let nextYear = now.getFullYear()
+  let nextBirthday = new Date(nextYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0)
+  if (nextBirthday.getTime() <= now.getTime() && !isToday) {
+    nextYear += 1
+    nextBirthday = new Date(nextYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0)
+  }
+
+  const diffMs = Math.max(0, nextBirthday.getTime() - now.getTime())
+  const totalSec = Math.floor(diffMs / 1000)
+  const days = Math.floor(totalSec / 86400)
+  const hours = Math.floor((totalSec % 86400) / 3600)
+  const minutes = Math.floor((totalSec % 3600) / 60)
+  const seconds = totalSec % 60
+
+  const birthDate = new Date(cfg.birthYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0)
+  const daysAlive = Math.max(0, Math.floor((now.getTime() - birthDate.getTime()) / 86400000))
+
+  return {
+    isToday,
+    days,
+    hours: String(hours).padStart(2, '0'),
+    minutes: String(minutes).padStart(2, '0'),
+    seconds: String(seconds).padStart(2, '0'),
+    daysAlive: daysAlive.toLocaleString('vi-VN'),
+  }
+})
+
+function stopTimer() {
+  if (intervalId !== undefined) {
+    window.clearInterval(intervalId)
+    intervalId = undefined
+  }
+}
+
+function startTimer() {
+  if (intervalId !== undefined || !isPageVisible.value || !isInViewport || stats.value.isToday) {
+    return
+  }
+  nowMs.value = Date.now()
+  intervalId = window.setInterval(() => {
+    nowMs.value = Date.now()
+  }, 1000)
+}
+
+watch(isPageVisible, (visible) => {
+  if (visible) startTimer()
+  else stopTimer()
+})
+
+onMounted(() => {
+  if (sectionRef.value && typeof IntersectionObserver !== 'undefined') {
+    visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isInViewport = entries.some((entry) => entry.isIntersecting)
+        if (isInViewport) startTimer()
+        else stopTimer()
+      },
+      { threshold: 0.05 },
+    )
+    visibilityObserver.observe(sectionRef.value)
+  } else {
+    isInViewport = true
+    startTimer()
+  }
+})
+
+onBeforeUnmount(() => {
+  stopTimer()
+  visibilityObserver?.disconnect()
+  visibilityObserver = null
+})
+</script>
+
+<template>
+  <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-2xl"
+    :class="{ 'is-visible': isVisible }" aria-label="Đếm ngược sinh nhật">
+    <Card
+      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[270px] sm:px-8 sm:py-8">
+      <Badge variant="secondary"
+        class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
+        <CalendarHeart class="text-primary size-3.5" />
+        {{ stats.isToday ? 'Ngày đặc biệt nhất năm' : cfg.upcomingLabel }}
+      </Badge>
+
+      <template v-if="stats.isToday">
+        <div class="space-y-1.5">
+          <h2 class="font-display text-cocoa-900 text-3xl font-bold sm:text-4xl">
+            {{ cfg.todayTitle }}
+          </h2>
+          <p class="text-cocoa-700 mx-auto max-w-[40ch] text-sm leading-relaxed">
+            {{ cfg.todaySubtitle }}
+          </p>
+        </div>
+      </template>
+
+      <template v-else>
+        <div class="grid w-full max-w-md grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off">
+          <div v-for="unit in [
+            { label: 'Ngày', value: stats.days },
+            { label: 'Giờ', value: stats.hours },
+            { label: 'Phút', value: stats.minutes },
+            { label: 'Giây', value: stats.seconds },
+          ]" :key="unit.label"
+            class="bg-blush-50 border-border flex flex-col items-center justify-center rounded-2xl border py-3">
+            <span class="font-sans text-cocoa-900 text-xl font-bold tabular-nums sm:text-2xl">
+              {{ unit.value }}
+            </span>
+            <span class="text-cocoa-700 text-[11px] font-medium">
+              {{ unit.label }}
+            </span>
+          </div>
+        </div>
+      </template>
+      <p class="text-cocoa-700 flex flex-wrap items-center justify-center gap-1.5 text-xs">
+        <span>{{ cfg.milestoneLabel }}</span>
+        <strong class="text-cocoa-900 font-semibold tabular-nums">{{ stats.daysAlive }} ngày</strong>
+      </p>
+    </Card>
+  </section>
+</template>
 </file>
 
 <file path="src/components/HelloWorld.vue">
@@ -3101,6 +2444,435 @@ const SOCIAL_LINKS = [
 
   <div class="ticks" />
   <section id="spacer" />
+</template>
+</file>
+
+<file path="src/composables/useAppPreferences.ts">
+import { computed, ref } from 'vue'
+
+const STORAGE_KEYS = {
+  effects: 'birthday:effects',
+} as const
+
+function readStoredBoolean(key: string): boolean | null {
+  try {
+    const raw = window.localStorage.getItem(key)
+    if (raw === '1') return true
+    if (raw === '0') return false
+    return null
+  } catch {
+    return null
+  }
+}
+
+function writeStoredBoolean(key: string, value: boolean) {
+  try {
+    window.localStorage.setItem(key, value ? '1' : '0')
+  } catch {
+    // Bỏ qua lỗi quota / chế độ riêng tư
+  }
+}
+
+// Singleton reactive state dùng chung giữa toàn bộ component
+const effectsEnabled = ref(true)
+const prefersReducedMotion = ref(false)
+const isPageVisible = ref(true)
+
+const canAnimate = computed(
+  () => effectsEnabled.value && !prefersReducedMotion.value && isPageVisible.value,
+)
+
+let initialized = false
+let mountCount = 0
+let motionQuery: MediaQueryList | null = null
+
+function handleMotionChange(event: MediaQueryListEvent) {
+  prefersReducedMotion.value = event.matches
+}
+
+function handleVisibilityChange() {
+  isPageVisible.value = document.visibilityState === 'visible'
+}
+
+export function initAppPreferences() {
+  mountCount += 1
+  if (initialized || typeof window === 'undefined') {
+    return cleanupAppPreferences
+  }
+  initialized = true
+
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  prefersReducedMotion.value = motionQuery.matches
+  isPageVisible.value = document.visibilityState === 'visible'
+
+  const storedEffects = readStoredBoolean(STORAGE_KEYS.effects)
+  effectsEnabled.value = storedEffects ?? !prefersReducedMotion.value
+
+  motionQuery.addEventListener('change', handleMotionChange)
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+
+  return cleanupAppPreferences
+}
+
+export function cleanupAppPreferences() {
+  mountCount = Math.max(0, mountCount - 1)
+  if (mountCount > 0 || !initialized) return
+
+  motionQuery?.removeEventListener('change', handleMotionChange)
+  motionQuery = null
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
+  initialized = false
+}
+
+function toggleEffects() {
+  effectsEnabled.value = !effectsEnabled.value
+  writeStoredBoolean(STORAGE_KEYS.effects, effectsEnabled.value)
+}
+
+export function useAppPreferences() {
+  return {
+    effectsEnabled,
+    prefersReducedMotion,
+    isPageVisible,
+    canAnimate,
+    toggleEffects,
+    initAppPreferences,
+    cleanupAppPreferences,
+  }
+}
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/webp" href="/HPBD.webp" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D1519" />
+  <title>Chúc Mừng Sinh Nhật Em Thơ</title>
+
+  <!-- Google Fonts hỗ trợ đầy đủ dấu tiếng Việt (subset=vietnamese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap&subset=vietnamese"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
+</file>
+
+<file path="src/components/BirthdayCake.vue">
+<script setup lang="ts">
+import { Cake, Flame, RotateCcw, Sparkles } from '@lucide/vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { toast } from 'vue-sonner'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { useAppPreferences } from '@/composables/useAppPreferences'
+import { useCanvasFx } from '@/composables/useCanvasFx'
+import { useScrollReveal } from '@/composables/useScrollReveal'
+import { BIRTHDAY_CONFIG } from '@/config/birthday'
+
+const { canAnimate } = useAppPreferences()
+const canvasFx = useCanvasFx()
+
+const sectionRef = shallowRef<HTMLElement | null>(null)
+const { isVisible } = useScrollReveal(sectionRef)
+
+const cfg = BIRTHDAY_CONFIG.cake
+const candlesLit = ref<boolean[]>(Array.from({ length: cfg.candleCount }, () => true))
+const showSmoke = ref(false)
+const isInViewport = ref(false)
+
+let visibilityObserver: IntersectionObserver | null = null
+let smokeTimer: number | undefined
+
+const allExtinguished = computed(() => candlesLit.value.every((lit) => !lit))
+const litCount = computed(() => candlesLit.value.filter(Boolean).length)
+const shouldFlicker = computed(() => canAnimate.value && isInViewport.value)
+
+function onAllBlown() {
+  showSmoke.value = true
+  window.clearTimeout(smokeTimer)
+  smokeTimer = window.setTimeout(() => {
+    showSmoke.value = false
+  }, 1300)
+  canvasFx.burstConfetti(0.5, 0.52)
+  toast.success(cfg.wishUnlockedTitle, {
+    description: 'Mọi điều tốt đẹp nhất sẽ đến với em nha ♡',
+    duration: 3200,
+  })
+}
+
+function extinguishCandle(index: number) {
+  if (!candlesLit.value[index]) return
+  const next = [...candlesLit.value]
+  next[index] = false
+  candlesLit.value = next
+  if (next.every((lit) => !lit)) {
+    onAllBlown()
+  }
+}
+
+function blowAllCandles() {
+  if (allExtinguished.value) return
+  candlesLit.value = candlesLit.value.map(() => false)
+  onAllBlown()
+}
+
+function relightCandles() {
+  window.clearTimeout(smokeTimer)
+  showSmoke.value = false
+  candlesLit.value = candlesLit.value.map(() => true)
+}
+
+onMounted(() => {
+  if (sectionRef.value && typeof IntersectionObserver !== 'undefined') {
+    visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isInViewport.value = entries.some((entry) => entry.isIntersecting)
+      },
+      { threshold: 0.08 },
+    )
+    visibilityObserver.observe(sectionRef.value)
+  } else {
+    isInViewport.value = true
+  }
+})
+
+onBeforeUnmount(() => {
+  window.clearTimeout(smokeTimer)
+  visibilityObserver?.disconnect()
+  visibilityObserver = null
+})
+</script>
+
+<template>
+  <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-2xl"
+    :class="{ 'is-visible': isVisible }" aria-label="Thổi nến ước nguyện sinh nhật">
+    <Card
+      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-3.5 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8">
+      <Badge variant="secondary"
+        class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
+        <Cake class="text-primary size-3.5" />
+        {{ cfg.badge }}
+      </Badge>
+
+      <div class="space-y-1">
+        <h2 class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl">
+          {{ cfg.title }}
+        </h2>
+        <p class="text-cocoa-700 mx-auto max-w-[38ch] text-xs leading-relaxed sm:text-sm">
+          {{ cfg.instruction }}
+        </p>
+      </div>
+
+      <!-- Bánh sinh nhật tối giản + nến cắm trực tiếp lên lớp kem -->
+      <div class="relative flex flex-col items-center pt-2 pb-0.5 select-none">
+        <!-- Hàng 5 ngọn nến -->
+        <div class="relative z-10 -mb-3.5 flex items-end justify-center gap-1.5 sm:-mb-4 sm:gap-2.5">
+          <button v-for="(lit, idx) in candlesLit" :key="idx" type="button"
+            class="group relative flex min-h-11 w-8 cursor-pointer touch-manipulation flex-col items-center pt-7 pb-0 focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none sm:w-9"
+            :aria-label="lit ? `Thổi tắt ngọn nến thứ ${idx + 1}` : `Ngọn nến thứ ${idx + 1} đã tắt`" :disabled="!lit"
+            @click="extinguishCandle(idx)">
+            <!-- Ngọn lửa -->
+            <span v-if="lit" class="candle-flame absolute top-0 flex flex-col items-center"
+              :class="{ 'is-active': shouldFlicker }" :style="{ animationDelay: `${idx * 0.17}s` }">
+              <span
+                class="block h-5 w-3.5 rounded-[50%_50%_50%_50%/68%_68%_32%_32%] bg-gradient-to-t from-amber-500 via-amber-300 to-yellow-100" />
+            </span>
+
+            <!-- Làn khói mờ nhẹ sau khi tắt -->
+            <span v-else-if="showSmoke"
+              class="candle-smoke bg-cocoa-700/35 pointer-events-none absolute top-2 h-3.5 w-2 rounded-full"
+              :style="{ '--smoke-x': idx % 2 === 0 ? '-6px' : '7px' }" />
+
+            <!-- Bấc nến -->
+            <span class="bg-cocoa-900 block h-2 w-[2px] rounded-t-full" />
+
+            <!-- Thân nến (chân bo tròn cắm gọn lên mặt kem) -->
+            <span class="border-white/70 block h-10 w-3 rounded-t-sm rounded-b-[4px] border-x border-b sm:h-11 sm:w-3.5"
+              :class="idx % 2 === 0 ? 'bg-blush-300' : 'bg-cream-300'" />
+          </button>
+        </div>
+
+        <!-- Chiếc bánh kem pastel SVG gọn nhẹ (cắt khoảng trống phía trên để nến cắm sát kem) -->
+        <svg viewBox="0 30 240 82" class="h-[76px] w-[224px] sm:h-[88px] sm:w-[256px]" aria-hidden="true">
+          <!-- Đĩa bánh -->
+          <ellipse cx="120" cy="99" rx="108" ry="10" class="fill-blush-100 stroke-blush-200" stroke-width="2" />
+          <!-- Tầng bánh dưới -->
+          <rect x="28" y="48" width="184" height="50" rx="14" class="fill-blush-200 stroke-white/80" stroke-width="2" />
+          <!-- Lớp kem chảy -->
+          <path
+            d="M28 54 Q46 72 62 56 Q80 74 98 56 Q120 76 142 56 Q160 74 178 56 Q194 72 212 54 L212 44 Q212 34 200 34 L40 34 Q28 34 28 44 Z"
+            class="fill-cream-100" />
+          <!-- Điểm trang trí nhỏ trên thân bánh -->
+          <circle cx="64" cy="79" r="3.5" class="fill-cream-300" />
+          <circle cx="100" cy="83" r="3.5" class="fill-primary/70" />
+          <circle cx="140" cy="83" r="3.5" class="fill-cream-300" />
+          <circle cx="176" cy="79" r="3.5" class="fill-primary/70" />
+        </svg>
+      </div>
+
+      <!-- Lời chúc đặc biệt hiện ra khi tắt hết nến -->
+      <Transition name="scene-switch">
+        <div v-if="allExtinguished"
+          class="bg-blush-50 border-border max-w-[44ch] space-y-1.5 rounded-2xl border px-4 py-3.5" role="status">
+          <p class="text-cocoa-900 flex items-center justify-center gap-1.5 text-sm font-semibold">
+            {{ cfg.wishUnlockedTitle }}
+          </p>
+          <p class="text-cocoa-700 text-xs leading-relaxed sm:text-[13px]">
+            {{ cfg.wishUnlockedText }}
+          </p>
+        </div>
+      </Transition>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <Button v-if="!allExtinguished" type="button"
+          class="bg-primary text-primary-foreground hover:bg-primary/90 min-h-11 touch-manipulation rounded-full px-6 shadow-sm active:scale-95"
+          @click="blowAllCandles">
+          <Flame class="size-4" />
+          {{ cfg.blowButtonLabel }}
+          <span class="opacity-85">({{ litCount }})</span>
+        </Button>
+
+        <Button v-else type="button" variant="outline"
+          class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
+          @click="relightCandles">
+          <RotateCcw class="text-primary size-4" />
+          {{ cfg.relightButtonLabel }}
+        </Button>
+      </div>
+    </Card>
+  </section>
+</template>
+</file>
+
+<file path="src/components/BirthdayFooter.vue">
+<script setup lang="ts">
+import { ArrowUp, Cake, Heart, LockKeyholeOpen, Sparkles } from '@lucide/vue'
+import { computed, ref, watch } from 'vue'
+import { toast } from 'vue-sonner'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { useCanvasFx } from '@/composables/useCanvasFx'
+import { BIRTHDAY_CONFIG } from '@/config/birthday'
+
+const props = defineProps<{
+  wishCompleted: boolean
+}>()
+
+const canvasFx = useCanvasFx()
+const cfg = BIRTHDAY_CONFIG.secretPostscript
+
+const tapCount = ref(0)
+const hasNotified = ref(false)
+
+const isUnlocked = computed(
+  () => props.wishCompleted || tapCount.value >= cfg.unlockTaps,
+)
+
+function notifySecretUnlocked() {
+  if (hasNotified.value) return
+  hasNotified.value = true
+  canvasFx.burstConfetti(0.5, 0.72)
+  toast.success('Đã mở khóa Tái bút bí mật ♡', {
+    description: 'Cuộn xuống một chút để đọc đoạn P.S. nhé!',
+    duration: 3200,
+  })
+}
+
+watch(isUnlocked, (unlocked) => {
+  if (unlocked) notifySecretUnlocked()
+})
+
+function handleSecretTap(event: MouseEvent) {
+  canvasFx.sparkleAt(event.clientX, event.clientY)
+  if (!isUnlocked.value) {
+    tapCount.value += 1
+  }
+}
+
+function scrollToTop() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({
+    top: 0,
+    behavior: reduced ? 'auto' : 'smooth',
+  })
+}
+</script>
+
+<template>
+  <footer class="flex flex-col items-center gap-4 text-center">
+    <!-- Biểu tượng bánh kem / trái tim ẩn Easter Egg -->
+    <button type="button"
+      class="bg-cream-50 border-border hover:bg-blush-50 active:bg-blush-100 relative flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border shadow-xs transition-transform duration-150 active:scale-90 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none"
+      :aria-label="
+        isUnlocked
+          ? 'Tái bút bí mật đã mở'
+          : `Chạm để mở bí mật (${tapCount}/${cfg.unlockTaps})`
+        " @click="handleSecretTap">
+      <Heart v-if="isUnlocked" class="fill-primary text-primary size-5" />
+      <Cake v-else class="text-primary size-5" />
+    </button>
+
+    <p v-if="!isUnlocked" class="text-cocoa-700/85 max-w-[36ch] text-xs leading-relaxed">
+      {{ cfg.triggerHint }}
+      <span v-if="tapCount > 0" class="text-primary font-semibold tabular-nums">
+        ({{ tapCount }}/{{ cfg.unlockTaps }})
+      </span>
+    </p>
+
+    <!-- Đoạn Tái bút (P.S.) bí mật -->
+    <Transition name="scene-switch">
+      <Card v-if="isUnlocked"
+        class="bg-cream-50 border-border mx-auto flex min-h-[340px] w-full max-w-2xl flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
+        role="region" aria-label="Tái bút bí mật">
+        <Badge variant="secondary"
+          class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
+          <LockKeyholeOpen class="text-primary size-3.5" />
+          {{ cfg.badge }}
+        </Badge>
+
+        <h3 class="font-display text-cocoa-900 flex items-center gap-1.5 text-3xl leading-tight font-bold sm:text-4xl">
+          <Sparkles class="text-cream-400 size-4" />
+          {{ cfg.title }}
+        </h3>
+
+        <div class="mx-auto max-w-[42ch] space-y-2.5">
+          <p v-for="(paragraph, idx) in cfg.paragraphs" :key="idx"
+            class="font-serif text-cocoa-900 text-lg leading-relaxed">
+            {{ paragraph }}
+          </p>
+        </div>
+      </Card>
+    </Transition>
+
+    <div class="text-cocoa-700/85 flex items-center gap-2 pt-2 text-xs">
+      <span>Làm bằng cả tấm lòng dành riêng cho {{ BIRTHDAY_CONFIG.recipientName }}</span>
+    </div>
+
+    <p class="font-display text-cocoa-900/80 text-xl">
+      {{ BIRTHDAY_CONFIG.specialDate }}
+    </p>
+
+    <Button type="button" variant="outline"
+      class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"
+      @click="scrollToTop">
+      <ArrowUp class="text-primary size-4" />
+      Trở lại đầu trang
+    </Button>
+  </footer>
 </template>
 </file>
 
@@ -3324,393 +3096,39 @@ defineExpose({
 </template>
 </file>
 
-<file path="src/style.css">
-@import "tailwindcss";
-@import "tw-animate-css";
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-@custom-variant dark (&:is(.dark *));
+node_modules
+dist
+dist-ssr
+*.local
 
-/* =====================================================================
-   TAILWIND CSS v4 THEME — BẢNG MÀU PASTEL & TYPOGRAPHY TIẾNG VIỆT
-   ===================================================================== */
-@theme inline {
-  --font-display: "Dancing Script", "Charm", cursive;
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-sans: "Mali", system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-display);
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-  /* Pastel romantic palette — ánh xạ qua biến CSS để hỗ trợ chế độ Ánh nến */
-  --color-blush-50: var(--palette-blush-50);
-  --color-blush-100: var(--palette-blush-100);
-  --color-blush-200: var(--palette-blush-200);
-  --color-blush-300: var(--palette-blush-300);
-  --color-blush-400: var(--palette-blush-400);
-  --color-cream-50: var(--palette-cream-50);
-  --color-cream-100: var(--palette-cream-100);
-  --color-cream-200: var(--palette-cream-200);
-  --color-cream-300: var(--palette-cream-300);
-  --color-cream-400: var(--palette-cream-400);
-  --color-cocoa-700: var(--palette-cocoa-700);
-  --color-cocoa-800: var(--palette-cocoa-800);
-  --color-cocoa-900: var(--palette-cocoa-900);
-  --color-surface-elevated: var(--surface-elevated);
+# Giữ ảnh và nhạc ở máy, không đẩy lên GitHub
+public/Images/
+public/Music/
 
-  /* shadcn-vue tokens */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  --radius-sm: calc(var(--radius) * 0.65);
-  --radius-md: calc(var(--radius) * 0.85);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.35);
-  --radius-2xl: calc(var(--radius) * 1.75);
-  --radius-3xl: calc(var(--radius) * 2.15);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-/* Chế độ sáng pastel mặc định */
-:root {
-  --radius: 1.125rem;
-
-  --palette-blush-50: #FFF5F8;
-  --palette-blush-100: #FFE5EC;
-  --palette-blush-200: #FFD6E0;
-  --palette-blush-300: #F9B5C4;
-  --palette-blush-400: #F28BA3;
-  --palette-cream-50: #FFFDF5;
-  --palette-cream-100: #FFF9E6;
-  --palette-cream-200: #FFF6CC;
-  --palette-cream-300: #FDE4A6;
-  --palette-cream-400: #E5B454;
-  --palette-cocoa-700: #7A4E57;
-  --palette-cocoa-800: #6B424A;
-  --palette-cocoa-900: #5C3A41;
-  --surface-elevated: #FFFFFF;
-
-  --background: #FFF9E6;
-  --foreground: #5C3A41;
-  --card: #FFFDF5;
-  --card-foreground: #5C3A41;
-  --popover: #FFF8F3;
-  --popover-foreground: #5C3A41;
-  --primary: #D96584;
-  --primary-foreground: #FFFDF9;
-  --secondary: #FFF6CC;
-  --secondary-foreground: #5C3A41;
-  --muted: #FFE5EC;
-  --muted-foreground: #7A4E57;
-  --accent: #FDE4A6;
-  --accent-foreground: #5C3A41;
-  --destructive: #C94668;
-  --destructive-foreground: #FFFDF9;
-  --border: rgba(249, 181, 196, 0.55);
-  --input: rgba(249, 181, 196, 0.65);
-  --ring: #E87A96;
-}
-
-/* Chế độ Ánh nến (Candlelight / Soft Night Theme) */
-:root.candlelight {
-  --palette-blush-50: #322329;
-  --palette-blush-100: #3D2B32;
-  --palette-blush-200: #563B45;
-  --palette-blush-300: #7A5160;
-  --palette-blush-400: #F29AB0;
-  --palette-cream-50: #291E23;
-  --palette-cream-100: #33252B;
-  --palette-cream-200: #423029;
-  --palette-cream-300: #6D5239;
-  --palette-cream-400: #F4C97E;
-  --palette-cocoa-700: #D8C2C8;
-  --palette-cocoa-800: #EAD9DE;
-  --palette-cocoa-900: #F7EAE4;
-  --surface-elevated: #36282E;
-
-  --background: #1D1519;
-  --foreground: #F7EAE4;
-  --card: #291E23;
-  --card-foreground: #F7EAE4;
-  --popover: #2D2227;
-  --popover-foreground: #F7EAE4;
-  --primary: #F29AB0;
-  --primary-foreground: #23161B;
-  --secondary: #38292F;
-  --secondary-foreground: #F7E9D7;
-  --muted: #33252B;
-  --muted-foreground: #D8C2C8;
-  --accent: #46342A;
-  --accent-foreground: #FCE5B8;
-  --destructive: #F0718D;
-  --destructive-foreground: #23161B;
-  --border: rgba(242, 154, 176, 0.25);
-  --input: rgba(242, 154, 176, 0.3);
-  --ring: #F29AB0;
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    color: var(--foreground);
-    background-color: #FFEFF3;
-  }
-
-  html.candlelight {
-    background-color: #1D1519;
-  }
-
-  body {
-    margin: 0;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    background:
-      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 246, 204, 0.85) 0%, transparent 65%),
-      linear-gradient(160deg, #FFE5EC 0%, #FFF9E6 52%, #FFD6E0 100%);
-    color: var(--foreground);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.35s ease, color 0.35s ease;
-  }
-
-  html.candlelight body {
-    background:
-      radial-gradient(ellipse 85% 50% at 50% 0%, rgba(244, 201, 126, 0.14) 0%, transparent 62%),
-      linear-gradient(165deg, #1B1317 0%, #261A20 52%, #1D1518 100%);
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(232, 122, 150, 0.42);
-    border-radius: 999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(232, 122, 150, 0.68);
-  }
-}
-
-/* =====================================================================
-   HIỆU NĂNG & HIỆU ỨNG HIỂN THỊ (CHỈ DÙNG TRANSFORM / OPACITY)
-   ===================================================================== */
-.content-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
-}
-
-.reveal-section {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition:
-    opacity 0.55s ease-out,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-section.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.toast-surface {
-  background: var(--popover);
-  border: 1px solid var(--border);
-  color: var(--popover-foreground);
-  border-radius: 1.15rem;
-  box-shadow: 0 8px 20px -10px rgba(30, 18, 22, 0.25);
-}
-
-/* =====================================================================
-   KEYFRAMES GPU-ONLY (TRANSFORM / OPACITY)
-   ===================================================================== */
-@keyframes shake-gate {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  16% { transform: translate3d(-8px, 0, 0); }
-  32% { transform: translate3d(8px, 0, 0); }
-  48% { transform: translate3d(-6px, 0, 0); }
-  64% { transform: translate3d(6px, 0, 0); }
-  80% { transform: translate3d(-3px, 0, 0); }
-}
-
-@keyframes drift-up {
-  0% {
-    transform: translate3d(0, 10vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: var(--decor-opacity, 0.5);
-  }
-  50% {
-    transform: translate3d(var(--decor-sway, 20px), -45vh, 0) rotate(130deg);
-  }
-  88% {
-    opacity: var(--decor-opacity, 0.5);
-  }
-  100% {
-    transform: translate3d(calc(var(--decor-sway, 20px) * -0.45), -108vh, 0) rotate(260deg);
-    opacity: 0;
-  }
-}
-
-@keyframes twinkle-star {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.18);
-  }
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes caret-blink {
-  0%, 70%, 100% { opacity: 1; }
-  20%, 50% { opacity: 0; }
-}
-
-@keyframes flame-flicker {
-  0%, 100% {
-    transform: scale3d(1, 1, 1) rotate(-1.5deg);
-    opacity: 0.96;
-  }
-  50% {
-    transform: scale3d(0.92, 1.12, 1) rotate(1.5deg);
-    opacity: 0.84;
-  }
-}
-
-@keyframes smoke-rise {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.75);
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate3d(var(--smoke-x, 6px), -26px, 0) scale(1.45);
-    opacity: 0;
-  }
-}
-
-@keyframes envelope-letter-rise {
-  0% {
-    transform: translate3d(0, 26%, 0);
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate3d(0, -18%, 0);
-    opacity: 1;
-  }
-}
-
-.animate-caret-blink {
-  animation: caret-blink 1.2s ease-out infinite;
-}
-
-.animate-shake-gate {
-  animation: shake-gate 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-.disc-spin {
-  animation: spin-slow 8s linear infinite;
-  animation-play-state: paused;
-}
-
-.disc-spin.is-playing {
-  animation-play-state: running;
-}
-
-.candle-flame {
-  transform-origin: center bottom;
-  animation: flame-flicker 1.15s ease-in-out infinite;
-  animation-play-state: paused;
-}
-
-.candle-flame.is-active {
-  animation-play-state: running;
-}
-
-.candle-smoke {
-  animation: smoke-rise 1.2s ease-out forwards;
-}
-
-.envelope-letter-open {
-  animation: envelope-letter-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
-}
-
-/* Chuyển cảnh nhẹ GPU-only */
-.scene-switch-enter-active,
-.scene-switch-leave-active {
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.scene-switch-enter-from {
-  opacity: 0;
-  transform: scale(0.98) translate3d(0, 12px, 0);
-}
-
-.scene-switch-leave-to {
-  opacity: 0;
-  transform: scale(1.015);
-}
-
-/* Giảm chuyển động khi người dùng bật prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal-section {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .disc-spin,
-  .candle-flame,
-  .candle-smoke,
-  .envelope-letter-open,
-  .animate-shake-gate,
-  .animate-caret-blink,
-  .motion-safe-anim {
-    animation: none !important;
-  }
-
-  .scene-switch-enter-active,
-  .scene-switch-leave-active {
-    transition-duration: 0.12s;
-  }
-}
+# File cấu hình tạm nếu dùng CLI deploy
+.vercel
+.netlify
 </file>
 
 <file path="src/components/FeaturedMemories.vue">
@@ -3943,7 +3361,7 @@ onBeforeUnmount(() => {
           >
             <button
               type="button"
-              class="bg-cream-50 border-border relative flex w-full touch-manipulation flex-col rounded-2xl border p-3 pb-4 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
+              class="bg-cream-50 border-border relative flex h-full w-full touch-manipulation flex-col justify-between rounded-2xl border p-3 pb-4 text-left shadow-sm transition-transform duration-150 active:scale-[0.98]"
               :aria-label="`Phóng to ảnh ${memory.title}`"
               @click="selectedIndex = index"
             >
@@ -3978,7 +3396,7 @@ onBeforeUnmount(() => {
                   <Calendar class="size-3" />
                   {{ memory.date }}
                 </span>
-                <p class="text-cocoa-700 mt-1 line-clamp-2 px-1 text-[13px] leading-relaxed">
+                <p class="text-cocoa-700 mt-1 line-clamp-2 min-h-[2.65rem] px-1 text-[13px] leading-relaxed">
                   {{ memory.caption }}
                 </p>
               </div>
@@ -4098,384 +3516,6 @@ onBeforeUnmount(() => {
     </Dialog>
   </section>
 </template>
-</file>
-
-<file path="src/App.vue">
-<script setup lang="ts">
-import {
-  Gift,
-  Heart,
-  Lock,
-  Moon,
-  Sparkles,
-  Star,
-  Sun,
-} from '@lucide/vue'
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import EffectsCanvas from '@/components/EffectsCanvas.vue'
-import FloatingDecor from '@/components/FloatingDecor.vue'
-import FloatingMusicPlayer from '@/components/FloatingMusicPlayer.vue'
-import NetflixMarqueeBg from '@/components/NetflixMarqueeBg.vue'
-import PasswordGate from '@/components/PasswordGate.vue'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Toaster } from '@/components/ui/sonner'
-import { TooltipProvider } from '@/components/ui/tooltip'
-import { useAppPreferences } from '@/composables/useAppPreferences'
-import { useCanvasFx } from '@/composables/useCanvasFx'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
-
-const UNLOCK_STORAGE_KEY = 'birthday-web:unlocked'
-
-const EnvelopeReveal = defineAsyncComponent(
-  () => import('@/components/EnvelopeReveal.vue'),
-)
-const FeaturedMemories = defineAsyncComponent(
-  () => import('@/components/FeaturedMemories.vue'),
-)
-const ScrollingWish = defineAsyncComponent(
-  () => import('@/components/ScrollingWish.vue'),
-)
-const BirthdayCountdown = defineAsyncComponent(
-  () => import('@/components/BirthdayCountdown.vue'),
-)
-const BirthdayCake = defineAsyncComponent(
-  () => import('@/components/BirthdayCake.vue'),
-)
-const WishJar = defineAsyncComponent(
-  () => import('@/components/WishJar.vue'),
-)
-const BirthdayFooter = defineAsyncComponent(
-  () => import('@/components/BirthdayFooter.vue'),
-)
-
-const {
-  isCandlelight,
-  effectsEnabled,
-  canAnimate,
-  toggleCandlelight,
-  toggleEffects,
-  initAppPreferences,
-  cleanupAppPreferences,
-} = useAppPreferences()
-
-const canvasFx = useCanvasFx()
-
-function readSessionUnlocked(): boolean {
-  try {
-    return window.sessionStorage.getItem(UNLOCK_STORAGE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function writeSessionUnlocked(value: boolean) {
-  try {
-    if (value) window.sessionStorage.setItem(UNLOCK_STORAGE_KEY, '1')
-    else window.sessionStorage.removeItem(UNLOCK_STORAGE_KEY)
-  } catch {
-    // Bỏ qua nếu sessionStorage bị chặn
-  }
-}
-
-const isUnlocked = ref(false)
-const showEnvelope = ref(false)
-const wishCompleted = ref(false)
-const scrollProgress = ref(0)
-
-const musicPlayerRef = ref<InstanceType<typeof FloatingMusicPlayer> | null>(null)
-let unlockAudioTimer: number | undefined
-let scrollRafId = 0
-
-function updateScrollProgress() {
-  scrollRafId = 0
-  const doc = document.documentElement
-  const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight)
-  const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll))
-  scrollProgress.value = ratio
-}
-
-function handleWindowScroll() {
-  if (!isUnlocked.value || showEnvelope.value || scrollRafId) return
-  scrollRafId = window.requestAnimationFrame(updateScrollProgress)
-}
-
-function handleUnlockStart() {
-  void musicPlayerRef.value?.tryPlay({ showBlockedToast: false })
-}
-
-function handleUnlocked() {
-  isUnlocked.value = true
-  writeSessionUnlocked(true)
-  showEnvelope.value = canAnimate.value
-
-  if (unlockAudioTimer !== undefined) window.clearTimeout(unlockAudioTimer)
-  unlockAudioTimer = window.setTimeout(() => {
-    unlockAudioTimer = undefined
-    if (!musicPlayerRef.value?.isPlaying) {
-      void musicPlayerRef.value?.tryPlay({ showBlockedToast: true })
-    }
-  }, 450)
-}
-
-function handleEnvelopeOpened() {
-  showEnvelope.value = false
-  scrollProgress.value = 0
-  window.scrollTo({ top: 0 })
-}
-
-function handleRelock() {
-  window.clearTimeout(unlockAudioTimer)
-  musicPlayerRef.value?.pauseMusic(true)
-  writeSessionUnlocked(false)
-  showEnvelope.value = false
-  wishCompleted.value = false
-  scrollProgress.value = 0
-  isUnlocked.value = false
-  window.scrollTo({ top: 0 })
-}
-
-function handleMainPointerDown(event: PointerEvent) {
-  const target = event.target
-  if (
-    target instanceof Element &&
-    target.closest('button, a, input, textarea, select, [role="dialog"], [data-slot="carousel"]')
-  ) {
-    return
-  }
-  canvasFx.sparkleAt(event.clientX, event.clientY)
-}
-
-watch(isUnlocked, (unlocked) => {
-  if (unlocked) {
-    updateScrollProgress()
-  } else {
-    scrollProgress.value = 0
-  }
-})
-
-onMounted(() => {
-  initAppPreferences()
-  if (readSessionUnlocked()) {
-    isUnlocked.value = true
-    showEnvelope.value = false
-  }
-  window.addEventListener('scroll', handleWindowScroll, { passive: true })
-  window.addEventListener('resize', handleWindowScroll, { passive: true })
-})
-
-onBeforeUnmount(() => {
-  window.clearTimeout(unlockAudioTimer)
-  if (scrollRafId) window.cancelAnimationFrame(scrollRafId)
-  window.removeEventListener('scroll', handleWindowScroll)
-  window.removeEventListener('resize', handleWindowScroll)
-  cleanupAppPreferences()
-})
-</script>
-
-<template>
-  <TooltipProvider :delay-duration="220">
-    <div class="relative min-h-dvh w-full overflow-x-clip">
-      <!-- Lớp Canvas duy nhất dùng chung cho confetti & tap-to-sparkle -->
-      <EffectsCanvas />
-
-      <!-- Thanh tiến trình đọc siêu mảnh (GPU transform: scaleX) -->
-      <div
-        v-if="isUnlocked && !showEnvelope"
-        class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-blush-300 via-primary to-cream-400 will-change-transform"
-        :style="{ transform: `scaleX(${scrollProgress})` }"
-        aria-hidden="true"
-      />
-
-      <!-- Thông báo Sonner đồng bộ cả chế độ sáng & Ánh nến -->
-      <Toaster
-        position="top-center"
-        :rich-colors="false"
-        :toast-options="{
-          class: 'toast-surface',
-        }"
-      />
-
-      <!-- ===================== 1. MÀN HÌNH KHÓA ĐẦU VÀO ===================== -->
-      <Transition name="scene-switch" mode="out-in">
-        <div
-          v-if="!isUnlocked"
-          key="gate-scene"
-          class="relative min-h-dvh w-full"
-        >
-          <NetflixMarqueeBg :photos="BIRTHDAY_CONFIG.backgroundPhotos" />
-          <PasswordGate
-            @unlock-start="handleUnlockStart"
-            @unlocked="handleUnlocked"
-          />
-        </div>
-
-        <!-- ===================== 2. MỞ PHONG BÌ THƯ ===================== -->
-        <div
-          v-else-if="showEnvelope"
-          key="envelope-scene"
-          class="relative min-h-dvh w-full"
-        >
-          <FloatingDecor density="light" />
-          <EnvelopeReveal @opened="handleEnvelopeOpened" />
-        </div>
-
-        <!-- ===================== 3. MÀN HÌNH CHÍNH ===================== -->
-        <main
-          v-else
-          key="main-scene"
-          class="relative min-h-dvh w-full pb-28 sm:pb-32"
-          @pointerdown="handleMainPointerDown"
-        >
-          <FloatingDecor density="rich" />
-
-          <div
-            class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pt-6 sm:gap-16 sm:px-6 sm:pt-10 lg:px-10 lg:pt-12"
-          >
-            <!-- Thanh tiện ích gọn gàng: Ánh nến / Hiệu ứng / Khóa lại -->
-            <nav
-              class="flex flex-wrap items-center justify-center gap-2"
-              aria-label="Tiện ích giao diện"
-            >
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                :aria-pressed="isCandlelight"
-                class="bg-cream-50 border-border text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-3.5 text-xs shadow-xs active:scale-95"
-                @click="toggleCandlelight"
-              >
-                <Sun v-if="isCandlelight" class="text-cream-400 size-4" />
-                <Moon v-else class="text-cocoa-700 size-4" />
-                {{ isCandlelight ? 'Sáng dịu' : 'Ánh nến' }}
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                :aria-pressed="effectsEnabled"
-                class="border-border text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-3.5 text-xs shadow-xs active:scale-95"
-                :class="effectsEnabled ? 'bg-cream-50' : 'bg-blush-100'"
-                @click="toggleEffects"
-              >
-                <Sparkles class="text-primary size-4" />
-                {{ effectsEnabled ? 'Hiệu ứng: Bật' : 'Hiệu ứng: Tắt' }}
-              </Button>
-
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs active:scale-95"
-                @click="handleRelock"
-              >
-                <Lock class="size-4" />
-                Khóa lại
-              </Button>
-            </nav>
-
-            <!-- Phần tiêu đề sinh nhật -->
-            <header class="flex flex-col items-center gap-3 text-center sm:gap-4">
-              <Badge
-                variant="secondary"
-                class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium tracking-wider"
-              >
-                <Gift class="text-primary size-3.5" />
-                {{ BIRTHDAY_CONFIG.hero.badge }}
-              </Badge>
-
-              <h1
-                class="font-display text-cocoa-900 max-w-[18ch] px-2 text-[2.6rem] leading-[1.15] font-bold sm:max-w-none sm:text-6xl lg:text-7xl"
-              >
-                {{ BIRTHDAY_CONFIG.hero.title }}
-              </h1>
-
-              <div class="flex items-center justify-center gap-3 py-0.5">
-                <span class="via-blush-300 h-px w-14 bg-gradient-to-r from-transparent sm:w-24" />
-                <Star class="fill-cream-300 text-cream-400 size-3.5" />
-                <Heart class="fill-primary/80 text-primary size-4" />
-                <Star class="fill-cream-300 text-cream-400 size-3.5" />
-                <span class="via-blush-300 h-px w-14 bg-gradient-to-l from-transparent sm:w-24" />
-              </div>
-
-              <p
-                class="font-serif text-cocoa-700 max-w-[46ch] text-lg leading-relaxed italic sm:text-xl"
-              >
-                {{ BIRTHDAY_CONFIG.hero.subtitle }}
-              </p>
-            </header>
-
-            <!-- 5 tấm ảnh chính nổi bật -->
-            <FeaturedMemories :memories="BIRTHDAY_CONFIG.featuredMemories" />
-
-            <!-- Đếm ngược sinh nhật / kỷ niệm -->
-            <BirthdayCountdown />
-
-            <!-- Bánh sinh nhật & thổi nến ước nguyện -->
-            <BirthdayCake />
-
-            <!-- Đoạn lời chúc chạy từ dưới lên kiểu credit phim -->
-            <ScrollingWish
-              :header="BIRTHDAY_CONFIG.wishHeader"
-              :paragraphs="BIRTHDAY_CONFIG.wishParagraphs"
-              @finished-reading="wishCompleted = true"
-            />
-
-            <!-- Lọ điều ước nhỏ -->
-            <WishJar />
-
-            <!-- Phần cuối trang + Tái bút bí mật + Lên đầu trang -->
-            <BirthdayFooter :wish-completed="wishCompleted" />
-          </div>
-        </main>
-      </Transition>
-
-      <!-- Nút điều khiển nhạc cố định (chỉ hiện sau khi mở khóa) -->
-      <FloatingMusicPlayer
-        ref="musicPlayerRef"
-        :src="BIRTHDAY_CONFIG.music.src"
-        :title="BIRTHDAY_CONFIG.music.title"
-        :show-button="isUnlocked"
-      />
-    </div>
-  </TooltipProvider>
-</template>
-</file>
-
-<file path=".gitignore">
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Giữ ảnh và nhạc ở máy, không đẩy lên GitHub
-public/Images/
-public/Music/
-
-# File cấu hình tạm nếu dùng CLI deploy
-.vercel
-.netlify
 </file>
 
 <file path="src/components/FloatingDecor.vue">
@@ -4673,6 +3713,363 @@ const TWINKLES = [
 </style>
 </file>
 
+<file path="src/style.css">
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =====================================================================
+   TAILWIND CSS v4 THEME — BẢNG MÀU PASTEL & TYPOGRAPHY TIẾNG VIỆT
+   ===================================================================== */
+@theme inline {
+  --font-display: "Dancing Script", "Charm", cursive;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Mali", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-display);
+
+  /* Bảng màu Ánh nến (Soft Night Pastel) dùng cố định toàn trang */
+  --color-blush-50: var(--palette-blush-50);
+  --color-blush-100: var(--palette-blush-100);
+  --color-blush-200: var(--palette-blush-200);
+  --color-blush-300: var(--palette-blush-300);
+  --color-blush-400: var(--palette-blush-400);
+  --color-cream-50: var(--palette-cream-50);
+  --color-cream-100: var(--palette-cream-100);
+  --color-cream-200: var(--palette-cream-200);
+  --color-cream-300: var(--palette-cream-300);
+  --color-cream-400: var(--palette-cream-400);
+  --color-cocoa-700: var(--palette-cocoa-700);
+  --color-cocoa-800: var(--palette-cocoa-800);
+  --color-cocoa-900: var(--palette-cocoa-900);
+  --color-surface-elevated: var(--surface-elevated);
+
+  /* shadcn-vue tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.65);
+  --radius-md: calc(var(--radius) * 0.85);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.35);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.15);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Giao diện tối ấm (Ánh nến) mặc định duy nhất */
+:root {
+  --radius: 1.125rem;
+
+  --palette-blush-50: #322329;
+  --palette-blush-100: #3D2B32;
+  --palette-blush-200: #563B45;
+  --palette-blush-300: #7A5160;
+  --palette-blush-400: #F29AB0;
+  --palette-cream-50: #291E23;
+  --palette-cream-100: #33252B;
+  --palette-cream-200: #423029;
+  --palette-cream-300: #6D5239;
+  --palette-cream-400: #F4C97E;
+  --palette-cocoa-700: #D8C2C8;
+  --palette-cocoa-800: #EAD9DE;
+  --palette-cocoa-900: #F7EAE4;
+  --surface-elevated: #36282E;
+
+  --background: #1D1519;
+  --foreground: #F7EAE4;
+  --card: #291E23;
+  --card-foreground: #F7EAE4;
+  --popover: #2D2227;
+  --popover-foreground: #F7EAE4;
+  --primary: #F29AB0;
+  --primary-foreground: #23161B;
+  --secondary: #38292F;
+  --secondary-foreground: #F7E9D7;
+  --muted: #33252B;
+  --muted-foreground: #D8C2C8;
+  --accent: #46342A;
+  --accent-foreground: #FCE5B8;
+  --destructive: #F0718D;
+  --destructive-foreground: #23161B;
+  --border: rgba(242, 154, 176, 0.25);
+  --input: rgba(242, 154, 176, 0.3);
+  --ring: #F29AB0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background-color: #1D1519;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 85% 50% at 50% 0%, rgba(244, 201, 126, 0.14) 0%, transparent 62%),
+      linear-gradient(165deg, #1B1317 0%, #261A20 52%, #1D1518 100%);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(232, 122, 150, 0.42);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(232, 122, 150, 0.68);
+  }
+}
+
+/* =====================================================================
+   HIỆU NĂNG & HIỆU ỨNG HIỂN THỊ (CHỈ DÙNG TRANSFORM / OPACITY)
+   ===================================================================== */
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.toast-surface {
+  background: var(--popover);
+  border: 1px solid var(--border);
+  color: var(--popover-foreground);
+  border-radius: 1.15rem;
+  box-shadow: 0 8px 20px -10px rgba(30, 18, 22, 0.25);
+}
+
+[data-sonner-toast].toast-surface [data-title] {
+  color: var(--popover-foreground);
+}
+
+[data-sonner-toast].toast-surface [data-description] {
+  color: var(--palette-cocoa-800);
+}
+
+[data-sonner-toast][data-type="error"].toast-surface [data-icon] {
+  color: var(--destructive);
+}
+
+[data-sonner-toast][data-type="success"].toast-surface [data-icon] {
+  color: var(--palette-cream-400);
+}
+
+/* =====================================================================
+   KEYFRAMES GPU-ONLY (TRANSFORM / OPACITY)
+   ===================================================================== */
+@keyframes shake-gate {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  16% { transform: translate3d(-8px, 0, 0); }
+  32% { transform: translate3d(8px, 0, 0); }
+  48% { transform: translate3d(-6px, 0, 0); }
+  64% { transform: translate3d(6px, 0, 0); }
+  80% { transform: translate3d(-3px, 0, 0); }
+}
+
+@keyframes drift-up {
+  0% {
+    transform: translate3d(0, 10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--decor-opacity, 0.5);
+  }
+  50% {
+    transform: translate3d(var(--decor-sway, 20px), -45vh, 0) rotate(130deg);
+  }
+  88% {
+    opacity: var(--decor-opacity, 0.5);
+  }
+  100% {
+    transform: translate3d(calc(var(--decor-sway, 20px) * -0.45), -108vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-star {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes caret-blink {
+  0%, 70%, 100% { opacity: 1; }
+  20%, 50% { opacity: 0; }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale3d(1, 1, 1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale3d(0.92, 1.12, 1) rotate(1.5deg);
+    opacity: 0.84;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--smoke-x, 6px), -26px, 0) scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes envelope-letter-rise {
+  0% {
+    transform: translate3d(0, 26%, 0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, -18%, 0);
+    opacity: 1;
+  }
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1.2s ease-out infinite;
+}
+
+.animate-shake-gate {
+  animation: shake-gate 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.disc-spin {
+  animation: spin-slow 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.disc-spin.is-playing {
+  animation-play-state: running;
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.15s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.candle-flame.is-active {
+  animation-play-state: running;
+}
+
+.candle-smoke {
+  animation: smoke-rise 1.2s ease-out forwards;
+}
+
+.envelope-letter-open {
+  animation: envelope-letter-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+/* Chuyển cảnh nhẹ GPU-only */
+.scene-switch-enter-active,
+.scene-switch-leave-active {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-switch-enter-from {
+  opacity: 0;
+  transform: scale(0.98) translate3d(0, 12px, 0);
+}
+
+.scene-switch-leave-to {
+  opacity: 0;
+  transform: scale(1.015);
+}
+
+/* Giảm chuyển động khi người dùng bật prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .disc-spin,
+  .candle-flame,
+  .candle-smoke,
+  .envelope-letter-open,
+  .animate-shake-gate,
+  .animate-caret-blink,
+  .motion-safe-anim {
+    animation: none !important;
+  }
+
+  .scene-switch-enter-active,
+  .scene-switch-leave-active {
+    transition-duration: 0.12s;
+  }
+}
+</file>
+
 <file path="src/components/PasswordGate.vue">
 <script setup lang="ts">
 import {
@@ -4682,11 +4079,9 @@ import {
   Heart,
   HelpCircle,
   Lock,
-  Moon,
   RotateCcw,
   Sparkles,
   Star,
-  Sun,
 } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
@@ -4694,7 +4089,6 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
-import { useAppPreferences } from '@/composables/useAppPreferences'
 import { useCanvasFx } from '@/composables/useCanvasFx'
 import { BIRTHDAY_CONFIG } from '@/config/birthday'
 
@@ -4703,7 +4097,6 @@ const emit = defineEmits<{
   (event: 'unlocked'): void
 }>()
 
-const { isCandlelight, toggleCandlelight } = useAppPreferences()
 const canvasFx = useCanvasFx()
 
 const PASSCODE_LENGTH = BIRTHDAY_CONFIG.passcode.length
@@ -4822,43 +4215,22 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
-    class="relative z-10 flex min-h-dvh w-full items-center justify-center px-3 py-5 sm:px-6 sm:py-10"
-  >
-    <!-- Nút chuyển chế độ Ánh nến ngay góc trên màn khóa -->
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      :aria-label="isCandlelight ? 'Chuyển sang chế độ sáng pastel' : 'Chuyển sang chế độ Ánh nến'"
-      :aria-pressed="isCandlelight"
-      class="bg-cream-50 border-border text-cocoa-900 hover:bg-blush-50 fixed right-3 z-20 size-11 touch-manipulation rounded-full shadow-sm active:scale-95 sm:right-5"
-      style="top: calc(0.75rem + env(safe-area-inset-top))"
-      @click="toggleCandlelight"
-    >
-      <Sun v-if="isCandlelight" class="text-cream-400 size-5" />
-      <Moon v-else class="text-cocoa-700 size-5" />
-    </Button>
-
+  <section class="relative z-10 flex min-h-dvh w-full items-center justify-center px-3 py-5 sm:px-6 sm:py-10">
     <Card
       class="bg-cream-50 border-border relative w-full max-w-[351px] gap-4 rounded-[2rem] border px-3.5 py-5 shadow-md transition-transform duration-300 [contain:layout_style] sm:max-w-[430px] sm:gap-5 sm:px-7 sm:py-8"
       :class="{
         'animate-shake-gate ring-destructive/45 ring-3': isError,
         'scale-[1.03]': isUnlocking,
-      }"
-    >
+      }">
       <CardHeader v-once class="items-center space-y-2.5 p-0 text-center">
-        <Badge
-          variant="secondary"
-          class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium tracking-wide"
-        >
+        <Badge variant="secondary"
+          class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium tracking-wide">
           <Sparkles class="text-cream-400 size-3.5" />
           {{ BIRTHDAY_CONFIG.gate.badge }}
         </Badge>
 
         <div
-          class="bg-blush-100 border-border mx-auto flex size-14 items-center justify-center rounded-full border-2 shadow-sm"
-        >
+          class="bg-blush-100 border-border mx-auto flex size-14 items-center justify-center rounded-full border-2 shadow-sm">
           <Lock class="text-primary size-6" :stroke-width="2" />
         </div>
 
@@ -4871,38 +4243,23 @@ onBeforeUnmount(() => {
         </div>
 
         <CardDescription
-          class="text-cocoa-700 mx-auto w-full max-w-[30ch] text-center text-[13px] leading-relaxed sm:text-sm"
-        >
+          class="text-cocoa-700 mx-auto w-full max-w-[30ch] text-center text-[13px] leading-relaxed sm:text-sm">
           {{ BIRTHDAY_CONFIG.gate.subtitle }}
         </CardDescription>
       </CardHeader>
 
       <CardContent class="flex flex-col items-center gap-3.5 p-0">
         <div class="flex w-full flex-col items-center gap-1">
-          <InputOTP
-            :model-value="code"
-            :maxlength="PASSCODE_LENGTH"
-            inputmode="numeric"
-            autocomplete="one-time-code"
-            aria-label="Nhập mật mã 8 số"
-            class="max-w-full justify-center gap-0.5 sm:gap-1.5"
-            @update:model-value="handleModelUpdate"
-          >
+          <InputOTP :model-value="code" :maxlength="PASSCODE_LENGTH" inputmode="numeric" autocomplete="one-time-code"
+            aria-label="Nhập mật mã 8 số" class="max-w-full justify-center gap-0.5 sm:gap-1.5"
+            @update:model-value="handleModelUpdate">
             <template v-for="(group, groupIdx) in OTP_GROUPS" :key="groupIdx">
-              <span
-                v-if="groupIdx > 0"
-                class="text-blush-400 px-0.5 text-xs font-bold select-none"
-              >
+              <span v-if="groupIdx > 0" class="text-blush-400 px-0.5 text-xs font-bold select-none">
                 •
               </span>
               <InputOTPGroup class="gap-1">
-                <InputOTPSlot
-                  v-for="idx in group"
-                  :key="idx"
-                  :index="idx"
-                  :masked="isMasked"
-                  class="border-blush-300 h-10 w-[1.85rem] rounded-xl text-sm sm:w-[2.25rem] sm:text-base"
-                />
+                <InputOTPSlot v-for="idx in group" :key="idx" :index="idx" :masked="isMasked"
+                  class="border-blush-300 h-10 w-[1.85rem] rounded-xl text-sm sm:w-[2.25rem] sm:text-base" />
               </InputOTPGroup>
             </template>
           </InputOTP>
@@ -4911,13 +4268,9 @@ onBeforeUnmount(() => {
             <span class="text-cocoa-700 text-xs font-medium">
               Đã nhập {{ code.length }}/{{ PASSCODE_LENGTH }} số
             </span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
+            <Button type="button" variant="ghost" size="sm"
               class="text-cocoa-700 hover:bg-blush-100 active:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3 text-xs active:scale-95"
-              @click="isMasked = !isMasked"
-            >
+              @click="isMasked = !isMasked">
               <Eye v-if="isMasked" class="size-3.5" />
               <EyeOff v-else class="size-3.5" />
               {{ isMasked ? 'Hiện số' : 'Ẩn số' }}
@@ -4925,76 +4278,43 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div
-          class="grid w-full max-w-[272px] grid-cols-3 justify-items-center gap-2.5 sm:max-w-[292px] sm:gap-3"
-          role="group"
-          aria-label="Bàn phím số nhập mật mã"
-        >
-          <Button
-            v-for="digit in DIGITS"
-            :key="digit"
-            type="button"
-            variant="outline"
-            :disabled="isBusy"
-            :class="DIGIT_BTN_CLASS"
-            @click="appendDigit(digit)"
-          >
+        <div class="grid w-full max-w-[272px] grid-cols-3 justify-items-center gap-2.5 sm:max-w-[292px] sm:gap-3"
+          role="group" aria-label="Bàn phím số nhập mật mã">
+          <Button v-for="digit in DIGITS" :key="digit" type="button" variant="outline" :disabled="isBusy"
+            :class="DIGIT_BTN_CLASS" @click="appendDigit(digit)">
             {{ digit }}
           </Button>
 
-          <Button
-            type="button"
-            variant="ghost"
-            :disabled="isBusy || !code.length"
-            aria-label="Xóa toàn bộ"
+          <Button type="button" variant="ghost" :disabled="isBusy || !code.length" aria-label="Xóa toàn bộ"
             class="border-cream-300 bg-cream-100 text-cocoa-700 hover:bg-cream-200 active:bg-cream-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
-            @click="clearDigits"
-          >
+            @click="clearDigits">
             <RotateCcw class="size-5" />
           </Button>
 
-          <Button
-            type="button"
-            variant="outline"
-            :disabled="isBusy"
-            :class="DIGIT_BTN_CLASS"
-            @click="appendDigit('0')"
-          >
+          <Button type="button" variant="outline" :disabled="isBusy" :class="DIGIT_BTN_CLASS" @click="appendDigit('0')">
             0
           </Button>
 
-          <Button
-            type="button"
-            variant="ghost"
-            :disabled="isBusy || !code.length"
-            aria-label="Xóa một số"
+          <Button type="button" variant="ghost" :disabled="isBusy || !code.length" aria-label="Xóa một số"
             class="border-blush-200 bg-blush-50 text-cocoa-700 hover:bg-blush-200 active:bg-blush-200 hover:text-cocoa-900 size-13 touch-manipulation rounded-full border transition-transform duration-150 active:scale-92 sm:size-14"
-            @click="removeLastDigit"
-          >
+            @click="removeLastDigit">
             <Delete class="size-5" />
           </Button>
         </div>
 
         <!-- Nút gợi ý mật khẩu (ẩn mặc định) -->
         <div class="flex w-full flex-col items-center gap-1.5 pt-0.5">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
+          <Button type="button" variant="ghost" size="sm"
             class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs"
-            :aria-expanded="showHint"
-            @click="showHint = !showHint"
-          >
+            :aria-expanded="showHint" @click="showHint = !showHint">
             <HelpCircle class="text-primary size-3.5" />
             {{ showHint ? 'Ẩn gợi ý' : 'Cần gợi ý?' }}
           </Button>
 
           <Transition name="scene-switch">
-            <p
-              v-if="showHint"
+            <p v-if="showHint"
               class="bg-cream-100 border-border text-cocoa-700 rounded-2xl border px-3.5 py-2 text-center text-xs leading-relaxed"
-              role="note"
-            >
+              role="note">
               {{ BIRTHDAY_CONFIG.gate.hint }}
             </p>
           </Transition>
@@ -5005,29 +4325,345 @@ onBeforeUnmount(() => {
 </template>
 </file>
 
+<file path="src/App.vue">
+<script setup lang="ts">
+import {
+  Gift,
+  Heart,
+  Lock,
+  Sparkles,
+  Star,
+} from '@lucide/vue'
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import EffectsCanvas from '@/components/EffectsCanvas.vue'
+import FloatingDecor from '@/components/FloatingDecor.vue'
+import FloatingMusicPlayer from '@/components/FloatingMusicPlayer.vue'
+import NetflixMarqueeBg from '@/components/NetflixMarqueeBg.vue'
+import PasswordGate from '@/components/PasswordGate.vue'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Toaster } from '@/components/ui/sonner'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { useAppPreferences } from '@/composables/useAppPreferences'
+import { useCanvasFx } from '@/composables/useCanvasFx'
+import { BIRTHDAY_CONFIG } from '@/config/birthday'
+
+const UNLOCK_STORAGE_KEY = 'birthday-web:unlocked'
+
+const EnvelopeReveal = defineAsyncComponent(
+  () => import('@/components/EnvelopeReveal.vue'),
+)
+const FeaturedMemories = defineAsyncComponent(
+  () => import('@/components/FeaturedMemories.vue'),
+)
+const ScrollingWish = defineAsyncComponent(
+  () => import('@/components/ScrollingWish.vue'),
+)
+const BirthdayCountdown = defineAsyncComponent(
+  () => import('@/components/BirthdayCountdown.vue'),
+)
+const BirthdayCake = defineAsyncComponent(
+  () => import('@/components/BirthdayCake.vue'),
+)
+const BirthdayFooter = defineAsyncComponent(
+  () => import('@/components/BirthdayFooter.vue'),
+)
+
+const {
+  effectsEnabled,
+  toggleEffects,
+  initAppPreferences,
+  cleanupAppPreferences,
+} = useAppPreferences()
+
+const canvasFx = useCanvasFx()
+
+function readSessionUnlocked(): boolean {
+  try {
+    return window.sessionStorage.getItem(UNLOCK_STORAGE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function writeSessionUnlocked(value: boolean) {
+  try {
+    if (value) window.sessionStorage.setItem(UNLOCK_STORAGE_KEY, '1')
+    else window.sessionStorage.removeItem(UNLOCK_STORAGE_KEY)
+  } catch {
+    // Bỏ qua nếu sessionStorage bị chặn
+  }
+}
+
+const isUnlocked = ref(false)
+const showEnvelope = ref(false)
+const wishCompleted = ref(false)
+const scrollProgress = ref(0)
+
+const musicPlayerRef = ref<InstanceType<typeof FloatingMusicPlayer> | null>(null)
+let unlockAudioTimer: number | undefined
+let scrollRafId = 0
+
+function updateScrollProgress() {
+  scrollRafId = 0
+  const doc = document.documentElement
+  const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight)
+  const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll))
+  scrollProgress.value = ratio
+}
+
+function handleWindowScroll() {
+  if (!isUnlocked.value || showEnvelope.value || scrollRafId) return
+  scrollRafId = window.requestAnimationFrame(updateScrollProgress)
+}
+
+function handleUnlockStart() {
+  void musicPlayerRef.value?.tryPlay({ showBlockedToast: false })
+}
+
+function handleUnlocked() {
+  isUnlocked.value = true
+  writeSessionUnlocked(true)
+  showEnvelope.value = true
+
+  if (unlockAudioTimer !== undefined) window.clearTimeout(unlockAudioTimer)
+  unlockAudioTimer = window.setTimeout(() => {
+    unlockAudioTimer = undefined
+    if (!musicPlayerRef.value?.isPlaying) {
+      void musicPlayerRef.value?.tryPlay({ showBlockedToast: true })
+    }
+  }, 450)
+}
+
+function handleEnvelopeOpened() {
+  showEnvelope.value = false
+  scrollProgress.value = 0
+  window.scrollTo({ top: 0 })
+}
+
+function handleRelock() {
+  window.clearTimeout(unlockAudioTimer)
+  musicPlayerRef.value?.pauseMusic(true)
+  writeSessionUnlocked(false)
+  showEnvelope.value = false
+  wishCompleted.value = false
+  scrollProgress.value = 0
+  isUnlocked.value = false
+  window.scrollTo({ top: 0 })
+}
+
+function handleMainPointerDown(event: PointerEvent) {
+  const target = event.target
+  if (
+    target instanceof Element &&
+    target.closest('button, a, input, textarea, select, [role="dialog"], [data-slot="carousel"]')
+  ) {
+    return
+  }
+  canvasFx.sparkleAt(event.clientX, event.clientY)
+}
+
+watch(isUnlocked, (unlocked) => {
+  if (unlocked) {
+    updateScrollProgress()
+  } else {
+    scrollProgress.value = 0
+  }
+})
+
+onMounted(() => {
+  initAppPreferences()
+  if (readSessionUnlocked()) {
+    isUnlocked.value = true
+    showEnvelope.value = false
+  }
+  window.addEventListener('scroll', handleWindowScroll, { passive: true })
+  window.addEventListener('resize', handleWindowScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.clearTimeout(unlockAudioTimer)
+  if (scrollRafId) window.cancelAnimationFrame(scrollRafId)
+  window.removeEventListener('scroll', handleWindowScroll)
+  window.removeEventListener('resize', handleWindowScroll)
+  cleanupAppPreferences()
+})
+</script>
+
+<template>
+  <TooltipProvider :delay-duration="220">
+    <div class="relative min-h-dvh w-full overflow-x-clip">
+      <!-- Lớp Canvas duy nhất dùng chung cho confetti & tap-to-sparkle -->
+      <EffectsCanvas />
+
+      <!-- Thanh tiến trình đọc siêu mảnh (GPU transform: scaleX) -->
+      <div
+        v-if="isUnlocked && !showEnvelope"
+        class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-blush-300 via-primary to-cream-400 will-change-transform"
+        :style="{ transform: `scaleX(${scrollProgress})` }"
+        aria-hidden="true"
+      />
+
+      <!-- Thông báo Sonner đồng bộ giao diện tối ấm -->
+      <Toaster
+        theme="dark"
+        position="top-center"
+        :rich-colors="false"
+        :toast-options="{
+          class: 'toast-surface',
+        }"
+      />
+
+      <!-- ===================== 1. MÀN HÌNH KHÓA ĐẦU VÀO ===================== -->
+      <Transition name="scene-switch" mode="out-in">
+        <div
+          v-if="!isUnlocked"
+          key="gate-scene"
+          class="relative min-h-dvh w-full"
+        >
+          <NetflixMarqueeBg :photos="BIRTHDAY_CONFIG.backgroundPhotos" />
+          <PasswordGate
+            @unlock-start="handleUnlockStart"
+            @unlocked="handleUnlocked"
+          />
+        </div>
+
+        <!-- ===================== 2. MỞ PHONG BÌ THƯ ===================== -->
+        <div
+          v-else-if="showEnvelope"
+          key="envelope-scene"
+          class="relative min-h-dvh w-full"
+        >
+          <FloatingDecor density="light" />
+          <EnvelopeReveal @opened="handleEnvelopeOpened" />
+        </div>
+
+        <!-- ===================== 3. MÀN HÌNH CHÍNH ===================== -->
+        <main
+          v-else
+          key="main-scene"
+          class="relative min-h-dvh w-full pb-28 sm:pb-32"
+          @pointerdown="handleMainPointerDown"
+        >
+          <FloatingDecor density="rich" />
+
+          <div
+            class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pt-6 sm:gap-16 sm:px-6 sm:pt-10 lg:px-10 lg:pt-12"
+          >
+            <!-- Thanh tiện ích gọn gàng: Hiệu ứng / Khóa lại -->
+            <nav
+              class="flex flex-wrap items-center justify-center gap-2"
+              aria-label="Tiện ích giao diện"
+            >
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                :aria-pressed="effectsEnabled"
+                class="border-border text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-3.5 text-xs shadow-xs active:scale-95"
+                :class="effectsEnabled ? 'bg-cream-50' : 'bg-blush-100'"
+                @click="toggleEffects"
+              >
+                <Sparkles class="text-primary size-4" />
+                {{ effectsEnabled ? 'Hiệu ứng: Bật' : 'Hiệu ứng: Tắt' }}
+              </Button>
+
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs active:scale-95"
+                @click="handleRelock"
+              >
+                <Lock class="size-4" />
+                Khóa lại
+              </Button>
+            </nav>
+
+            <!-- Phần tiêu đề sinh nhật -->
+            <header class="flex flex-col items-center gap-3 text-center sm:gap-4">
+              <Badge
+                variant="secondary"
+                class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium tracking-wider"
+              >
+                <Gift class="text-primary size-3.5" />
+                {{ BIRTHDAY_CONFIG.hero.badge }}
+              </Badge>
+
+              <h1
+                class="font-display text-cocoa-900 max-w-[18ch] px-2 text-[2.6rem] leading-[1.15] font-bold sm:max-w-none sm:text-6xl lg:text-7xl"
+              >
+                {{ BIRTHDAY_CONFIG.hero.title }}
+              </h1>
+
+              <div class="flex items-center justify-center gap-3 py-0.5">
+                <span class="via-blush-300 h-px w-14 bg-gradient-to-r from-transparent sm:w-24" />
+                <Star class="fill-cream-300 text-cream-400 size-3.5" />
+                <Heart class="fill-primary/80 text-primary size-4" />
+                <Star class="fill-cream-300 text-cream-400 size-3.5" />
+                <span class="via-blush-300 h-px w-14 bg-gradient-to-l from-transparent sm:w-24" />
+              </div>
+
+              <p
+                class="font-serif text-cocoa-700 max-w-[46ch] text-lg leading-relaxed italic sm:text-xl"
+              >
+                {{ BIRTHDAY_CONFIG.hero.subtitle }}
+              </p>
+            </header>
+
+            <!-- 5 tấm ảnh chính nổi bật -->
+            <FeaturedMemories :memories="BIRTHDAY_CONFIG.featuredMemories" />
+
+            <!-- Đếm ngược sinh nhật / kỷ niệm -->
+            <BirthdayCountdown />
+
+            <!-- Bánh sinh nhật & thổi nến ước nguyện -->
+            <BirthdayCake />
+
+            <!-- Đoạn lời chúc chạy từ dưới lên kiểu credit phim -->
+            <ScrollingWish
+              :header="BIRTHDAY_CONFIG.wishHeader"
+              :paragraphs="BIRTHDAY_CONFIG.wishParagraphs"
+              @finished-reading="wishCompleted = true"
+            />
+
+            <!-- Phần cuối trang + Tái bút bí mật + Lên đầu trang -->
+            <BirthdayFooter :wish-completed="wishCompleted" />
+          </div>
+        </main>
+      </Transition>
+
+      <!-- Nút điều khiển nhạc cố định (chỉ hiện sau khi mở khóa) -->
+      <FloatingMusicPlayer
+        ref="musicPlayerRef"
+        :src="BIRTHDAY_CONFIG.music.src"
+        :title="BIRTHDAY_CONFIG.music.title"
+        :show-button="isUnlocked"
+      />
+    </div>
+  </TooltipProvider>
+</template>
+</file>
+
 <file path="src/components/ScrollingWish.vue">
 <script setup lang="ts">
 import type { WishParagraph } from '@/config/birthday'
 import {
-  Copy,
   FastForward,
   Heart,
   Pause,
   Play,
   RotateCcw,
-  Share2,
   Sparkles,
 } from '@lucide/vue'
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import { toast } from 'vue-sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useAppPreferences } from '@/composables/useAppPreferences'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import { BIRTHDAY_CONFIG } from '@/config/birthday'
 
-const props = defineProps<{
+defineProps<{
   header: string
   paragraphs: readonly WishParagraph[]
 }>()
@@ -5180,66 +4816,6 @@ function restart() {
   start()
 }
 
-async function copyTextSafe(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text)
-      return true
-    }
-  } catch {
-    // fallback phía dưới
-  }
-  try {
-    const textarea = document.createElement('textarea')
-    textarea.value = text
-    textarea.style.position = 'fixed'
-    textarea.style.opacity = '0'
-    document.body.appendChild(textarea)
-    textarea.select()
-    const ok = document.execCommand('copy')
-    textarea.remove()
-    return ok
-  } catch {
-    return false
-  }
-}
-
-async function handleCopyWish() {
-  const fullText = [props.header, '', ...props.paragraphs.map((p) => p.text)].join('\n\n')
-  const ok = await copyTextSafe(fullText)
-  if (ok) {
-    toast.success('Đã sao chép lời chúc ♡', {
-      description: 'Em có thể lưu lại làm kỷ niệm bất cứ lúc nào nha!',
-      duration: 2400,
-    })
-  } else {
-    toast.error('Chưa sao chép được, em thử chọn tay nhé.')
-  }
-}
-
-async function handleSharePage() {
-  const shareUrl = window.location.href
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: BIRTHDAY_CONFIG.share.title,
-        text: BIRTHDAY_CONFIG.share.text,
-        url: shareUrl,
-      })
-      return
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return
-    }
-  }
-  const ok = await copyTextSafe(shareUrl)
-  if (ok) {
-    toast.success('Đã sao chép đường dẫn trang ♡', {
-      description: 'Gửi link này cho người đặc biệt nha!',
-      duration: 2400,
-    })
-  }
-}
-
 function updateCachedMaxScroll() {
   const el = scrollRef.value
   if (!el) return
@@ -5288,32 +4864,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
-    ref="sectionRef"
-    class="content-auto reveal-section mx-auto w-full max-w-3xl"
-    :class="{ 'is-visible': isVisible }"
-    aria-label="Lời chúc mừng sinh nhật"
-  >
-    <Card
-      class="bg-cream-50 border-border relative gap-0 overflow-hidden rounded-[2rem] border p-0 shadow-md"
-    >
-      <div
-        class="border-blush-200 pointer-events-none absolute inset-2.5 rounded-[1.5rem] border sm:inset-3.5"
-      />
+  <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-3xl"
+    :class="{ 'is-visible': isVisible }" aria-label="Lời chúc mừng sinh nhật">
+    <Card class="bg-cream-50 border-border relative gap-0 overflow-hidden rounded-[2rem] border p-0 shadow-md">
+      <div class="border-blush-200 pointer-events-none absolute inset-2.5 rounded-[1.5rem] border sm:inset-3.5" />
 
       <div
-        class="border-blush-200 flex flex-col items-center gap-2 border-b px-4 pt-6 pb-4 text-center sm:px-8 sm:pt-7"
-      >
-        <Badge
-          variant="secondary"
-          class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium"
-        >
+        class="border-blush-200 flex flex-col items-center gap-2 border-b px-4 pt-6 pb-4 text-center sm:px-8 sm:pt-7">
+        <Badge variant="secondary"
+          class="border-cream-300 bg-cream-100 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium">
           <Sparkles class="text-cream-400 size-3" />
           Hôm Nay Là Ngày Của Em
         </Badge>
-        <h2
-          class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl"
-        >
+        <h2 class="font-display text-cocoa-900 text-3xl leading-tight font-bold sm:text-4xl">
           {{ header }}
         </h2>
         <p class="text-cocoa-700 text-xs leading-relaxed">
@@ -5323,54 +4886,35 @@ onBeforeUnmount(() => {
 
       <CardContent class="relative p-0">
         <div
-          class="from-cream-50 pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b to-transparent sm:h-16"
-        />
+          class="from-cream-50 pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b to-transparent sm:h-16" />
         <div
-          class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20"
-        />
+          class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20" />
 
-        <div
-          ref="scrollRef"
-          class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
-          tabindex="0"
-          aria-live="off"
-          @scroll.passive="handleScroll"
-          @mouseenter="
+        <div ref="scrollRef" class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
+          tabindex="0" aria-live="off" @scroll.passive="handleScroll" @mouseenter="
             isHovering = true;
-            stop();
-          "
-          @mouseleave="
+          stop();
+          " @mouseleave="
             isHovering = false;
-            start();
-          "
-          @wheel.passive="handleInteract"
-          @touchstart.passive="handleInteract"
-          @pointerdown="handleInteract"
-        >
+          start();
+          " @wheel.passive="handleInteract" @touchstart.passive="handleInteract" @pointerdown="handleInteract">
           <div
-            class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]"
-          >
+            class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]">
             <Heart class="fill-blush-200 text-primary size-5" />
 
             <template v-for="(item, index) in paragraphs" :key="index">
-              <p
-                v-if="item.heading"
-                class="font-display text-cocoa-900 pt-2 text-[1.75rem] leading-snug font-bold tracking-wide sm:text-[2.1rem]"
-              >
+              <p v-if="item.heading"
+                class="font-display text-cocoa-900 pt-2 text-[1.75rem] leading-snug font-bold tracking-wide sm:text-[2.1rem]">
                 {{ item.text }}
               </p>
 
-              <p
-                v-else-if="item.signature"
-                class="font-display text-primary pt-3 whitespace-pre-line text-2xl leading-relaxed font-bold sm:text-3xl"
-              >
+              <p v-else-if="item.signature"
+                class="font-display text-primary pt-3 whitespace-pre-line text-2xl leading-relaxed font-bold sm:text-3xl">
                 {{ item.text }}
               </p>
 
-              <p
-                v-else
-                class="font-serif text-cocoa-900 text-[1.2rem] leading-[1.88] font-medium sm:text-[1.35rem] sm:leading-[1.92]"
-              >
+              <p v-else
+                class="font-serif text-cocoa-900 text-[1.2rem] leading-[1.88] font-medium sm:text-[1.35rem] sm:leading-[1.92]">
                 {{ item.text }}
               </p>
             </template>
@@ -5387,61 +4931,27 @@ onBeforeUnmount(() => {
       </CardContent>
 
       <div
-        class="border-blush-200 flex flex-wrap items-center justify-center gap-2 border-t px-3 py-4 sm:gap-2.5 sm:px-5"
-      >
-        <Button
-          type="button"
-          variant="outline"
+        class="border-blush-200 flex flex-wrap items-center justify-center gap-2 border-t px-3 py-7 sm:gap-2.5 sm:px-5">
+        <Button type="button" variant="outline"
           class="border-blush-300 bg-surface-elevated text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-5 sm:text-sm active:scale-95"
-          @click="togglePause"
-        >
+          @click="togglePause">
           <Play v-if="isPaused" class="text-primary size-4" />
           <Pause v-else class="text-primary size-4" />
           {{ isPaused ? 'Tiếp tục' : 'Tạm dừng' }}
         </Button>
 
-        <Button
-          type="button"
-          variant="outline"
-          :aria-pressed="isFast"
+        <Button type="button" variant="outline" :aria-pressed="isFast"
           class="border-blush-300 text-cocoa-900 hover:bg-blush-50 active:bg-blush-100 min-h-11 touch-manipulation rounded-full px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
-          :class="isFast ? 'bg-blush-100' : 'bg-surface-elevated'"
-          @click="toggleSpeed"
-        >
+          :class="isFast ? 'bg-blush-100' : 'bg-surface-elevated'" @click="toggleSpeed">
           <FastForward class="text-primary size-4" />
           {{ isFast ? 'Nhanh (2×)' : 'Cuộn nhanh' }}
         </Button>
 
-        <Button
-          type="button"
-          variant="secondary"
+        <Button type="button" variant="secondary"
           class="border-cream-300 bg-cream-100 text-cocoa-900 hover:bg-cream-200 active:bg-cream-200 min-h-11 touch-manipulation rounded-full border px-4 text-xs sm:px-4 sm:text-sm active:scale-95"
-          @click="restart"
-        >
+          @click="restart">
           <RotateCcw class="text-cocoa-700 size-4" />
           Đọc lại
-        </Button>
-
-        <Button
-          type="button"
-          variant="ghost"
-          aria-label="Sao chép lời chúc"
-          class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs sm:text-sm active:scale-95"
-          @click="handleCopyWish"
-        >
-          <Copy class="size-4" />
-          Sao chép
-        </Button>
-
-        <Button
-          type="button"
-          variant="ghost"
-          aria-label="Chia sẻ trang"
-          class="text-cocoa-700 hover:bg-blush-100 hover:text-cocoa-900 min-h-11 touch-manipulation rounded-full px-3.5 text-xs sm:text-sm active:scale-95"
-          @click="handleSharePage"
-        >
-          <Share2 class="size-4" />
-          Chia sẻ
         </Button>
       </div>
     </Card>
@@ -5528,11 +5038,11 @@ export const BIRTHDAY_CONFIG = {
   gate: {
     badge: "Chút đôi lời gửi cho em",
     subtitle: "Nhập đúng ngày đặc biệt của em để vào xem nha",
-    /** Gợi ý ẩn mặc định — chỉ hiện khi bấm nút "Cần gợi ý?" */
-    hint: "Gợi ý nhỏ: Ngày sinh của em theo dạng DDMMYYYY (8 chữ số) ♡",
+    /** Gợi ý ẩn mặc định - chỉ hiện khi bấm nút "Cần gợi ý?" */
+    hint: "Gợi ý nhỏ: Ngày sinh của em theo dạng DD/MM/YYYY",
     wrongToastTitle: "Sai rồi đó thấy chưa liuliu",
     wrongToastDescription:
-      "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì",
+      "Nhớ lại coi ngày sinh của ai dễ thương nhất á hì hì.",
     successToastTitle: "Đúng rồi nè",
     successToastDescription:
       "Vô coi mấy tấm hình với vài dòng anh viết cho em nhe.",
@@ -5558,12 +5068,12 @@ export const BIRTHDAY_CONFIG = {
   music: {
     // Dùng raw `&` (không encode thành %26) vì Vite dev server không decode %26 trong thư mục public/
     src: "/Music/Christina Perri - A Thousand Years (Piano & Cello Cover) - The Piano Guys.mp3",
-    title: "A Thousand Years (Piano & Cello Cover) — The Piano Guys",
+    title: "A Thousand Years (Piano & Cello Cover) - The Piano Guys",
     autoplayBlockedTitle: "Bật nhạc lên nghe cho vui tai nha ♪",
     autoplayBlockedDescription:
       "Trình duyệt chưa cho tự phát nhạc, em bấm vô hình cái đĩa góc màn hình nhen!",
     missingFileDescription:
-      "Chưa phát được file nhạc trong public/Music/ — kiểm tra lại tên file MP3 nha!",
+      "Chưa phát được file nhạc trong public/Music/ - kiểm tra lại tên file MP3 nha!",
   },
 
   /**
@@ -5575,11 +5085,11 @@ export const BIRTHDAY_CONFIG = {
    * 3 file PNG gốc vẫn được giữ nguyên trong `public/Images/BG/`.
    */
   backgroundPhotos: [
-    // Hàng 1 (cuộn sang trái) — từ merged-image-2026-12-29T23-01-14.png
+    // Hàng 1 (cuộn sang trái) - từ merged-image-2026-12-29T23-01-14.png
     { id: 1, src: "/Images/BG/opt/row-1.jpg", alt: "Dải ảnh kỷ niệm hàng 1" },
-    // Hàng 2 (cuộn sang phải) — từ merged-image-2026-12-29T23-02-31.png
+    // Hàng 2 (cuộn sang phải) - từ merged-image-2026-12-29T23-02-31.png
     { id: 2, src: "/Images/BG/opt/row-2.jpg", alt: "Dải ảnh kỷ niệm hàng 2" },
-    // Hàng 3 (cuộn sang trái) — từ merged-image-2026-12-29T23-06-26.png
+    // Hàng 3 (cuộn sang trái) - từ merged-image-2026-12-29T23-06-26.png
     { id: 3, src: "/Images/BG/opt/row-3.jpg", alt: "Dải ảnh kỷ niệm hàng 3" },
   ] satisfies BackgroundPhoto[],
 
@@ -5665,7 +5175,6 @@ export const BIRTHDAY_CONFIG = {
     {
       text: "Hôm nay sinh nhật mà, cho phép bản thân được thong thả chút nha. Ăn miếng bánh kem, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước.",
     },
-    { heading: true, text: "Chúc em sinh nhật vui vẻ nha!" },
   ] satisfies WishParagraph[],
 
   /**
@@ -5676,7 +5185,6 @@ export const BIRTHDAY_CONFIG = {
   envelope: {
     badge: "Đã mở khóa thành công",
     title: "Có Một Bức Thư Nhỏ Gửi Em",
-    subtitle: "Bấm vô con dấu trái tim hoặc nút bên dưới để mở thư nhen ♡",
     openLabel: "Mở thiệp ngay",
   },
 
@@ -5715,34 +5223,7 @@ export const BIRTHDAY_CONFIG = {
 
   /**
    * -------------------------------------------------------------------
-   * 9. LỌ ĐIỀU ƯỚC — RÚT NGẪU NHIÊN MẨU NHẮN NHỎ
-   * -------------------------------------------------------------------
-   * Bạn có thể thêm, bớt hoặc sửa từng câu nhắn ngắn trong mảng `notes`.
-   */
-  wishJar: {
-    badge: "Lọ điều ước nhỏ",
-    title: "Rút Một Lời Chúc Nhỏ",
-    subtitle: "Mỗi lần bấm là một mẩu nhắn ngẫu nhiên khác nhau, thử rút coi hôm nay trúng câu gì nè!",
-    drawButtonLabel: "Rút một lời chúc nhỏ",
-    notes: [
-      "Hôm nay em nhớ uống đủ nước và ăn đúng bữa nghe chưa!",
-      "Mỗi khi thấy mệt, nghỉ 10 phút hít thở sâu rồi tính tiếp nha.",
-      "Cười một cái coi nào — cười lên là nhìn sáng bừng liền á.",
-      "Chúc em đi học, đi làm suôn sẻ, deadline né em xa thiệt xa.",
-      "Mong em luôn gặp người thật lòng, tử tế và dịu dàng với em.",
-      "Tối nay nhớ ngủ sớm chút nha, đừng có thức khuya bấm điện thoại hoài.",
-      "Chúc em luôn giữ được sự tự tin và niềm vui từ những điều nhỏ xíu.",
-      "Bữa nào thèm món gì ngon thì tự thưởng cho mình một bữa liền đi!",
-      "Em giỏi hơn em nghĩ nhiều lắm á, cứ vững bụng mà bước tiếp nhen.",
-      "Có chuyện gì khó chịu thì kể anh nghe, không cần giữ trong lòng một mình.",
-      "Chúc túi tiền của em lúc nào cũng rủng rỉnh, mua gì cũng vừa ý.",
-      "Mong năm mới của em có thật nhiều nắng đẹp và những ngày nhẹ đầu.",
-    ],
-  },
-
-  /**
-   * -------------------------------------------------------------------
-   * 10. BẤT NGỜ ẨN — TÁI BÚT (P.S.)
+   * 9. BẤT NGỜ ẨN - TÁI BÚT (P.S.)
    * -------------------------------------------------------------------
    * Mở ra khi em đọc hết khung lời chúc HOẶC bấm đủ `unlockTaps` lần
    * vào biểu tượng bánh kem / trái tim ở cuối trang.
@@ -5755,18 +5236,9 @@ export const BIRTHDAY_CONFIG = {
     paragraphs: [
       "Nếu em đọc được tới dòng này nghĩa là em đã kiên nhẫn đi hết góc nhỏ anh làm rồi đó.",
       "Cảm ơn em đã dành chút thời gian mở quà, coi hình và đọc hết mấy dòng lủng củng này nha.",
-      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày — sinh nhật thật vui nhen!",
+      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày",
+      "Sinh nhật thật vui nhen!",
     ],
-  },
-
-  /**
-   * -------------------------------------------------------------------
-   * 11. THÔNG TIN KHI BẤM CHIA SẺ TRANG
-   * -------------------------------------------------------------------
-   */
-  share: {
-    title: "Chúc Mừng Sinh Nhật Em Thơ ♡",
-    text: "Một góc nhỏ lưu giữ lời chúc và vài tấm hình dễ thương gửi tặng ngày sinh nhật em.",
   },
 } as const;
 </file>
@@ -5782,7 +5254,7 @@ const props = defineProps<{
   photos: readonly BackgroundPhoto[]
 }>()
 
-const { canAnimate, isCandlelight } = useAppPreferences()
+const { canAnimate } = useAppPreferences()
 
 const shouldScroll = computed(() => canAnimate.value)
 
@@ -5829,8 +5301,7 @@ const rows = computed(() =>
 
     <!-- Lớp phủ tĩnh bán trong suốt thay cho opacity trên container động (nhẹ GPU hơn nhiều) -->
     <div
-      class="pointer-events-none absolute inset-0"
-      :class="isCandlelight ? 'bg-background/78' : 'bg-cream-100/62'"
+      class="bg-background/78 pointer-events-none absolute inset-0"
     />
   </div>
 </template>

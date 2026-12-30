@@ -38,11 +38,19 @@ function clearFadeTimer() {
   }
 }
 
+function handleAudioStopped() {
+  clearFadeTimer()
+  isPlaying.value = false
+}
+
 function startFadeIn(audio: HTMLAudioElement) {
   clearFadeTimer()
-  audio.volume = 0.05
   const step = 0.05
   fadeTimer = window.setInterval(() => {
+    if (audio.paused) {
+      clearFadeTimer()
+      return
+    }
     const next = Math.min(TARGET_VOLUME, audio.volume + step)
     audio.volume = next
     if (next >= TARGET_VOLUME) {
@@ -62,6 +70,11 @@ function showTrackBriefly() {
 async function tryPlay(options?: { showBlockedToast?: boolean }) {
   const audio = audioRef.value
   if (!audio) return false
+
+  if (!audio.paused) {
+    isPlaying.value = true
+    return true
+  }
 
   try {
     audio.volume = 0.05
@@ -145,8 +158,8 @@ defineExpose({
     loop
     preload="none"
     @play="isPlaying = true"
-    @pause="isPlaying = false"
-    @error="isPlaying = false"
+    @pause="handleAudioStopped"
+    @error="handleAudioStopped"
   />
 
   <div

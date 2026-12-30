@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Cake, Flame, RotateCcw, Sparkles } from '@lucide/vue'
+import { Cake, Flame, RotateCcw } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { toast } from 'vue-sonner'
 import { Badge } from '@/components/ui/badge'

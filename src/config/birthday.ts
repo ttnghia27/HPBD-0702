@@ -5,7 +5,7 @@
  * Bạn chỉ cần chỉnh sửa file này để thay đổi:
  *  - Mật khẩu mở quà
  *  - Tên người yêu / tiêu đề / thông báo
- *  - 15 tấm ảnh nền cuộn ngang kiểu Netflix
+ *  - 3 dải ảnh nền cuộn ngang kiểu Netflix
  *  - 5 tấm ảnh kỷ niệm chính (kèm ngày chụp, chú thích & lời nhắn riêng)
  *  - Toàn bộ đoạn thư chúc mừng sinh nhật chạy từ dưới lên
  *  - Đường dẫn nhạc nền MP3
@@ -69,8 +69,6 @@ export const BIRTHDAY_CONFIG = {
 
   /** Ngày đặc biệt hiển thị trên huy hiệu (badge) */
   specialDate: "07 · 02 · 2006",
-
-  /** Gợi ý nhẹ nhàng dưới khung nhập mật mã */
 
   /** Nội dung chữ trên màn hình khóa */
   gate: {

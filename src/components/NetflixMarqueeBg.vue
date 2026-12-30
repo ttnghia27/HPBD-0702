@@ -10,8 +10,6 @@ const props = defineProps<{
 
 const { canAnimate } = useAppPreferences()
 
-const shouldScroll = computed(() => canAnimate.value)
-
 const ROW_DURATIONS = ['42s', '48s', '54s'] as const
 
 const rows = computed(() =>
@@ -34,11 +32,11 @@ const rows = computed(() =>
       v-for="row in rows"
       :key="row.id"
       class="marquee-strip flex w-max"
-      :class="shouldScroll ? 'will-change-transform' : ''"
+      :class="canAnimate ? 'will-change-transform' : ''"
       :style="{
         animationDuration: row.duration,
         animationDirection: row.reverse ? 'reverse' : 'normal',
-        animationPlayState: shouldScroll ? 'running' : 'paused',
+        animationPlayState: canAnimate ? 'running' : 'paused',
       }"
     >
       <img

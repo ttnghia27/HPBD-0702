@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CalendarHeart, Sparkles } from '@lucide/vue'
+import { CalendarHeart } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'

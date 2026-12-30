@@ -117,8 +117,8 @@ function drawStar(c: CanvasRenderingContext2D, r: number) {
 }
 
 function tick(now: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible } = useAppPreferences()
-  if (!ctx || !effectsEnabled.value || prefersReducedMotion.value || !isPageVisible.value) {
+  const { canAnimate, effectsEnabled, prefersReducedMotion } = useAppPreferences()
+  if (!ctx || !canAnimate.value) {
     stopLoop()
     if (!effectsEnabled.value || prefersReducedMotion.value) clearAllParticles()
     return
@@ -223,23 +223,9 @@ function attachCanvas(el: HTMLCanvasElement | null) {
   resizeCanvas()
 }
 
-function handleVisibilityChange() {
-  if (document.visibilityState === 'visible') {
-    ensureLoop()
-  } else {
-    stopLoop()
-  }
-}
-
 function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible } =
-    useAppPreferences()
-  if (
-    !ctx ||
-    !effectsEnabled.value ||
-    prefersReducedMotion.value ||
-    !isPageVisible.value
-  ) {
+  const { canAnimate } = useAppPreferences()
+  if (!ctx || !canAnimate.value) {
     return
   }
 
@@ -273,14 +259,8 @@ function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?:
 }
 
 function sparkleAt(clientX: number, clientY: number) {
-  const { effectsEnabled, prefersReducedMotion, isPageVisible } =
-    useAppPreferences()
-  if (
-    !ctx ||
-    !effectsEnabled.value ||
-    prefersReducedMotion.value ||
-    !isPageVisible.value
-  ) {
+  const { canAnimate } = useAppPreferences()
+  if (!ctx || !canAnimate.value) {
     return
   }
 
@@ -317,7 +297,7 @@ export function useCanvasFx() {
   return {
     attachCanvas,
     resizeCanvas,
-    handleVisibilityChange,
+    resumeLoop: ensureLoop,
     clearAllParticles,
     stopLoop,
     burstConfetti,

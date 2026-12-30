@@ -6,7 +6,7 @@ import {
   Sparkles,
   Star,
 } from '@lucide/vue'
-import { defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import EffectsCanvas from '@/components/EffectsCanvas.vue'
 import FloatingDecor from '@/components/FloatingDecor.vue'
 import FloatingMusicPlayer from '@/components/FloatingMusicPlayer.vue'
@@ -115,6 +115,7 @@ function handleEnvelopeOpened() {
 
 function handleRelock() {
   window.clearTimeout(unlockAudioTimer)
+  unlockAudioTimer = undefined
   musicPlayerRef.value?.pauseMusic(true)
   writeSessionUnlocked(false)
   showEnvelope.value = false
@@ -135,9 +136,9 @@ function handleMainPointerDown(event: PointerEvent) {
   canvasFx.sparkleAt(event.clientX, event.clientY)
 }
 
-watch(isUnlocked, (unlocked) => {
-  if (unlocked) {
-    updateScrollProgress()
+watch([isUnlocked, showEnvelope], ([unlocked, envelope]) => {
+  if (unlocked && !envelope) {
+    void nextTick(updateScrollProgress)
   } else {
     scrollProgress.value = 0
   }

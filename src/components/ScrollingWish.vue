@@ -35,8 +35,8 @@ const FAST_SPEED = 54
 
 const isPaused = ref(false)
 const isFast = ref(false)
-const isHovering = ref(false)
 
+let isHovering = false
 let isTouching = false
 let isInViewport = false
 let hasEmittedFinish = false
@@ -74,7 +74,7 @@ function tick(now: number) {
     !canAnimate.value ||
     !isInViewport ||
     isPaused.value ||
-    isHovering.value ||
+    isHovering ||
     isTouching
   ) {
     stop()
@@ -116,7 +116,7 @@ function start() {
     !canAnimate.value ||
     !isInViewport ||
     isPaused.value ||
-    isHovering.value ||
+    isHovering ||
     isTouching
   ) {
     return
@@ -143,6 +143,16 @@ function handleScroll() {
   if (scrollRef.value) checkFinish(scrollRef.value.scrollTop)
 }
 
+function handleMouseEnter() {
+  isHovering = true
+  stop()
+}
+
+function handleMouseLeave() {
+  isHovering = false
+  start()
+}
+
 function togglePause() {
   isPaused.value = !isPaused.value
   if (isPaused.value) stop()
@@ -151,9 +161,7 @@ function togglePause() {
 
 function toggleSpeed() {
   isFast.value = !isFast.value
-  if (isPaused.value) {
-    isPaused.value = false
-  }
+  isPaused.value = false
   start()
 }
 
@@ -243,13 +251,8 @@ onBeforeUnmount(() => {
           class="from-cream-50 pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t to-transparent sm:h-20" />
 
         <div ref="scrollRef" class="h-[340px] overflow-y-auto overscroll-contain px-5 sm:h-[400px] sm:px-12 md:px-16"
-          tabindex="0" aria-live="off" @scroll.passive="handleScroll" @mouseenter="
-            isHovering = true;
-          stop();
-          " @mouseleave="
-            isHovering = false;
-          start();
-          " @wheel.passive="handleInteract" @touchstart.passive="handleInteract" @pointerdown="handleInteract">
+          tabindex="0" aria-live="off" @scroll.passive="handleScroll" @mouseenter="handleMouseEnter"
+          @mouseleave="handleMouseLeave" @wheel.passive="handleInteract" @touchstart.passive="handleInteract" @pointerdown="handleInteract">
           <div
             class="mx-auto flex max-w-[54ch] flex-col items-center space-y-6 py-[195px] text-center sm:space-y-7 sm:py-[230px]">
             <Heart class="fill-blush-200 text-primary size-5" />

@@ -5,6 +5,7 @@ import { toast } from 'vue-sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { useAppPreferences } from '@/composables/useAppPreferences'
 import { useCanvasFx } from '@/composables/useCanvasFx'
 import { BIRTHDAY_CONFIG } from '@/config/birthday'
 
@@ -12,19 +13,20 @@ const props = defineProps<{
   wishCompleted: boolean
 }>()
 
+const { prefersReducedMotion } = useAppPreferences()
 const canvasFx = useCanvasFx()
 const cfg = BIRTHDAY_CONFIG.secretPostscript
 
 const tapCount = ref(0)
-const hasNotified = ref(false)
+let hasNotified = false
 
 const isUnlocked = computed(
   () => props.wishCompleted || tapCount.value >= cfg.unlockTaps,
 )
 
 function notifySecretUnlocked() {
-  if (hasNotified.value) return
-  hasNotified.value = true
+  if (hasNotified) return
+  hasNotified = true
   canvasFx.burstConfetti(0.5, 0.72)
   toast.success('Đã mở khóa Tái bút bí mật ♡', {
     description: 'Cuộn xuống một chút để đọc đoạn P.S. nhé!',
@@ -44,10 +46,9 @@ function handleSecretTap(event: MouseEvent) {
 }
 
 function scrollToTop() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   window.scrollTo({
     top: 0,
-    behavior: reduced ? 'auto' : 'smooth',
+    behavior: prefersReducedMotion.value ? 'auto' : 'smooth',
   })
 }
 </script>
@@ -98,13 +99,6 @@ function scrollToTop() {
       </Card>
     </Transition>
 
-    <div class="text-cocoa-700/85 flex items-center gap-2 pt-2 text-xs">
-      <span>Làm bằng cả tấm lòng dành riêng cho {{ BIRTHDAY_CONFIG.recipientName }}</span>
-    </div>
-
-    <p class="font-display text-cocoa-900/80 text-xl">
-      {{ BIRTHDAY_CONFIG.specialDate }}
-    </p>
 
     <Button type="button" variant="outline"
       class="border-blush-300 bg-cream-50 text-cocoa-900 hover:bg-blush-50 min-h-11 touch-manipulation rounded-full px-5 active:scale-95"

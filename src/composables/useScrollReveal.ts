@@ -1,5 +1,5 @@
 import type { Ref } from 'vue'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useAppPreferences } from './useAppPreferences'
 
 export interface ScrollRevealOptions {
@@ -24,6 +24,12 @@ export function useScrollReveal(
     observer?.disconnect()
     observer = null
   }
+
+  watch([effectsEnabled, prefersReducedMotion], ([enabled, reduced]) => {
+    if ((!enabled || reduced) && !isVisible.value) {
+      revealAndCleanup()
+    }
+  })
 
   onMounted(() => {
     const el = targetRef.value

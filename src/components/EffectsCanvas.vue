@@ -1,19 +1,30 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef } from 'vue'
+import { onBeforeUnmount, onMounted, shallowRef, watch } from 'vue'
+import { useAppPreferences } from '@/composables/useAppPreferences'
 import { useCanvasFx } from '@/composables/useCanvasFx'
 
 const canvasRef = shallowRef<HTMLCanvasElement | null>(null)
 const fx = useCanvasFx()
+const { canAnimate, effectsEnabled, prefersReducedMotion } = useAppPreferences()
+
+watch(canAnimate, (active) => {
+  if (active) {
+    fx.resumeLoop()
+  } else {
+    fx.stopLoop()
+    if (!effectsEnabled.value || prefersReducedMotion.value) {
+      fx.clearAllParticles()
+    }
+  }
+})
 
 onMounted(() => {
   fx.attachCanvas(canvasRef.value)
   window.addEventListener('resize', fx.resizeCanvas, { passive: true })
-  document.addEventListener('visibilitychange', fx.handleVisibilityChange)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', fx.resizeCanvas)
-  document.removeEventListener('visibilitychange', fx.handleVisibilityChange)
   fx.attachCanvas(null)
 })
 </script>
