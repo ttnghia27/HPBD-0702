@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import {
   Gift,
-  Heart,
   Lock,
   Sparkles,
-  Star,
 } from '@lucide/vue'
 import { defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import EffectsCanvas from '@/components/EffectsCanvas.vue'
@@ -284,23 +282,25 @@ onBeforeUnmount(() => {
               </Button>
             </nav>
 
-            <!-- Phần tiêu đề sinh nhật -->
-            <header class="flex flex-col items-center gap-3 text-center sm:gap-4">
-              <Badge variant="secondary"
-                class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium tracking-wider">
-                <Gift class="text-primary size-3.5" />
-                {{ BIRTHDAY_CONFIG.hero.badge }}
-              </Badge>
+            <div class="flex flex-col gap-1.5 sm:gap-2">
+              <!-- Phần tiêu đề sinh nhật -->
+              <header class="flex flex-col items-center gap-3 text-center sm:gap-4">
+                <Badge variant="secondary"
+                  class="border-blush-300 bg-cream-50 text-cocoa-700 gap-1.5 rounded-full border px-4 py-1 text-xs font-medium tracking-wider">
+                  <Gift class="text-primary size-3.5" />
+                  {{ BIRTHDAY_CONFIG.hero.badge }}
+                </Badge>
 
-              <h1
-                class="font-display text-cocoa-900 max-w-[18ch] px-2 text-[2.6rem] leading-[1.15] font-bold sm:max-w-none sm:text-6xl lg:text-7xl">
-                {{ BIRTHDAY_CONFIG.hero.title }}
-              </h1>
+                <h1
+                  class="font-display text-cocoa-900 max-w-[18ch] px-2 text-[2.6rem] leading-[1.15] font-bold sm:max-w-none sm:text-6xl lg:text-7xl">
+                  {{ BIRTHDAY_CONFIG.hero.title }}
+                </h1>
 
-            </header>
+              </header>
 
-            <!-- 5 tấm ảnh chính nổi bật -->
-            <FeaturedMemories :memories="BIRTHDAY_CONFIG.featuredMemories" />
+              <!-- 5 tấm ảnh chính nổi bật -->
+              <FeaturedMemories :memories="BIRTHDAY_CONFIG.featuredMemories" />
+            </div>
 
             <!-- Đếm ngược sinh nhật / kỷ niệm -->
             <BirthdayCountdown />
