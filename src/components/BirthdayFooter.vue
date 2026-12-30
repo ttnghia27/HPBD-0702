@@ -53,7 +53,7 @@ function scrollToTop() {
 </script>
 
 <template>
-  <footer class="flex flex-col items-center gap-4 pt-2 text-center">
+  <footer class="flex flex-col items-center gap-4 text-center">
     <!-- Biểu tượng bánh kem / trái tim ẩn Easter Egg -->
     <button type="button"
       class="bg-cream-50 border-border hover:bg-blush-50 active:bg-blush-100 relative flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border shadow-xs transition-transform duration-150 active:scale-90 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none"
@@ -76,21 +76,20 @@ function scrollToTop() {
     <!-- Đoạn Tái bút (P.S.) bí mật -->
     <Transition name="scene-switch">
       <Card v-if="isUnlocked"
-        class="bg-cream-50 border-blush-300/70 mx-auto flex min-h-[340px] w-full max-w-2xl flex-col items-center justify-center gap-3 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
+        class="bg-cream-50 border-border mx-auto flex min-h-[340px] w-full max-w-2xl flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
         role="region" aria-label="Tái bút bí mật">
-        <div class="flex flex-col items-center gap-2">
-          <Badge variant="secondary"
-            class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium">
-            <LockKeyholeOpen class="text-primary size-3.5" />
-            {{ cfg.badge }}
-          </Badge>
-          <h3 class="font-display text-cocoa-900 flex items-center gap-1.5 text-3xl font-bold">
-            <Sparkles class="text-cream-400 size-4" />
-            {{ cfg.title }}
-          </h3>
-        </div>
+        <Badge variant="secondary"
+          class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
+          <LockKeyholeOpen class="text-primary size-3.5" />
+          {{ cfg.badge }}
+        </Badge>
 
-        <div class="space-y-3">
+        <h3 class="font-display text-cocoa-900 flex items-center gap-1.5 text-3xl leading-tight font-bold sm:text-4xl">
+          <Sparkles class="text-cream-400 size-4" />
+          {{ cfg.title }}
+        </h3>
+
+        <div class="mx-auto max-w-[42ch] space-y-2.5">
           <p v-for="(paragraph, idx) in cfg.paragraphs" :key="idx"
             class="font-serif text-cocoa-900 text-lg leading-relaxed">
             {{ paragraph }}

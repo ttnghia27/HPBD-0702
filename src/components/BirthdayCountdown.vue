@@ -98,19 +98,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
-    ref="sectionRef"
-    class="content-auto reveal-section mx-auto w-full max-w-2xl"
-    :class="{ 'is-visible': isVisible }"
-    aria-label="Đếm ngược sinh nhật"
-  >
+  <section ref="sectionRef" class="content-auto reveal-section mx-auto w-full max-w-2xl"
+    :class="{ 'is-visible': isVisible }" aria-label="Đếm ngược sinh nhật">
     <Card
-      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[360px] sm:px-8 sm:py-8"
-    >
-      <Badge
-        variant="secondary"
-        class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium"
-      >
+      class="bg-cream-50 border-border flex min-h-[340px] flex-col items-center justify-center gap-4 rounded-[2rem] border px-5 py-7 text-center shadow-sm sm:min-h-[270px] sm:px-8 sm:py-8">
+      <Badge variant="secondary"
+        class="border-blush-300 bg-blush-50 text-cocoa-700 gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium">
         <CalendarHeart class="text-primary size-3.5" />
         {{ stats.isToday ? 'Ngày đặc biệt nhất năm' : cfg.upcomingLabel }}
       </Badge>
@@ -127,21 +120,14 @@ onBeforeUnmount(() => {
       </template>
 
       <template v-else>
-        <div
-          class="grid w-full max-w-md grid-cols-4 gap-2 sm:gap-3"
-          role="timer"
-          aria-live="off"
-        >
-          <div
-            v-for="unit in [
-              { label: 'Ngày', value: stats.days },
-              { label: 'Giờ', value: stats.hours },
-              { label: 'Phút', value: stats.minutes },
-              { label: 'Giây', value: stats.seconds },
-            ]"
-            :key="unit.label"
-            class="bg-blush-50 border-border flex flex-col items-center justify-center rounded-2xl border py-3"
-          >
+        <div class="grid w-full max-w-md grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off">
+          <div v-for="unit in [
+            { label: 'Ngày', value: stats.days },
+            { label: 'Giờ', value: stats.hours },
+            { label: 'Phút', value: stats.minutes },
+            { label: 'Giây', value: stats.seconds },
+          ]" :key="unit.label"
+            class="bg-blush-50 border-border flex flex-col items-center justify-center rounded-2xl border py-3">
             <span class="font-sans text-cocoa-900 text-xl font-bold tabular-nums sm:text-2xl">
               {{ unit.value }}
             </span>
@@ -151,12 +137,9 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </template>
-
       <p class="text-cocoa-700 flex flex-wrap items-center justify-center gap-1.5 text-xs">
-        <Sparkles class="text-cream-400 size-3.5" />
         <span>{{ cfg.milestoneLabel }}</span>
         <strong class="text-cocoa-900 font-semibold tabular-nums">{{ stats.daysAlive }} ngày</strong>
-        <span>♡</span>
       </p>
     </Card>
   </section>

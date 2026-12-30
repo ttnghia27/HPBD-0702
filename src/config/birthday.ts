@@ -213,7 +213,6 @@ export const BIRTHDAY_CONFIG = {
     {
       text: "Hôm nay sinh nhật mà, cho phép bản thân được thong thả chút nha. Ăn miếng bánh kem, thổi nến rồi ước điều em thích nhất đi. Mong những điều tốt đẹp nhất sẽ luôn chờ em ở phía trước.",
     },
-    { heading: true, text: "Chúc em sinh nhật vui vẻ nha!" },
   ] satisfies WishParagraph[],
 
   /**
@@ -275,7 +274,8 @@ export const BIRTHDAY_CONFIG = {
     paragraphs: [
       "Nếu em đọc được tới dòng này nghĩa là em đã kiên nhẫn đi hết góc nhỏ anh làm rồi đó.",
       "Cảm ơn em đã dành chút thời gian mở quà, coi hình và đọc hết mấy dòng lủng củng này nha.",
-      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày - sinh nhật thật vui nhen!",
+      "Chúc em tuổi mới luôn bình an, rạng rỡ và vui vẻ mỗi ngày",
+      "Sinh nhật thật vui nhen!",
     ],
   },
 } as const;
