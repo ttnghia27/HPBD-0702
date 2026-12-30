@@ -10,7 +10,9 @@ const props = defineProps<{
 
 const { canAnimate } = useAppPreferences()
 
-const isMobile = ref(false)
+const isMobile = ref(
+  typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches,
+)
 let mediaQuery: MediaQueryList | null = null
 
 function handleMediaChange(event: MediaQueryListEvent | MediaQueryList) {
@@ -30,71 +32,96 @@ onBeforeUnmount(() => {
 
 const copyCount = computed(() => (isMobile.value ? 2 : 3))
 
-const ROW_DURATIONS = ['42s', '48s', '54s'] as const
+const MOBILE_DURATIONS = ['26s', '30s', '34s'] as const
+const DESKTOP_DURATIONS = ['42s', '48s', '54s'] as const
 
-const rows = computed(() =>
-  props.photos.map((photo, index) => ({
+const rows = computed(() => {
+  const durations = isMobile.value ? MOBILE_DURATIONS : DESKTOP_DURATIONS
+  return props.photos.map((photo, index) => ({
     id: photo.id,
     photo,
     reverse: index % 2 === 1,
-    duration: ROW_DURATIONS[index % ROW_DURATIONS.length]!,
-  })),
-)
+    duration: durations[index % durations.length]!,
+  }))
+})
 </script>
 
 <template>
   <div
-    class="pointer-events-none fixed inset-0 z-0 flex flex-col justify-center gap-3 overflow-hidden select-none [contain:strict] sm:gap-5"
+    class="pointer-events-none fixed inset-0 z-0 grid h-dvh w-full grid-rows-3 gap-2 overflow-hidden py-2 select-none [contain:strict] sm:gap-3 sm:py-3"
     aria-hidden="true"
   >
-    <!-- 3 hàng dải ảnh ngang cuộn ngược chiều vô tận (2 bản sao trên mobile, 3 bản sao trên desktop) -->
+    <!-- 3 hàng dải ảnh ngang lấp đầy 100% chiều cao trên điện thoại, iPad và PC -->
     <div
       v-for="row in rows"
       :key="row.id"
-      class="marquee-strip flex w-max"
-      :class="canAnimate ? 'will-change-transform' : ''"
-      :style="{
-        '--marquee-shift': copyCount === 2 ? '-50%' : '-33.333333%',
-        animationDuration: row.duration,
-        animationDirection: row.reverse ? 'reverse' : 'normal',
-        animationPlayState: canAnimate ? 'running' : 'paused',
-      }"
+      class="relative min-h-0 w-full overflow-hidden"
     >
-      <img
-        v-for="copy in copyCount"
-        :key="`${row.id}-${copy}`"
-        :src="row.photo.src"
-        :alt="row.photo.alt"
-        width="1418"
-        height="380"
-        loading="eager"
-        decoding="async"
-        fetchpriority="low"
-        draggable="false"
-        class="block h-[185px] w-auto max-w-none shrink-0 sm:h-[215px] md:h-[245px] lg:h-[275px]"
-      />
+      <div
+        class="marquee-strip absolute inset-y-0 left-0 flex w-max"
+        :class="[
+          copyCount === 2 ? 'marquee-strip--half' : 'marquee-strip--third',
+          canAnimate ? 'will-change-transform' : '',
+        ]"
+        :style="{
+          animationDuration: row.duration,
+          animationDirection: row.reverse ? 'reverse' : 'normal',
+          animationPlayState: canAnimate ? 'running' : 'paused',
+        }"
+      >
+        <img
+          v-for="copy in copyCount"
+          :key="`${row.id}-${copy}`"
+          :src="row.photo.src"
+          :alt="row.photo.alt"
+          width="1418"
+          height="380"
+          loading="eager"
+          decoding="async"
+          draggable="false"
+          class="block h-full w-auto max-w-none shrink-0"
+        />
+      </div>
     </div>
 
-    <!-- Lớp phủ tĩnh bán trong suốt thay cho opacity trên container động (nhẹ GPU hơn nhiều) -->
+    <!-- Lớp phủ tĩnh nhẹ giúp ảnh nền sáng lên 1 xíu nhưng vẫn dịu mắt đúng tone tối ấm -->
     <div
-      class="bg-background/78 pointer-events-none absolute inset-0"
+      class="bg-background/56 pointer-events-none absolute inset-0 sm:bg-background/58"
     />
   </div>
 </template>
 
 <style scoped>
 .marquee-strip {
-  animation: marquee-strip linear infinite;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
   contain: layout paint;
   backface-visibility: hidden;
 }
 
-@keyframes marquee-strip {
+.marquee-strip--half {
+  animation-name: marquee-shift-50;
+}
+
+.marquee-strip--third {
+  animation-name: marquee-shift-33;
+}
+
+@keyframes marquee-shift-50 {
   from {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(var(--marquee-shift, -33.333333%), 0, 0);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-shift-33 {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.333333%, 0, 0);
   }
 }
 

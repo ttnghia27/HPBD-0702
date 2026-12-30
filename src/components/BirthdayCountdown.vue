@@ -18,6 +18,8 @@ let visibilityObserver: IntersectionObserver | null = null
 let isInViewport = false
 
 const cfg = BIRTHDAY_CONFIG.countdown
+const BIRTH_DATE_MS = new Date(cfg.birthYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0).getTime()
+const VI_NUMBER_FORMAT = new Intl.NumberFormat('vi-VN')
 
 const stats = computed(() => {
   const now = new Date(nowMs.value)
@@ -38,8 +40,7 @@ const stats = computed(() => {
   const minutes = Math.floor((totalSec % 3600) / 60)
   const seconds = totalSec % 60
 
-  const birthDate = new Date(cfg.birthYear, cfg.birthMonth - 1, cfg.birthDay, 0, 0, 0, 0)
-  const daysAlive = Math.max(0, Math.floor((now.getTime() - birthDate.getTime()) / 86400000))
+  const daysAlive = Math.max(0, Math.floor((now.getTime() - BIRTH_DATE_MS) / 86400000))
 
   return {
     isToday,
@@ -47,7 +48,7 @@ const stats = computed(() => {
     hours: String(hours).padStart(2, '0'),
     minutes: String(minutes).padStart(2, '0'),
     seconds: String(seconds).padStart(2, '0'),
-    daysAlive: daysAlive.toLocaleString('vi-VN'),
+    daysAlive: VI_NUMBER_FORMAT.format(daysAlive),
   }
 })
 
@@ -65,6 +66,9 @@ function startTimer() {
   nowMs.value = Date.now()
   intervalId = window.setInterval(() => {
     nowMs.value = Date.now()
+    if (stats.value.isToday) {
+      stopTimer()
+    }
   }, 1000)
 }
 

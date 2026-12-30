@@ -104,7 +104,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     color-scheme: dark;
     font-family: var(--font-sans);
     color: var(--foreground);
@@ -284,20 +283,24 @@
 .disc-spin {
   animation: spin-slow 8s linear infinite;
   animation-play-state: paused;
+  backface-visibility: hidden;
 }
 
 .disc-spin.is-playing {
   animation-play-state: running;
+  will-change: transform;
 }
 
 .candle-flame {
   transform-origin: center bottom;
   animation: flame-flicker 1.15s ease-in-out infinite;
   animation-play-state: paused;
+  backface-visibility: hidden;
 }
 
 .candle-flame.is-active {
   animation-play-state: running;
+  will-change: transform, opacity;
 }
 
 .candle-smoke {

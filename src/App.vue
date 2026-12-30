@@ -133,6 +133,7 @@ function handleWindowScroll() {
 }
 
 function handleWindowResize() {
+  if (!isUnlocked.value || showEnvelope.value) return
   updateMaxScroll()
   handleWindowScroll()
 }
@@ -208,6 +209,7 @@ onMounted(() => {
   updateMaxScroll()
   if (typeof ResizeObserver !== 'undefined') {
     pageResizeObserver = new ResizeObserver(() => {
+      if (!isUnlocked.value || showEnvelope.value) return
       updateMaxScroll()
       handleWindowScroll()
     })

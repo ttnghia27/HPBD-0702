@@ -67,7 +67,7 @@ function isMobileViewport() {
 }
 
 function getMaxActiveParticles() {
-  return isMobileViewport() ? 34 : 68
+  return width < 768 ? 34 : 68
 }
 
 function resizeCanvas() {
@@ -134,7 +134,7 @@ function tick(now: number) {
     return
   }
 
-  const minFrameMs = isMobileViewport() ? 33 : 16
+  const minFrameMs = width < 768 ? 33 : 16
   if (lastRender && now - lastRender < minFrameMs) {
     rafId = window.requestAnimationFrame(tick)
     return
@@ -238,7 +238,7 @@ function burstConfetti(originXRatio = 0.5, originYRatio = 0.55, requestedCount?:
     return
   }
 
-  const defaultCount = isMobileViewport() ? 30 : 56
+  const defaultCount = width < 768 ? 30 : 56
   const count = requestedCount ?? defaultCount
   const ox = width * originXRatio
   const oy = height * originYRatio
@@ -276,7 +276,7 @@ function sparkleAt(clientX: number, clientY: number) {
   if (now - lastSparkleAt < SPARKLE_COOLDOWN_MS) return
   lastSparkleAt = now
 
-  const count = isMobileViewport() ? 4 : 6
+  const count = width < 768 ? 4 : 6
   for (let i = 0; i < count; i += 1) {
     const p = acquireParticle()
     if (!p) break

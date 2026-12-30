@@ -37,7 +37,9 @@ const props = defineProps<{
 const sectionRef = shallowRef<HTMLElement | null>(null)
 const { isVisible } = useScrollReveal(sectionRef)
 
-const isDesktop = ref(false)
+const isDesktop = ref(
+  typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches,
+)
 const selectedIndex = ref<number | null>(null)
 const carouselApi = shallowRef<CarouselApi>()
 const currentSlide = ref(0)
@@ -157,7 +159,7 @@ onBeforeUnmount(() => {
         v-for="(memory, index) in memories"
         :key="memory.id"
         type="button"
-        class="group bg-cream-50 border-border relative flex w-[138px] cursor-pointer touch-manipulation flex-col rounded-xl border p-2.5 pb-4 text-left shadow-sm transition-transform duration-150 ease-out rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[172px] lg:p-3 lg:pb-5 xl:w-[198px]"
+        class="group bg-cream-50 border-border relative flex w-[138px] cursor-pointer touch-manipulation flex-col rounded-xl border p-2.5 pb-4 text-left shadow-sm transition-transform duration-150 ease-out [contain:layout_style] rotate-[var(--polaroid-tilt)] hover:z-10 hover:-translate-y-1 hover:scale-[1.02] hover:rotate-0 active:scale-98 focus-visible:ring-ring focus-visible:ring-3 focus-visible:outline-none lg:w-[172px] lg:p-3 lg:pb-5 xl:w-[198px]"
         :style="{
           marginTop: `${memory.arcOffset}px`,
           '--polaroid-tilt': `${memory.tilt}deg`,
@@ -177,7 +179,7 @@ onBeforeUnmount(() => {
             :alt="memory.title"
             width="320"
             height="400"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             class="h-full w-full object-cover"
           />
@@ -241,7 +243,7 @@ onBeforeUnmount(() => {
                   :alt="memory.title"
                   width="320"
                   height="400"
-                  loading="lazy"
+                  :loading="index === 0 ? 'eager' : 'lazy'"
                   decoding="async"
                   class="h-full w-full object-cover"
                 />
