@@ -15,14 +15,6 @@
  *  2. Thay URL bên dưới thành `/images/bg-01.webp`
  */
 
-const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`
-
-function assetUrl(relativePath: string): string {
-  return `${BASE_URL}${relativePath.replace(/^\/+/, '')}`
-}
-
 export interface BackgroundPhoto {
   /** Mã định danh duy nhất */
   id: number;
@@ -109,7 +101,7 @@ export const BIRTHDAY_CONFIG = {
    */
   music: {
     // Dùng raw `&` (không encode thành %26) vì Vite dev server không decode %26 trong thư mục public/
-    src: assetUrl("/Music/Christina Perri - A Thousand Years (Piano & Cello Cover) - The Piano Guys.mp3"),
+    src: "/Music/Christina Perri - A Thousand Years (Piano & Cello Cover) - The Piano Guys.mp3",
     title: "A Thousand Years (Piano & Cello Cover) - The Piano Guys",
     autoplayBlockedTitle: "Bật nhạc lên nghe cho vui tai nha ♪",
     autoplayBlockedDescription:
@@ -128,11 +120,11 @@ export const BIRTHDAY_CONFIG = {
    */
   backgroundPhotos: [
     // Hàng 1 (cuộn sang trái) - từ merged-image-2026-12-29T23-01-14.png
-    { id: 1, src: assetUrl("/Images/BG/opt/row-1.jpg"), alt: "Dải ảnh kỷ niệm hàng 1" },
+    { id: 1, src: "/Images/BG/opt/row-1.jpg", alt: "Dải ảnh kỷ niệm hàng 1" },
     // Hàng 2 (cuộn sang phải) - từ merged-image-2026-12-29T23-02-31.png
-    { id: 2, src: assetUrl("/Images/BG/opt/row-2.jpg"), alt: "Dải ảnh kỷ niệm hàng 2" },
+    { id: 2, src: "/Images/BG/opt/row-2.jpg", alt: "Dải ảnh kỷ niệm hàng 2" },
     // Hàng 3 (cuộn sang trái) - từ merged-image-2026-12-29T23-06-26.png
-    { id: 3, src: assetUrl("/Images/BG/opt/row-3.jpg"), alt: "Dải ảnh kỷ niệm hàng 3" },
+    { id: 3, src: "/Images/BG/opt/row-3.jpg", alt: "Dải ảnh kỷ niệm hàng 3" },
   ] satisfies BackgroundPhoto[],
 
   /**
@@ -144,7 +136,7 @@ export const BIRTHDAY_CONFIG = {
   featuredMemories: [
     {
       id: 1,
-      src: assetUrl("/Images/Main/cac20799-4c9a-4d07-8bfa-3d22d02db1b8.webp"),
+      src: "/Images/Main/cac20799-4c9a-4d07-8bfa-3d22d02db1b8.webp",
       title: "Chúc Em Xinh Đẹp",
       date: "Lời chúc 1",
       location: "Ngày nào cũng xinh",
@@ -155,7 +147,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 2,
-      src: assetUrl("/Images/Main/8f82805889050a5b53144.webp"),
+      src: "/Images/Main/8f82805889050a5b53144.webp",
       title: "Chúc Em May Mắn",
       date: "Lời chúc 2",
       location: "Bình yên hằng ngày",
@@ -166,7 +158,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 3,
-      src: assetUrl("/Images/Main/56563072382fbb71e23e3.webp"),
+      src: "/Images/Main/56563072382fbb71e23e3.webp",
       title: "Chúc Em Vững Vàng",
       date: "Lời chúc 3",
       location: "Chuyện gì cũng xong",
@@ -177,7 +169,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 4,
-      src: assetUrl("/Images/Main/83bf8e53-8f7e-4f36-bc65-e073264f7b7f.webp"),
+      src: "/Images/Main/83bf8e53-8f7e-4f36-bc65-e073264f7b7f.webp",
       title: "Chúc Em Hay Cười",
       date: "Lời chúc 4",
       location: "Cứ vui lên nha",
@@ -188,7 +180,7 @@ export const BIRTHDAY_CONFIG = {
     },
     {
       id: 5,
-      src: assetUrl("/Images/Main/be8d1478-3e58-40cb-8979-f6de92f1ed2e.webp"),
+      src: "/Images/Main/be8d1478-3e58-40cb-8979-f6de92f1ed2e.webp",
       title: "Chúc Em Khỏe Mạnh",
       date: "Lời chúc 5",
       location: "Luôn khỏe mạnh nha",

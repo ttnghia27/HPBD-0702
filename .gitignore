@@ -23,9 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Giữ 3 file PNG ảnh nền gốc nặng (~11MB) ở máy; chỉ đẩy ảnh đã tối ưu (BG/opt, Main) & nhạc lên GitHub Pages
-public/Images/BG/*.png
-docs/Images/BG/*.png
+# Giữ ảnh và nhạc ở máy, không đẩy lên GitHub
+public/Images/
+public/Music/
 
 
 # File cấu hình tạm nếu dùng CLI deploy
